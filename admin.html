@@ -400,6 +400,30 @@
   @media (max-width:760px){.pc-table tr.grp{display:block}.pc-table tr.grp td{display:block;padding:10px 12px;border:0}}
   .rembar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
   .pc-table td input[type=checkbox]{width:16px;height:16px}
+  /* notifications page + edit dialog */
+  .md textarea{width:100%;min-height:96px;margin-bottom:12px;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);outline:0;resize:vertical;font:inherit;color:inherit}
+  .md textarea:focus{border-color:var(--or);background:#fff}
+  .md .nm-l{display:block;margin:0 0 5px;font-size:12px;font-weight:600;color:var(--mu)}
+  .md .nm-chk{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;color:var(--mu)}
+  .md .nm-chk input{width:16px;height:16px;margin:0;padding:0}
+  .ntc-msg{max-width:440px;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mu);font-size:12.5px}
+  .ntc-to{max-width:240px;color:var(--mu);font-size:12.5px}
+  .ntc-acts{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}
+  .md .nc-bx{width:min(540px,100%);max-height:92vh;overflow:auto}
+  .nc-tabs{display:flex;gap:6px;margin:0 0 10px}
+  .nc-tabs button{padding:7px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mu);font-weight:500;cursor:pointer}
+  .nc-tabs button.on{background:var(--tx);border-color:var(--tx);color:#fff}
+  .nc-tools{display:flex;gap:6px;align-items:center;margin:0 0 8px}
+  .md .nc-tools input{height:38px;margin:0;flex:1;min-width:0}
+  .nc-list{max-height:230px;overflow:auto;margin:0 0 14px;border:1px solid var(--bd);border-radius:10px}
+  .nc-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--bd);cursor:pointer}
+  .nc-row:last-child{border-bottom:0}
+  .nc-row:hover{background:var(--bg)}
+  .md .nc-row input{width:16px;height:16px;margin:0;padding:0;flex:none}
+  .nc-row b{display:block;font-size:13.5px}
+  .nc-row small{color:var(--mu);font-size:12px}
+  .nc-none{padding:16px;text-align:center;color:var(--mu);font-size:13px}
+  @media (max-width:760px){.md textarea{font-size:16px}}
 </style>
 </head>
 <body style="visibility:hidden">
@@ -410,6 +434,7 @@
     <button class="nv" id="nv-acc" type="button"><svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2"/></svg><span>Companies</span><i class="n" id="nv-n1">0</i></button>
     <button class="nv" id="nv-plan" type="button"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg><span>Plan</span><i class="n" id="nv-n4">0</i></button>
     <button class="nv" id="nv-bill" type="button"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18M7 15h3"/></svg><span>Billing</span><i class="n" id="nv-n5">0</i></button>
+    <button class="nv" id="nv-ntc" type="button"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 004 0"/></svg><span>Notices</span></button>
     <button class="nv" id="nv-usr" type="button"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 20v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.65a3.5 3.5 0 010 6.7"/></svg><span>Users</span><i class="n" id="nv-n2">0</i></button>
     <button class="nv" id="nv-inq" type="button"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-5 4V6z"/><path d="M8 9h8M8 12h5"/></svg><span>Inquiries</span><i class="n" id="nv-n3">0</i></button>
     <div class="who-me"><strong>Master admin</strong>You see every company and every user.</div>
@@ -528,6 +553,12 @@
       <div id="l-plans"></div>
     </section>
 
+    <section id="v-ntc" hidden>
+      <div class="sec"><h2>Notifications you sent</h2></div>
+      <div class="rembar"><button class="btn pri" id="ntc-new" type="button">Send new notification</button></div>
+      <div id="l-ntc"></div>
+    </section>
+
     <section id="v-bill" hidden>
       <div class="sec"><h2>Billing</h2></div>
       <div class="tabs" id="btabs">
@@ -553,6 +584,8 @@
 
 <div class="md" id="ps" hidden><div class="bx ps" role="dialog" aria-modal="true" aria-labelledby="ps-t"><svg class="ps-ic" viewBox="0 0 84 84" aria-hidden="true"><circle class="ps-bg" cx="42" cy="42" r="36"/><circle class="ps-ring" cx="42" cy="42" r="36"/><path class="ps-tick" d="M27 43l10 10 20-22"/></svg><h3 id="ps-t">Payment successful</h3><p id="ps-p"></p><div class="ps-row"><button type="button" class="ps-c" id="ps-close">Close</button><button type="button" class="ps-f" id="ps-ok">Finish</button></div></div></div>
 <div class="md" id="md" hidden><div class="bx" role="dialog" aria-modal="true"><h3 id="md-t"></h3><p id="md-p"></p><input id="md-i" type="text" autocomplete="off" spellcheck="false" hidden><div class="mr"><button class="btn" id="md-no" type="button">Cancel</button><button class="btn pri" id="md-ok" type="button">OK</button></div></div></div>
+<div class="md" id="nc" hidden><div class="bx nc-bx" role="dialog" aria-modal="true" aria-labelledby="nc-t"><h3 id="nc-t">Send notification</h3><p>They see it as a pop-up in AFPOS right away.</p><label class="nm-l" for="nc-title">Title</label><input id="nc-title" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Holiday notice"><label class="nm-l" for="nc-msg">Message</label><textarea id="nc-msg" maxlength="500"></textarea><label class="nm-l">Send to</label><div class="nc-tabs" id="nc-tabs"><button type="button" class="on" data-w="all">Everyone</button><button type="button" data-w="pick">Choose who</button></div><div id="nc-pick" hidden><div class="nc-tools"><input id="nc-q" type="search" placeholder="Search company or user" autocomplete="off" spellcheck="false"><button class="btn sm" id="nc-all" type="button">Select all</button><button class="btn sm" id="nc-clr" type="button">Clear</button></div><div class="nc-list" id="nc-list"></div></div><div class="mr"><button class="btn" id="nc-no" type="button">Cancel</button><button class="btn pri" id="nc-ok" type="button">Send to everyone</button></div></div></div>
+<div class="md" id="nm" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="nm-t"><h3 id="nm-t">Edit notification</h3><p id="nm-p"></p><label class="nm-l" for="nm-title">Title</label><input id="nm-title" type="text" maxlength="80" autocomplete="off" spellcheck="false"><label class="nm-l" for="nm-msg">Message</label><textarea id="nm-msg" maxlength="500"></textarea><label class="nm-chk"><input type="checkbox" id="nm-re"><span>Show it again as a new notification</span></label><div class="mr"><button class="btn" id="nm-no" type="button">Cancel</button><button class="btn pri" id="nm-ok" type="button">Save changes</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1369,7 +1402,7 @@ function remSend(ids,defMsg,title){
     sb.rpc('master_send_reminder',{p_owners:ids,p_message:msg}).then(function(r){
       if(r.error){toast('Could not send',nice(r.error.message)||'Try again.',true);return}
       toast('Reminder sent',ids.length+(ids.length===1?' company':' companies')+' will see it in AFPOS.');
-      ids.forEach(function(id){delete REM[id]});remCount();renderPlansActive();
+      ids.forEach(function(id){delete REM[id]});remCount();renderPlansActive();loadNtc();
     });
   });
   setTimeout(function(){var i=$('#md-i');if(i)i.value=defMsg},0);
@@ -1386,7 +1419,7 @@ $('#rem-broadcast').onclick=function(){
       var msg=(m||'').trim();if(!msg)return;
       sb.rpc('master_broadcast',{p_title:title,p_message:msg}).then(function(r){
         if(r.error){toast('Could not send',nice(r.error.message)||'Try again.',true);return}
-        toast('Notification sent',(r.data||0)+(r.data===1?' user':' users')+' will see it in AFPOS.');
+        toast('Notification sent',(r.data||0)+(r.data===1?' user':' users')+' will see it in AFPOS.');loadNtc();
       });
     });
   });
@@ -1491,14 +1524,88 @@ function render(){
   renderInq();
   bellCount();if(!$('#np').hidden)renderBell();
 }
-var TITLES={dash:'Dashboard',acc:'Companies',plan:'Plan',bill:'Billing',usr:'Users',inq:'Inquiries'};
-var VIEWS=['dash','acc','plan','bill','usr','inq'];
+/* ---------- Notices page: every notification the master admin sent. Edit or delete it for everyone who got it ---------- */
+var NTC=[],ntcErr='',ntcLoaded=false,ntcT=null;
+function ntcNice(msg){msg=String(msg||'');return/master_list_notices|master_update_notice|master_delete_notice|could not find the function|schema cache/i.test(msg)?'Run private/master-notices.sql in the Supabase SQL Editor once.':msg}
+function loadNtc(){
+  return sb.rpc('master_list_notices').then(function(r){
+    ntcLoaded=true;
+    if(r.error){ntcErr=ntcNice(r.error.message)||'Try again.'}else{ntcErr='';NTC=r.data||[]}
+    renderNtc();
+  },function(){ntcLoaded=true;ntcErr='Could not load. Check your internet and try again.';renderNtc()});
+}
+function ntcNames(ids){
+  var names=(ids||[]).map(function(id){var q=accts.filter(function(a){return a.id===id})[0];return q?coName(q):'Unknown'});
+  var uniq=names.filter(function(n,i){return names.indexOf(n)===i});
+  return uniq.length>3?uniq.slice(0,3).join(', ')+' +'+(uniq.length-3)+' more':uniq.join(', ');
+}
+function renderNtc(){
+  var box=$('#l-ntc');if(!box)return;box.textContent='';
+  if(!ntcLoaded){box.appendChild(empty('Loading…',''));return}
+  if(ntcErr){box.appendChild(empty('Could not load notifications',ntcErr,true));return}
+  if(!NTC.length){box.appendChild(empty('No notifications sent yet','Press "Send new notification" to write one. Everyone you send it to sees it as a pop-up in AFPOS.'));return}
+  var t=el('table','tb'),thead=el('thead'),hr=el('tr'),bd=el('tbody');
+  ['Notification','Sent to','Read','Sent',''].forEach(function(h){hr.appendChild(el('th','',h))});
+  thead.appendChild(hr);t.appendChild(thead);
+  NTC.forEach(function(n){
+    var tr=el('tr');
+    var c0=el('td'),h=el('div');h.appendChild(el('b','',n.title));h.appendChild(document.createTextNode(' '));
+    h.appendChild(el('span','chip'+(n.kind==='renewal'?'':' own'),n.kind==='renewal'?'Auto reminder':'Message'));
+    c0.appendChild(h);c0.appendChild(el('div','ntc-msg',n.body));tr.appendChild(c0);
+    var c1=el('td'),who=el('div','ntc-to',ntcNames(n.owner_ids));
+    c1.appendChild(el('div','',n.recipients+(n.recipients===1?' account':' accounts')));c1.appendChild(who);tr.appendChild(c1);
+    tr.appendChild(tdc(n.seen+' of '+n.recipients));
+    var c3=tdc(ago(n.sent_at));c3.title=n.sent_at?new Date(n.sent_at).toLocaleString():'';tr.appendChild(c3);
+    var c4=el('td'),ac=el('div','ntc-acts');
+    var eb=el('button','btn sm','Edit');eb.type='button';eb.onclick=function(){ntcEdit(n)};
+    var db=el('button','btn sm dan','Delete');db.type='button';db.onclick=function(){ntcDelete(n)};
+    ac.append(eb,db);c4.appendChild(ac);tr.appendChild(c4);
+    bd.appendChild(tr);
+  });
+  t.appendChild(bd);var w=el('div','tbw');w.appendChild(t);box.appendChild(w);
+}
+var nmBatch=null;
+function nmClose(){$('#nm').hidden=true;nmBatch=null}
+function ntcEdit(n){
+  nmBatch=n.batch;
+  $('#nm-p').textContent='This changes it for the '+n.recipients+(n.recipients===1?' account':' accounts')+' that got it.';
+  $('#nm-title').value=n.title;$('#nm-msg').value=n.body;$('#nm-re').checked=false;
+  $('#nm').hidden=false;$('#nm-title').focus();
+}
+$('#nm-no').onclick=nmClose;
+$('#nm').onclick=function(e){if(e.target===$('#nm'))nmClose()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#nm').hidden)nmClose()});
+$('#nm-ok').onclick=function(){
+  var title=$('#nm-title').value.trim(),msg=$('#nm-msg').value.trim(),batch=nmBatch,again=$('#nm-re').checked;
+  if(!title||!msg){toast('Fill in both','Write a title and a message.',true);return}
+  var b=$('#nm-ok');b.disabled=true;
+  sb.rpc('master_update_notice',{p_batch:batch,p_title:title,p_message:msg,p_resend:again}).then(function(r){
+    b.disabled=false;
+    if(r.error){toast('Could not save',ntcNice(r.error.message)||'Try again.',true);return}
+    nmClose();toast('Notification updated',(r.data||0)+((r.data||0)===1?' account':' accounts')+' will see the new text.');loadNtc();
+  },function(){b.disabled=false;toast('Could not save','Check your internet and try again.',true)});
+};
+function ntcDelete(n){
+  ask({title:'Delete this notification?',text:'"'+n.title+'" disappears from the notification bell of the '+n.recipients+(n.recipients===1?' account':' accounts')+' that got it.',ok:'Delete',danger:true},function(){
+    sb.rpc('master_delete_notice',{p_batch:n.batch}).then(function(r){
+      if(r.error){toast('Could not delete',ntcNice(r.error.message)||'Try again.',true);return}
+      toast('Notification deleted','It is gone from everyone’s bell.');loadNtc();
+    });
+  });
+}
+$('#ntc-new').onclick=function(){$('#rem-broadcast').onclick()};
+setInterval(function(){if(view==='ntc'&&!document.hidden&&$('#nm').hidden)loadNtc()},15000);
+
+var TITLES={dash:'Dashboard',acc:'Companies',plan:'Plan',bill:'Billing',usr:'Users',inq:'Inquiries',ntc:'Notices'};
+var VIEWS=['dash','acc','plan','bill','usr','inq','ntc'];
 function go(v){
   view=v;
   VIEWS.forEach(function(x){$('#v-'+x).hidden=x!==v;$('#nv-'+x).classList.toggle('on',x===v)});
-  $('#ttl').textContent=TITLES[v];$('#srch').hidden=v==='dash'||v==='plan'||v==='bill';$('#q').placeholder=v==='inq'?'Search name, email, project':'Search company, user, outlet';
+  $('#ttl').textContent=TITLES[v];$('#srch').hidden=v==='dash'||v==='plan'||v==='bill'||v==='ntc';$('#q').placeholder=v==='inq'?'Search name, email, project':'Search company, user, outlet';
+  if(v==='ntc'){renderNtc();loadNtc()}
   bell(false);scrollTo(0,0);
 }
+$('#nv-ntc').onclick=function(){go('ntc')};
 $('#nv-dash').onclick=function(){go('dash')};
 $('#nv-acc').onclick=function(){go('acc')};
 $('#nv-usr').onclick=function(){go('usr')};

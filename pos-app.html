@@ -3491,7 +3491,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const list = [];
     const subN = window.__afSub;
     if (subN && subN.status && subN.status !== "active") list.push({ id: "sub-" + subN.status + (subN.pending ? "-p" : ""), tone: subN.status === "expired" || subN.status === "noplan" ? "red" : "amber", title: subN.status === "noplan" ? "No active plan" : subN.status === "expired" ? "Subscription ended" : `Renewal due in ${Math.max(0, subN.days_left)} day${subN.days_left === 1 ? "" : "s"}`, detail: subN.status === "noplan" ? "Choose a plan in Plan & billing" : subN.pending ? "Renewal waiting for approval and payment" : "Renew in Plan & billing", view: "settings-plans" });
-    (window.__afNotices || []).forEach((n) => list.push({ id: "nt-" + n.id, tone: "amber", title: n.title, detail: n.body, view: "settings-plans" }));
+    (window.__afNotices || []).forEach((n) => list.push({ id: "nt-" + n.id, tone: n.kind === "renewal" ? "amber" : "blue", title: n.title, detail: n.body, view: n.kind === "renewal" ? "settings-plans" : "" }));
     const out = d2.products.filter((p) => p.tracked !== false && Number(p.stockQty) <= 0).length;
     const low = d2.products.filter((p) => p.tracked !== false && productStatus(p) === "Low stock").length;
     if (out) list.push({ id: "out", tone: "red", title: `${out} product${out > 1 ? "s" : ""} out of stock`, detail: "Reorder to avoid missed sales", view: "inventory" });
@@ -3510,7 +3510,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     if (!regOpen) list.push({ id: "reg", tone: "red", title: "Register is closed", detail: workOutlet() ? `Open a session for ${workOutlet()} to start selling` : "Open a session to start selling", view: "register" });
     const lateBills = d2.bills.filter((b) => b.lateForSession && b.date > Date.now() - 7 * DAY).length;
     if (lateBills) list.push({ id: "late", tone: "amber", title: `${lateBills} sale${lateBills > 1 ? "s" : ""} saved without a register session`, detail: "Made after the register was closed: check Bill history", view: "bill-history" });
-    (d2.activity || []).slice(0, 4).forEach((a, i) => list.push({ id: `act-${a.ts}-${i}`, tone: a.tone || "blue", title: a.text, detail: fmtDate(a.ts), view: a.view, activity: true }));
+    /* the bell is for alerts and messages only. Activity ("Deleted ...", "Updated QT-...", "Counter opened ...") lives in the Activity list, not here. */
     return list;
   }
   var notificationSignature = () => notifications().map((n) => n.id).join("|");
@@ -4583,15 +4583,26 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     return q.id;
   }
   function convertQuote(q) {
+    /* A quotation made in the quotation editor has EX-TAX unit prices with GST added on top (its Total includes GST).
+       Checkout must collect that same Total, so these lines keep the quoted price (not today's catalog price) and the GST on top. */
+    const taxRate = num(state.settings.taxRate), pricesInc = !!state.settings.pricesIncludeTax;
+    const quoteTax = [{ name: `GST @ ${taxRate}%`, type: "percent", rate: taxRate }];
+    let fromEditor = false;
     state.cart = (q.lines && q.lines.length ? q.lines : [{ sku: null, name: `Quoted items (${q.items})`, price: q.total, qty: 1 }]).map((l) => {
       const p = l.sku ? productBySku(l.sku) : null;
       const info = p ? pfSellInfo(p, l.unit || pfDefUnit(p).name) : null;
+      if (l.net != null && num(l.qty) > 0) {
+        fromEditor = true;
+        const ex = num(l.net) / num(l.qty), inc = ex * (1 + taxRate / 100);
+        return { sku: l.sku, name: l.name, price: pricesInc ? inc : ex, priceEx: ex, priceInc: inc, taxes: quoteTax, unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
+      }
       const eff = l.net != null && l.dType && l.dType !== "none" && num(l.qty) > 0 ? qlEff(l) : null;
       return { sku: l.sku, name: l.name, price: eff ?? num(l.price), priceEx: eff ?? l.priceEx ?? info?.ex, priceInc: eff != null ? round2(eff * (1 + num(state.settings.taxRate) / 100)) : l.priceInc ?? info?.inc, taxes: l.taxes || info?.taxes || [], unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
     });
     state.cartCustomer = customerByName(q.customer) ? q.customer : "Walk-in customer";
     state.cartQuote = q.id;
-    state.cartDiscount = q.discountValue > 0 ? String(q.discountValue) : "";
+    /* a flat discount on a quotation is taken off BEFORE GST; when prices include GST, scale it so the total stays the same */
+    state.cartDiscount = q.discountValue > 0 ? String(fromEditor && pricesInc && q.discountType !== "percent" ? round2(num(q.discountValue) * (1 + taxRate / 100)) : q.discountValue) : "";
     state.cartDiscountType = q.discountType === "percent" ? "percent" : "amount";
     save();
     return { message: `${q.id} loaded into the sale. Complete checkout to convert it.`, next: { view: "sell" } };
@@ -5283,6 +5294,7 @@ ${body}`);
   window.__afRender = function () { return rootRender(); };
   window.__afRefreshPlans = function () { state.planFetchedAt = 0; return rootRender(); };
   window.__afToast = function (m, t) { return toast(m, t); };
+  window.__afOpenNotif = function () { state.popover = "notif"; return rootRender(); };
   function renderTopbar(meta) {
     const sig = notificationSignature();
     const unseen = sig && sig !== state.notifSeen;
@@ -10615,8 +10627,9 @@ ${body}`);
 
   // ../pos/src/lib/modals.js
   var HIDDEN_KEYS = /* @__PURE__ */ new Set(["lines", "activity", "stockReserved", "stockReleased", "counted", "image", "imageHd", "proof"]);
-  function shell(title, eyebrow, body, { wide = false, id = "modal-title" } = {}) {
-    return `<div class="modal-backdrop${eyebrow === "CONFIRM" ? "" : " drawer"}" data-action="close-modal"><section class="modal-card ${wide ? "modal-wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="${id}"><div class="modal-head"><div><span class="eyebrow">${esc(eyebrow)}</span><h2 id="${id}">${esc(title)}</h2></div><button type="button" class="icon-btn" data-action="close-modal" aria-label="Close">${svgIcon("close", 18)}</button></div>${body}</section></div>`;
+  function shell(title, eyebrow, body, { wide = false, id = "modal-title", headExtra = "" } = {}) {
+    const closeBtn = `<button type="button" class="icon-btn" data-action="close-modal" aria-label="Close">${svgIcon("close", 18)}</button>`;
+    return `<div class="modal-backdrop${eyebrow === "CONFIRM" ? "" : " drawer"}" data-action="close-modal"><section class="modal-card ${wide ? "modal-wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="${id}"><div class="modal-head"><div><span class="eyebrow">${esc(eyebrow)}</span><h2 id="${id}">${esc(title)}</h2></div>${headExtra ? `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">${headExtra}${closeBtn}</div>` : closeBtn}</div>${body}</section></div>`;
   }
   var errorBox = (m) => m.error ? `<p class="form-error" role="alert">${svgIcon("info", 15)} ${esc(m.error)}</p>` : "";
   /* ---- product photos: shrunk to a tiny WebP in the browser and saved on the product, so every device of the company gets it live ---- */
@@ -10731,9 +10744,48 @@ ${body}`);
     return tabbed(tabs, active, panel);
   }
   var tabbed = (tabs, active, panel) => `<div class="detail-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${active === id}" aria-controls="record-detail-panel" class="detail-tab ${active === id ? "active" : ""}" data-detail-tab="${id}">${label}</button>`).join("")}</div><div class="detail-tab-panel" id="record-detail-panel" role="tabpanel" tabindex="0">${panel}</div>`;
+  /* a quotation's actions sit right at the top of its Details window (same as inside the editor): no need to open Edit first */
+  function renderQuoteBar(m, row) {
+    const i = m.index, closed = ["Converted", "Cancelled", "Expired"].includes(row.status);
+    const b = (a, label, cls = "btn-secondary") => `<button type="button" class="btn ${cls}" data-action="${a}" data-index="${i}">${label}</button>`;
+    return `<div class="qp-acts qd-acts">
+      ${row.status === "Draft" ? b("quote-finalize", "Finalize Quotation", "btn-primary") : ""}
+      ${b("quote-print", `${svgIcon("print", 13)} Print`)}
+      ${b("quote-pdf", "Download PDF")}
+      <div class="qp-more"><button type="button" class="btn btn-secondary" data-action="quote-more">··· More</button>${m.menu ? `<div class="qp-menu">
+        ${row.status === "Open" ? `<button type="button" data-action="quote-convert" data-index="${i}">Convert to sale</button>` : ""}
+        <button type="button" data-action="quote-dup" data-index="${i}">Duplicate</button>
+        <button type="button" data-action="quote-delivery" data-index="${i}">Delivery receipt</button>
+        <button type="button" data-action="quote-email" data-index="${i}">Email to customer</button>
+        ${closed ? "" : `<button type="button" class="danger" data-action="quote-cancel" data-index="${i}">Cancel quotation</button>`}</div>` : ""}</div></div>`;
+  }
+  function quoteBarAct(a, index) {
+    const row = d().quotations[index]; if (!row) return;
+    if (state.modal) state.modal.menu = false;
+    const logEv = (text) => { row.log = row.log || []; row.log.push({ ts: Date.now(), by: userName(), kind: "event", text }); };
+    switch (a) {
+      case "quote-finalize": row.status = "Open"; logEv("Quotation finalized"); save(); rootRender(); return toast("Quotation finalized.");
+      case "quote-print":
+      case "quote-pdf": {
+        DT.paper = DT_PAPER_DEFAULT; DT.zoom = 1; state.modal = { type: "doc", kind: "quotation", id: row.id }; rootRender();
+        if (a === "quote-print") { let tries = 0; const go2 = () => { if (document.querySelector("#doc-print .dtp")) return setTimeout(dtPrint, 350); if (++tries < 20) setTimeout(go2, 150); }; go2(); }
+        return;
+      }
+      case "quote-convert": { const res = convertQuote(row); closeModal(); go(res.next.view); return toast(res.message); }
+      case "quote-dup": {
+        const src = qpInit(row.id), n = qpInit("");
+        n.customer = src.customer; n.level = src.level; n.terms = src.terms; n.discType = src.discType; n.discValue = src.discValue; n.lines = src.lines.map((l) => ({ ...l })); n.dirty = true;
+        state.modal = { type: "quote-page", qp: n }; return rootRender();
+      }
+      case "quote-delivery": rootRender(); return qDeliveryReceipt({ id: row.id });
+      case "quote-email": rootRender(); return qEmail({ id: row.id });
+      case "quote-cancel": row.status = "Cancelled"; logEv("Quotation cancelled"); logActivity(`${row.id} cancelled`, "red", "quotations"); save(); return rootRender();
+    }
+  }
   function renderDetail(m) {
     const row = state.data[m.key]?.[m.index];
-    const acts = row ? rowActions(m.key, row) : [];
+    const isQuote = m.key === "quotations" && !!row;
+    const acts = row && !isQuote ? rowActions(m.key, row) : [];
     const title = row ? row.id || row.name || row.code || row.sku || "Record" : "Record";
     const buttons = [
       m.key === "products" ? `<button type="button" class="btn btn-secondary" data-action="print-one-barcode" data-index="${m.index}">${svgIcon("receipt", 15)} Print barcode</button>` : "",
@@ -10741,7 +10793,7 @@ ${body}`);
       EDITABLE.has(m.key) && !catalogBlocked(m.key) ? `<button type="button" class="btn btn-secondary" data-action="edit-record" data-key="${esc(m.key)}" data-index="${m.index}">${svgIcon("edit", 15)} Edit</button>` : "",
       DELETABLE.has(m.key) && !catalogBlocked(m.key) ? `<button type="button" class="btn btn-danger" data-action="delete-record" data-key="${esc(m.key)}" data-index="${m.index}">${svgIcon("trash", 15)} Delete</button>` : ""
     ].join("");
-    return shell(String(title), "DETAILS", `${detailBody(m)}<div class="modal-actions">${buttons}</div><div class="modal-foot"><span class="modal-hint">Saved automatically</span><button class="btn btn-secondary" type="button" data-action="close-modal">Done</button></div>`, { wide: true });
+    return shell(String(title), "DETAILS", `${detailBody(m)}<div class="modal-actions">${buttons}</div><div class="modal-foot"><span class="modal-hint">Saved automatically</span><button class="btn btn-secondary" type="button" data-action="close-modal">Done</button></div>`, { wide: true, headExtra: isQuote ? renderQuoteBar(m, row) : "" });
   }
   function renderForm(m, mode) {
     const row = mode === "edit" ? state.data[m.key][m.index] : null;
@@ -12631,7 +12683,7 @@ ${body}`);
       return;
     }
     const btn = t.closest("[data-action]");
-    if (state.modal && state.modal.menu && !t.closest('[data-action="cx-dmenu"]')) { state.modal.menu = false; if (!btn) { rootRender(); return; } }
+    if (state.modal && state.modal.menu && !t.closest('[data-action="cx-dmenu"]') && !t.closest('[data-action="quote-more"]')) { state.modal.menu = false; if (!btn) { rootRender(); return; } }
     if (!btn) return;
     const a = btn.dataset.action;
     const ds = btn.dataset;
@@ -13022,6 +13074,9 @@ ${body}`);
       }
       case "row-action":
         return openRowAction(ds.key, Number(ds.index), ds.act);
+      case "quote-more": { const m = state.modal; if (m && m.type === "detail") { m.menu = !m.menu; rootRender(); } return; }
+      case "quote-finalize": case "quote-print": case "quote-pdf": case "quote-convert": case "quote-dup": case "quote-delivery": case "quote-email": case "quote-cancel":
+        return quoteBarAct(a, Number(ds.index));
       case "edit-record":
         if (catalogBlocked(ds.key)) return toast(CATALOG_MSG, "warn");
         /* editing from the customer page: come back to that page after Update */
@@ -14066,11 +14121,76 @@ ${body}`);
     navigator.clipboard.writeText(v).then(function () { window.__afToast && window.__afToast("Copied: " + v, "ok"); }, fail);
   };
   var liveOn = false;
+  /* ---- pop-up at the TOP of the screen for a new notification (from the master admin or a plan reminder) ---- */
+  (function () {
+    var css = document.createElement('style');
+    css.textContent =
+      '#af-pop-stack{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99990;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(440px,calc(100vw - 24px));pointer-events:none}' +
+      'body.af-noplan #af-pop-stack{top:64px}' +
+      '.af-pop{position:relative;width:100%;display:flex;align-items:flex-start;gap:11px;padding:12px 38px 12px 13px;border:1px solid var(--line,#e7e9ed);border-left:4px solid var(--brand,#ef293b);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#17191f);box-shadow:0 14px 38px rgba(17,20,27,.22);cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(-18px) scale(.98);transition:opacity .25s ease,transform .25s cubic-bezier(.2,.9,.3,1.2)}' +
+      '.af-pop.show{opacity:1;transform:none}' +
+      '.af-pop.out{opacity:0;transform:translateY(-14px) scale(.98)}' +
+      '.af-pop-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--brand-soft,#fff0f1);color:var(--brand,#ef293b)}' +
+      '.af-pop-ic svg{width:17px;height:17px}' +
+      '.af-pop-tx{min-width:0;display:grid;gap:3px}' +
+      '.af-pop-tx b{font-size:13px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}' +
+      '.af-pop-tx span{font-size:12px;line-height:1.45;color:var(--muted,#737886);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+      '.af-pop-tx small{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--brand,#ef293b)}' +
+      '.af-pop-x{position:absolute;top:7px;right:7px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--muted,#737886);font-size:17px;line-height:1;cursor:pointer}' +
+      '.af-pop-x:hover{background:var(--wash,#f4f5f7);color:var(--ink,#17191f)}' +
+      '@media (prefers-reduced-motion:reduce){.af-pop{transition:opacity .15s}}';
+    document.head.appendChild(css);
+    var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg>';
+    var esc2 = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    function stack() {
+      var s = document.getElementById('af-pop-stack');
+      if (!s) { s = document.createElement('div'); s.id = 'af-pop-stack'; s.setAttribute('aria-live', 'polite'); document.body.appendChild(s); }
+      return s;
+    }
+    window.__afPopup = function (title, body, opts) {
+      opts = opts || {};
+      var s = stack();
+      while (s.children.length >= 3) s.removeChild(s.firstChild);
+      var el = document.createElement('div');
+      el.className = 'af-pop'; el.setAttribute('role', 'alert');
+      el.innerHTML = '<span class="af-pop-ic">' + BELL + '</span><span class="af-pop-tx"><b>' + esc2(title) + '</b>' + (body ? '<span>' + esc2(body) + '</span>' : '') + '<small>Tap to open notifications</small></span><button type="button" class="af-pop-x" aria-label="Close">&times;</button>';
+      s.appendChild(el);
+      var timer = null, gone = false;
+      function close() {
+        if (gone) return; gone = true; clearTimeout(timer);
+        el.classList.remove('show'); el.classList.add('out');
+        setTimeout(function () { el.remove(); }, 280);
+      }
+      function arm() { clearTimeout(timer); timer = setTimeout(close, opts.ms || 9000); }
+      el.addEventListener('mouseenter', function () { clearTimeout(timer); });
+      el.addEventListener('mouseleave', arm);
+      el.querySelector('.af-pop-x').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+      el.addEventListener('click', function () { close(); if (window.__afOpenNotif) window.__afOpenNotif(); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('show'); }); });
+      arm();
+      return close;
+    };
+  })();
+  /* remember which notices were already popped up on this device, so a reload does not pop the same one again */
+  var poppedKey = function (uid) { return 'afpos-notice-popped-' + uid; };
+  var noticeHash = function (n) { var t = n.id + '|' + n.title + '|' + n.body, h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h >>> 0); };
+  function popNew(uid, list) {
+    var done = []; try { done = JSON.parse(localStorage.getItem(poppedKey(uid)) || '[]'); } catch (e) {}
+    var fresh = list.filter(function (n) { return done.indexOf(noticeHash(n)) < 0; });
+    if (!fresh.length || !window.__afPopup) return;
+    fresh.slice(0, 3).reverse().forEach(function (n, i) {
+      setTimeout(function () { window.__afPopup(n.title, n.body); }, 350 * i);
+    });
+    var all = done.concat(fresh.map(noticeHash)).slice(-100);
+    try { localStorage.setItem(poppedKey(uid), JSON.stringify(all)); } catch (e) {}
+  }
   function loadNotices(uid) {
     var s = window.__afSb; if (!s) return;
-    s.from('client_notices').select('id,title,body').eq('owner_id', uid).is('read_at', null).order('created_at', { ascending: false }).limit(5).then(function (r) {
-      window.__afNotices = r.error ? [] : (r.data || []);
+    s.from('client_notices').select('id,kind,title,body,created_at').eq('owner_id', uid).is('read_at', null).order('created_at', { ascending: false }).limit(5).then(function (r) {
+      if (r.error) { try { console.warn('[AFPOS] could not load notices:', r.error.message); } catch (e) {} return; }   /* keep what is on screen when the network blips */
+      window.__afNotices = r.data || [];
       if (window.__afNoticesChanged) window.__afNoticesChanged();
+      popNew(uid, window.__afNotices);
     });
   }
   window.__afReadNotices = function () {
@@ -14082,7 +14202,11 @@ ${body}`);
     if (liveOn || !window.__afSb) return;
     liveOn = true;
     loadNotices(uid);
-    try { window.__afSb.channel('afpos-notice-' + uid).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'client_notices', filter: 'owner_id=eq.' + uid }, function () { loadNotices(uid); }).subscribe(); } catch (e) {}
+    /* new, edited and deleted notices (by the master admin) all arrive live */
+    try { window.__afSb.channel('afpos-notice-' + uid).on('postgres_changes', { event: '*', schema: 'public', table: 'client_notices', filter: 'owner_id=eq.' + uid }, function () { loadNotices(uid); }).subscribe(); } catch (e) {}
+    /* safety net in case realtime is not switched on for this table: check again every 30 seconds and when the tab comes back */
+    setInterval(function () { if (!document.hidden) loadNotices(uid); }, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) loadNotices(uid); });
     try {
       window.__afSb.channel('afpos-plan-live-' + uid).on('postgres_changes', { event: '*', schema: 'public', table: 'profiles', filter: 'id=eq.' + uid }, function () {
         if (window.__afRefreshPlans) window.__afRefreshPlans();
@@ -14108,6 +14232,8 @@ ${body}`);
   }
   check();
   setInterval(check, 60 * 60 * 1000);
+  /* signed in AFTER the page loaded (no refresh)? start the notices as soon as the session exists */
+  setInterval(function () { if (!liveOn) check(); }, 5000);
 })();
 </script>
 </body>
