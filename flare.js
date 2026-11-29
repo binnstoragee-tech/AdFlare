@@ -4,6 +4,16 @@
 (function () {
   'use strict';
   var IS_HOME = !!document.getElementById('hero');
+  /* Which page is she on? Each page type gets its own knowledge (see flare-kb.js): landing, afmeta or afpos.
+     Set it with <html data-flare="..."> ; the fallbacks below only matter if the attribute is missing. */
+  var SCOPE = (function () {
+    var d = document.documentElement.getAttribute('data-flare') || (document.body && document.body.getAttribute('data-flare'));
+    if (d === 'landing' || d === 'afmeta' || d === 'afpos') return d;
+    if (/afpos/i.test(document.title)) return 'afpos';
+    if (document.getElementById('aiScene')) return 'landing';
+    return 'afmeta';
+  })();
+  var KB = (window.FLARE_KB || {})[SCOPE] || {};
   var VKEY = 'af_flare_voice', HKEY = 'af_flare_hint';
   var LINKS = {
     fb: 'https://www.facebook.com/profile.php?id=61572123664215',
@@ -95,7 +105,7 @@
   };
   function Q(t) { return { l: t, ask: t }; }
 
-  var INTENTS = [
+  var INTENTS_META = [
     { id: 'greet', w: 1, k: [/\b(hi|hello|hey|hiya|yo|hola|kumusta|kamusta)\b/, /\bgood (morning|afternoon|evening)\b/],
       a: "Hi there! I'm Flare, AdFlare's assistant. I can tell you about our packages, how we work, or how to give us access to your Page. What would you like to know?",
       acts: [Q('What are your packages?'), Q('How does it work?'), Q('How do I give access?')] },
@@ -141,8 +151,8 @@
     { id: 'why', w: 2, k: [/\bwhy (adflare|you|choose|should)\b/, /\bwhat makes you different\b/, /\bdifferent\b/, /\bspecial(ist|ize|ise)\b/, /\bgeneral agency\b/, /\badvantage\b/, /\bbetter than\b/],
       a: "AdFlare only does Meta ads, so 100% of our expertise is Facebook and Instagram. We're data-first, transparent about reporting and fees, and fast: campaigns go live quickly and we scale the winners.",
       acts: [{ l: 'Why AdFlare', go: '#why' }, A.contact] },
-    { id: 'strategy', w: 3, k: [/\bstrategy call\b/, /\bfree call\b/, /\bconsult(ation)?\b/, /\bbook( a)?\b/, /\bappointment\b/, /\bschedule\b/, /\bmeeting\b/],
-      a: "You can book a free strategy call from the contact form or by messaging us on WhatsApp. Share your goal and a rough budget, and the team will reply with next steps.",
+    { id: 'strategy', w: 3, k: [/\bstrategy call\b/, /\bfree call\b/, /\bbooking\b/, /\bcall booking\b/, /\bconsult(ation)?\b/, /\bbook( a)?\b/, /\bappointment\b/, /\bschedule\b/, /\bmeeting\b/],
+      a: "Call booking isn't live yet, so the quickest way is to message us on WhatsApp or use the contact form. Share your goal and a rough budget, and the team will reply with next steps.",
       acts: [A.wa, A.contact] },
     { id: 'contact', w: 2, k: [/\bcontact\b/, /\bphone\b/, /\bcall (you|us|the team)\b/, /\bnumber\b/, /\be-?mail\b/, /\bwhatsapp\b/, /\breach\b/, /\btalk to\b/, /\bspeak to\b/, /\bhuman\b/, /\bteam\b/, /\binquir(y|e)\b/, /\bkausapin\b/, /\btawag\b/],
       a: "You can reach the team by:\n• WhatsApp or phone: +960 7862274\n• Email: adflare@gmail.com\n• The contact form on this site\nThey reply with next steps.",
@@ -175,14 +185,56 @@
     a: "Hmm, I'm not sure about that one. I can help with packages and pricing, how we work, giving us Page access, or reaching the team. For anything else, the team is happy to help on WhatsApp.",
     acts: [Q('What are your packages?'), Q('How does it work?'), A.wa]
   };
+  var INTENTS = SCOPE === 'afmeta' ? INTENTS_META.concat(KB.intents || []) : (KB.intents || INTENTS_META);
+  var NOTFOUND = KB.fallback || FALLBACK;
+
+  /* Taglish helper: the Filipino word stays in the question, and the English meaning is added next to it */
+  var SYN = [
+    [/\bmagkano\b/g, 'how much price'], [/\bpresyo\b/g, 'price'], [/\bbayad\b/g, 'payment'], [/\bmagbayad\b/g, 'pay payment'],
+    [/\bpaano\b/g, 'how'], [/\bpano\b/g, 'how'], [/\bano (ang|po ang|yung)\b/g, 'what is'], [/\bbakit\b/g, 'why'], [/\bsaan\b/g, 'where'],
+    [/\bpwede\b/g, 'can'], [/\bmagrehistro\b/g, 'register sign up'], [/\bmagsimula\b/g, 'start'], [/\bnakalimutan\b/g, 'forgot'],
+    [/\bpasword\b/g, 'password'], [/\bpassord\b/g, 'password'], [/\bbenta\b/g, 'sales sell'], [/\btindahan\b/g, 'shop store'],
+    [/\bsangay\b/g, 'branch outlet'], [/\bimbentaryo\b/g, 'inventory'], [/\bkasama\b/g, 'included']
+  ];
+  var STOP = { your: 1, this: 1, that: 1, what: 1, does: 1, with: 1, have: 1, from: 1, they: 1, them: 1, will: 1, would: 1, should: 1, there: 1, their: 1, about: 1, which: 1, where: 1, when: 1, much: 1, many: 1, some: 1, more: 1, than: 1, then: 1, here: 1, into: 1, only: 1, also: 1, just: 1, like: 1, need: 1, want: 1 };
+  function lev(a, b) {
+    var m = a.length, n = b.length, i, j, p, c, t;
+    if (Math.abs(m - n) > 2) return 9;
+    p = []; for (j = 0; j <= n; j++) p[j] = j;
+    for (i = 1; i <= m; i++) {
+      c = [i];
+      for (j = 1; j <= n; j++) { t = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1; c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + t); }
+      p = c;
+    }
+    return p[n];
+  }
+  function vocab(it) {      // words people use for this topic, taken from its patterns (cached)
+    if (it._v) return it._v;
+    var seen = {}, out = [];
+    it.k.forEach(function (re) { (re.source.replace(/\\[a-zA-Z]/g, ' ').match(/[a-z]{4,}/g) || []).forEach(function (w) { if (!STOP[w] && !seen[w]) { seen[w] = 1; out.push(w); } }); });
+    return (it._v = out);
+  }
   function answer(text) {
-    var q = ' ' + text.toLowerCase().replace(/[^a-z0-9$@+.\s'-]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    var q = text.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9$@+.\s'-]/g, ' ').replace(/\s+/g, ' ').trim();
+    SYN.forEach(function (x) { q = q.replace(x[0], function (m) { return m + ' ' + x[1]; }); });
+    q = ' ' + q + ' ';
     var best = null, bs = 0;
     INTENTS.forEach(function (it) {
       var s = 0; it.k.forEach(function (re) { if (re.test(q)) s += it.w; });
       if (s > bs) { bs = s; best = it; }
     });
-    return best || FALLBACK;
+    if (best) return best;
+    /* nothing matched: maybe a typo ("pricng", "inventry", "pasword") */
+    var toks = q.split(' ').filter(function (t) { return t.length >= 5 && !STOP[t]; });
+    INTENTS.forEach(function (it) {
+      var words = vocab(it), s = 0;
+      toks.forEach(function (t) {
+        var lim = t.length >= 9 ? 2 : 1;
+        for (var i = 0; i < words.length; i++) if (lev(t, words[i]) <= lim) { s += it.w; break; }
+      });
+      if (s > bs) { bs = s; best = it; }
+    });
+    return best || NOTFOUND;
   }
 
   /* ---------- her voice: one female English voice, best available on the device ---------- */
@@ -206,7 +258,7 @@
     try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {}
   }
   function spoken(t) {
-    return t.replace(/AdFlare/g, 'Ad Flare').replace(/adflare@gmail\.com/gi, 'adflare at gmail dot com').replace(/\+960\s?7862274/g, 'plus 9 6 0, 7 8 6 2 2 7 4')
+    return t.replace(/AdFlare/g, 'Ad Flare').replace(/AFMETA/g, 'A F Meta').replace(/AFPOS/g, 'A F P O S').replace(/adflare@gmail\.com/gi, 'adflare at gmail dot com').replace(/\+960\s?7862274/g, 'plus 9 6 0, 7 8 6 2 2 7 4')
       .replace(/\$(\d+)\s*\/\s*month/gi, '$1 dollars a month').replace(/from \$(\d+)/gi, 'from $1 dollars').replace(/\$(\d+)/g, '$1 dollars').replace(/\/month/gi, ' a month')
       .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2022]/gu, '').replace(/&/g, ' and ').replace(/\n+/g, '. ').replace(/\s+/g, ' ').trim();
   }
@@ -232,7 +284,7 @@
   function exAt(i) { for (var k = 0; k < exSeq.length; k++) if (i < exSeq[k][0]) return exSeq[k][1]; return exSeq.length ? exSeq[exSeq.length - 1][1] : 'neutral'; }
   var state = 'idle', typeTimer = 0, thinkTimer = 0, hintT = 0, recog = null, listenBoost = 0, tourLast = '';
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var PH = 'Ask about packages, pricing, access…';
+  var PH = KB.ph || 'Ask about packages, pricing, access…';
   var I_MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var I_SPARK = '<svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/></svg>';
   var I_PREV = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -448,6 +500,7 @@
     respond(answer(text));
   }
   function greet() {
+    if (KB.greet) { respond({ a: KB.greet.a, say: KB.greet.say || KB.greet.a, acts: KB.greet.acts }, { speak: true, delay: 450 }); return; }
     var w = "Hi! I'm Flare, AdFlare's AI assistant. How can I help you today?";
     respond({ a: w, say: w, acts: [Q('What are your packages?'), Q('How does it work?'), Q('How do I give access?'), Q('Contact the team')] }, { speak: true, delay: 450 });
   }
@@ -703,6 +756,7 @@
         '<button type="button" class="fn-skip" style="--i:5">Skip</button>' +
       '</div>';
     nav.appendChild(bar);
+    if (SCOPE !== 'afmeta') { var spk = $('.fn-spark', bar); if (spk) spk.style.display = 'none'; }   // the tour lives on the AFMETA home page
     document.body.insertAdjacentHTML('beforeend', HAIR_DEFS); applyExpr();
     lookT = setTimeout(lookLoop, 1800);
     avEl = $('.fn-av', bar); form = $('.fn-form', bar); input = $('input', form); micBtn = $('.fn-mic', bar);

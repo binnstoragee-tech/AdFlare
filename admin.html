@@ -36,7 +36,7 @@
     .who-me{margin-top:auto;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--bd);font-size:13px;color:var(--mu)}
     .who-me strong{display:block;color:var(--tx);font-weight:600}
 
-    .main{min-width:0;width:100%;max-width:1040px;padding:26px clamp(16px,4vw,40px) 56px}
+    .main{min-width:0;width:100%;max-width:1480px;margin:0 auto;padding:26px clamp(16px,4vw,40px) 56px}
     .top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;position:relative}
     .top .mb{display:none;margin:0}
     .top h1{margin:0;font-size:27px;font-weight:600;letter-spacing:-.02em}
@@ -388,6 +388,18 @@
   .kpis .kpi strong{font-size:26px}
   .kpis{gap:14px}
   @media (max-width:640px){.dh{font-size:19px}}
+  /* users by company: company header row, the owner (admin), then that company's users */
+  .tb tr.grp td{background:var(--bg);padding:11px 12px;border-top:1px solid var(--bd)}
+  .grp-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+  .grp-n{color:var(--mu);font-size:12px}
+  .tb tr.sub td:first-child{padding-left:34px;position:relative}
+  .tb tr.sub td:first-child:before{content:"\21B3";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu)}
+  .pc-table tr.grp{display:table-row;border:0;margin:0;padding:0}
+  .pc-table tr.grp td{display:table-cell;background:var(--bg);padding:10px 12px;border-top:1px solid var(--bd);text-align:left}
+  .pc-table tr.grp td::before{content:none}
+  @media (max-width:760px){.pc-table tr.grp{display:block}.pc-table tr.grp td{display:block;padding:10px 12px;border:0}}
+  .rembar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+  .pc-table td input[type=checkbox]{width:16px;height:16px}
 </style>
 </head>
 <body style="visibility:hidden">
@@ -396,6 +408,8 @@
     <div class="brand">Ad<b>Flare</b></div>
     <button class="nv on" id="nv-dash" type="button"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span></button>
     <button class="nv" id="nv-acc" type="button"><svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2"/></svg><span>Companies</span><i class="n" id="nv-n1">0</i></button>
+    <button class="nv" id="nv-plan" type="button"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg><span>Plan</span><i class="n" id="nv-n4">0</i></button>
+    <button class="nv" id="nv-bill" type="button"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18M7 15h3"/></svg><span>Billing</span><i class="n" id="nv-n5">0</i></button>
     <button class="nv" id="nv-usr" type="button"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 20v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.65a3.5 3.5 0 010 6.7"/></svg><span>Users</span><i class="n" id="nv-n2">0</i></button>
     <button class="nv" id="nv-inq" type="button"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-5 4V6z"/><path d="M8 9h8M8 12h5"/></svg><span>Inquiries</span><i class="n" id="nv-n3">0</i></button>
     <div class="who-me"><strong>Master admin</strong>You see every company and every user.</div>
@@ -505,6 +519,26 @@
       <div id="l-usr"></div>
     </section>
 
+    <section id="v-plan" hidden>
+      <div class="sec"><h2>Plan and renewal requests</h2></div>
+      <div id="fbar-plan"></div>
+      <div id="l-plan"></div>
+      <div class="sec" style="margin-top:26px"><h2>Active plans and who uses them</h2></div>
+      <div class="rembar"><button class="btn" id="rem-all" type="button">Send 7-day reminders now</button><button class="btn" id="rem-broadcast" type="button">Notify all users</button><button class="btn pri" id="rem-sel" type="button" disabled>Remind selected (0)</button></div>
+      <div id="l-plans"></div>
+    </section>
+
+    <section id="v-bill" hidden>
+      <div class="sec"><h2>Billing</h2></div>
+      <div class="tabs" id="btabs">
+        <button type="button" class="on" data-b="sent">To confirm payment<b id="b-sent">0</b></button>
+        <button type="button" data-b="unpaid">Unpaid<b id="b-unpaid">0</b></button>
+        <button type="button" data-b="paid">Paid<b id="b-paid">0</b></button>
+      </div>
+      <div id="fbar-bill"></div>
+      <div id="l-bill"></div>
+    </section>
+
     <section id="v-inq" hidden>
       <div class="sec"><h2>Messages from the contact form</h2></div>
       <div class="tabs" id="itabs">
@@ -533,7 +567,12 @@ var store={
 var C=window.SUPABASE_CONFIG||{},sb=window.supabase.createClient(C.url,C.anonKey,{auth:{storage:store,storageKey:'sb-adflare-master-auth',persistSession:true,autoRefreshToken:true}});
 var $=function(s){return document.querySelector(s)};
 var MASTER='binnfrancisco@gmail.com',SQLHINT='Run private/admin-accounts.sql, private/outlet-admins.sql and private/master-company-users.sql in the Supabase SQL Editor once.';
-var MAXU=3;
+/* staff accounts allowed by the plan: Starter 2, Business 5, plus the extra-accounts add-on (same rule as the database) */
+/* outlets: Starter 1, Business 3 included, plus the extra-outlets add-on. Used = the outlets the company has set up (1 by default) */
+function maxOutlets(q){return(q&&q.plan&&q.plan!=='starter'?3:1)+(q&&q.plan&&q.plan!=='starter'?(Number(q.plan_extra_outlets)||0):0)}
+function usedOutlets(q){return q&&Array.isArray(q.outlet_names)?q.outlet_names.length:1}
+function outletsText(q){return usedOutlets(q)+' of '+maxOutlets(q)}
+function maxUsers(q){return (q&&q.plan==='business'?5:2)+(Number(q&&q.plan_extra_accounts)||0)}
 var creds={},accts=[],tab='active',view='dash',uf='all',term='',shown={},shut={},leaving=false,loaded=false,failed='';
 
 function toLogin(){location.replace('login.html')}
@@ -589,7 +628,7 @@ function isOff(q){return !isActive(q)&&!isPending(q)}
 function owners(){return accts.filter(isOwner)}
 function staffOf(o){var co=String(o.company||'').toLowerCase();return accts.filter(function(q){return !isOwner(q)&&(q.parent_id?q.parent_id===o.id:(co&&String(q.company||'').toLowerCase()===co))})}
 function label(q){return q.full_name||q.username||q.email}
-function coName(q){return q.company||q.business_name||q.email}
+function coName(q){return q.business_name||q.company||q.email}
 function hay(q){return[q.plan,q.company,q.business_name,q.username,q.full_name,q.email,q.contact_email,q.outlet,q.phone,q.business_type].join(' ').toLowerCase()}
 function matchOwner(o){if(!term)return true;if(hay(o).indexOf(term)>-1)return true;return staffOf(o).some(function(s){return hay(s).indexOf(term)>-1})}
 function matchUser(q){return !term||hay(q).indexOf(term)>-1}
@@ -605,8 +644,14 @@ function saveCreds(id,co,us,nm,em,pw){
     return loadCreds().then(render);
   });
 }
-var COLS='id,email,full_name,role,status,company,username,requested_at,reviewed_at,business_name,business_type,outlets,country,phone,contact_email,signup_source,plan,plan_cycle,plan_extra_outlets,plan_extra_accounts,plan_monthly_total,pay_name,pay_bank,pay_reference,pay_date,pay_amount,pay_note,pay_submitted_at';
-function fetchProfiles(cols){return sb.from('profiles').select(cols).neq('role','master_admin').order('requested_at',{ascending:false}).limit(5000)}
+var COLS='id,email,full_name,role,status,company,username,requested_at,reviewed_at,business_name,business_type,outlets,country,phone,contact_email,signup_source,plan,plan_cycle,plan_extra_outlets,plan_extra_accounts,plan_monthly_total,pay_name,pay_bank,pay_reference,pay_date,pay_amount,pay_note,pay_submitted_at,outlet_names';
+function fetchProfiles(cols){
+  function q(c){return sb.from('profiles').select(c).neq('role','master_admin').order('requested_at',{ascending:false}).limit(5000)}
+  return q(cols).then(function(r){
+    if(r.error&&/outlet_names/i.test(r.error.message||''))return q(cols.replace(',outlet_names',''));
+    return r;
+  });
+}
 function loadAccts(){return loadCreds().then(loadAccts2)}
 function loadAccts2(){
   /* newer databases also have parent_id + outlet (outlet-admins.sql); fall back if they do not */
@@ -637,9 +682,13 @@ function loadAccts2(){
 }
 function setLive(on){isLive=on;var l=$('#live');if(!l)return;l.classList.toggle('on',on);l.querySelector('em').textContent=on?'Live':'Reconnecting'}
 function soon(){clearTimeout(liveT);liveT=setTimeout(loadAccts,250)}
+var pcT=null;
+function soonPlans(){clearTimeout(pcT);pcT=setTimeout(function(){loadPlanChanges();loadAccts()},250)}
 function startLive(){
   /* every change to any account (new company, new user, approve, disable, delete, outlet change) arrives by itself */
   try{sb.channel('acc-live').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},soon).subscribe(function(st){setLive(st==='SUBSCRIBED')})}catch(e){setLive(false)}
+  /* add-on and plan requests (and their approval) arrive by themselves: the user counts and the plan lists update */
+  try{sb.channel('plan-live').on('postgres_changes',{event:'*',schema:'public',table:'plan_change_requests'},soonPlans).subscribe()}catch(e){}
   /* new / changed / deleted inquiries arrive by themselves too */
   try{sb.channel('inq-live').on('postgres_changes',{event:'*',schema:'public',table:IQ},function(){clearTimeout(inqT);inqT=setTimeout(loadInq,250)}).subscribe(function(st){inqLiveOn=st==='SUBSCRIBED'})}catch(e){inqLiveOn=false}
   setInterval(function(){if(!document.hidden&&!inqLiveOn)loadInq()},10000);
@@ -658,6 +707,18 @@ function rpc(name,args,done,okTitle,okSub){
 
 /* ---------- plan change requests (existing accounts) ---------- */
 var planChanges=[];
+function pcKey(q){return q.company||q.business_name||'Company'}
+function pcList(){
+  var o=FA.c!=='all'?owners().find(function(x){return x.id===FA.c}):null;
+  return planChanges.filter(function(q){return !o||pcKey(q)===pcKey(o)}).slice().sort(function(a,b){return pcKey(a).localeCompare(pcKey(b))});
+}
+function pcGroupTr(q,n){
+  var tr=el('tr','grp'),td=el('td');td.colSpan=7;
+  var w=el('div','grp-h');
+  w.appendChild(el('b','',q.business_name||q.company||'Company'));
+  w.appendChild(el('span','grp-n','Admin: @'+(q.username||'')+(q.full_name?' · '+q.full_name:'')+' · '+n+' request'+(n===1?'':'s')));
+  td.appendChild(w);tr.appendChild(td);return tr;
+}
 var PCN={starter:'Starter',business:'Business'},PCC={monthly:'Monthly',biannual:'Every 6 months',annual:'Yearly'};
 function pcLine(plan,cy,xo,xa,tot){return(PCN[plan]||plan)+' · '+(PCC[cy]||cy)+' · USD '+Math.round(tot||0)+'/mo'+(xo?' · +'+xo+' outlet(s)':'')+(xa?' · +'+xa+' account(s)':'')}
 function loadPlanChanges(){sb.rpc('list_plan_changes').then(function(r){planChanges=r.error?[]:(r.data||[]);renderPlanChanges();if(loaded)render()})}
@@ -672,16 +733,23 @@ function pcCell(label,node){var td=el('td');td.setAttribute('data-label',label);
 function renderPlanChanges(){
   var box=document.getElementById('plan-changes');
   if(!box){box=el('div','plan-changes');box.id='plan-changes';var host=$('#l-acc');host.parentNode.insertBefore(box,host)}
+  pcFill(box,false);
+  var pv=document.getElementById('l-plan');if(pv)pcFill(pv,true);
+}
+function pcFill(box,full){
   box.textContent='';
-  if(!planChanges.length){box.hidden=true;return}
+  if(!planChanges.length){box.hidden=!full;if(full)box.appendChild(empty('No plan requests','Plan changes, add-ons and renewals show here when a company asks for them.'));return}
   box.hidden=false;
-  box.appendChild(el('h3','','Plan, add-on and renewal requests ('+planChanges.length+')'));
+  if(!full)box.appendChild(el('h3','','Plan, add-on and renewal requests ('+planChanges.length+')'));
 
   var wrap=el('div','pc-wrap'),t=el('table','pc-table'),thead=el('thead'),hr=el('tr'),tb=el('tbody');
   ['Type','Company','Current plan','Requested plan','Due now','Payment sent','Action'].forEach(function(h){hr.appendChild(el('th','',h))});
   thead.appendChild(hr);t.appendChild(thead);
 
-  planChanges.forEach(function(q){
+  var keys={};planChanges.forEach(function(q){keys[pcKey(q)]=(keys[pcKey(q)]||0)+1});
+  var lastKey=null, list=pcList();
+  list.forEach(function(q){
+    if(pcKey(q)!==lastKey){lastKey=pcKey(q);tb.appendChild(pcGroupTr(q,keys[lastKey]))}
     var tr=el('tr'), isRen=q.kind==='renewal';
     var isAdd=!isRen&&!!q.from_plan&&q.from_plan===q.to_plan&&q.from_cycle===q.to_cycle;
     var dO=(q.to_extra_outlets||0)-(q.from_extra_outlets||0), dA=(q.to_extra_accounts||0)-(q.from_extra_accounts||0);
@@ -715,7 +783,7 @@ function renderPlanChanges(){
 /* ---------- row pieces ---------- */
 function chipFor(q){return el('span','chip'+(isActive(q)?' ok':isPending(q)?' wait':' off'),isActive(q)?'Active':isPending(q)?'Pending':'Disabled')}
 function sub(q){
-  if(isOwner(q))return(q.business_name&&q.business_name!==q.company?q.business_name+' · ':'')+(q.username?'@'+q.username:'')+(q.full_name&&q.full_name!==q.username?' · '+q.full_name:'')||q.email;
+  if(isOwner(q))return(q.company&&q.company!==coName(q)?q.company+' · ':'')+(q.username?'@'+q.username:'')+(q.full_name&&q.full_name!==q.username?' · '+q.full_name:'')||q.email;
   return'@'+(q.username||'')+(q.outlet?' · '+q.outlet:' · All outlets');
 }
 /* payment state of a self sign-up: unpaid (pay later) | submitted (client sent details) | paid (you confirmed) */
@@ -815,6 +883,16 @@ function resetPw(q){
     rpc('set_admin_password',{target:q.id,p_password:v},function(ok){if(ok){showCred(q.company,q.username,v);saveCreds(q.id,null,null,null,null,v)}},'Password changed',label(q));
   });
 }
+function renameCo(q){
+  ask({title:'Rename company',text:'New name for '+coName(q)+'. The sign-in company name stays '+(q.company||'the same')+', so nobody gets locked out. The new name shows everywhere right away.',input:'Company name',ok:'Rename'},function(v){
+    v=String(v||'').replace(/\s+/g,' ').trim();
+    if(!v){toast('Enter a name','The company name cannot be empty.',true);return}
+    if(v.length>60){toast('Too long','Use 60 characters or fewer.',true);return}
+    if(v===coName(q)){return}
+    rpc('admin_rename_company',{target:q.id,p_name:v},null,'Company renamed',v);
+  });
+  var i=$('#md-i');i.value=coName(q);i.maxLength=60;i.select();
+}
 function assignPlan(q){
   var old=document.getElementById('ap-ov');if(old)old.remove();
   var ov=document.createElement('div');ov.id='ap-ov';
@@ -878,6 +956,7 @@ function actions(q,small){
     b('Decline','',function(){ask({title:'Decline this request?',text:coName(q)+' will not be able to sign in. You can enable the account again later.',ok:'Decline',danger:true},function(){rpc('review_access',{target:q.id,decision:'reject'},null,'Request declined',coName(q))})});
   }else b('Reset password','',function(){resetPw(q)});
   if(owner&&(payState(q)==='unpaid'||payState(q)==='submitted')&&!isPending(q))b('Mark paid','pri',function(){markPaid(q)});
+  if(owner&&!isPending(q))b('Rename','',function(){renameCo(q)});
   if(owner&&isActive(q))b('Assign plan','',function(){assignPlan(q)});
   if(!isPending(q)){if(isActive(q))b('Disable','',function(x){setStatus(q,false,x)});else b('Enable','pri',function(x){setStatus(q,true,x)})}
   b(shown[q.id]?'Hide details':'Details','',function(){shown[q.id]=!shown[q.id];render()});
@@ -889,10 +968,10 @@ function dtl(q){
   function f(k,v){if(v){var d=el('div');d.append(el('small','',k),el('b','',v));box.appendChild(d)}}
   f('Type',owner?'Company owner':'Company user');
   f('Company',c.company||q.company);f('Business name',q.business_name);f('Username',c.username||q.username);
-  f('Full name',c.full_name||q.full_name);f('Login email',c.login_email||q.email);f('Contact email',q.contact_email);
+  f('Full name',q.full_name||c.full_name);f('Login email',c.login_email||q.email);f('Contact email',q.contact_email);
   if(!owner)f('Outlet',q.outlet||'All outlets');
   f('Plan',planLabel(q));{var e9=planEnd(q);if(e9){if(e9.pend){f('Plan term',e9.term+' (starts when you approve)');f('Plan ends',e9.term+' after approval · '+e9.est+' if approved today')}else f('Plan ends',e9.date?e9.date+' · '+e9.txt:e9.txt)}}f('Payment',{noplan:'No plan chosen, nothing to pay yet',unpaid:'Unpaid (pay later)',submitted:'Payment sent, not confirmed',paid:'Paid'+(q.paid_at?' · '+new Date(q.paid_at).toLocaleDateString():'')}[payState(q)]||'');f('Payment details',payLine(q));f('Business type',q.business_type);f('Outlets',q.outlets);f('Country',q.country);f('Phone',q.phone);
-  if(owner)f('Users',staffOf(q).length+' of '+MAXU);
+  if(owner){f('Users',staffOf(q).length+' of '+maxUsers(q));f('Outlets',outletsText(q))}
   f('Status',q.status);f('Created',q.requested_at?new Date(q.requested_at).toLocaleString():'');
   var pr=el('div','pr');
   if(c.password){
@@ -921,7 +1000,7 @@ function infoItems(q,owner){
       if(q.outlets)it.push(['Outlets',q.outlets]);
       it.push(['Country',q.country],['Phone',q.phone]);
     }
-    it.push(['Users',staffOf(q).length+' of '+MAXU]);
+    it.push(['Users',staffOf(q).length+' of '+maxUsers(q)]);
   }else{
     var oe=planEnd(ownerOfStaff(q));
     it.push(['Company',coName(q)],['Outlet',q.outlet||'All outlets']);
@@ -981,12 +1060,12 @@ function companyCard(o){
   card.appendChild(flatParts(o,el('div','fc')));
   var us=el('div','us'),h=el('button','us-h'+(shut[o.id]?' shut':''));h.type='button';
   h.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
-  h.appendChild(el('span','','Users of this company'));h.appendChild(el('span','cap',kids.length?kids.length+' of '+MAXU:'none yet'));
+  h.appendChild(el('span','','Users of this company'));h.appendChild(el('span','cap',kids.length?kids.length+' of '+maxUsers(o):'none yet'));
   h.onclick=function(){shut[o.id]=!shut[o.id];render()};
   us.appendChild(h);
   if(!shut[o.id]){
     if(kids.length){var bd=el('div','us-b');kids.forEach(function(k){bd.appendChild(row(k,'nest'))});us.appendChild(bd)}
-    else us.appendChild(el('div','us-n','No users yet. The company admin creates them inside AFPOS (up to '+MAXU+').'));
+    else us.appendChild(el('div','us-n','No users yet. The company admin creates them inside AFPOS (up to '+maxUsers(o)+').'));
   }
   card.appendChild(us);return card;
 }
@@ -1076,8 +1155,8 @@ function renderInq(){
 
 /* ---------- render ---------- */
 /* ---------- table view for Companies and Users, with filters ---------- */
-var FA={p:'all',y:'all'},FU={p:'all',y:'all'};
-var ACC_COLS=['Company','Status','Payment','Plan','Users','Actions'];
+var FA={p:'all',y:'all',c:'all'},FU={p:'all',y:'all',c:'all'};
+var ACC_COLS=['Company','Status','Payment','Plan','Users','Outlets','Actions'];
 var USR_COLS=['User','Company','Status','Plan','Payment','Actions'];
 function ownerOf(q){return isOwner(q)?q:(ownerOfStaff(q)||q)}
 function dueOf(o){var m={monthly:1,biannual:6,annual:12}[o.plan_cycle]||1;return Math.round((o.plan_monthly_total||0)*m)}
@@ -1132,7 +1211,8 @@ function coTr(o){
   tr.appendChild(tdc(chipFor(o)));
   tr.appendChild(tdc(payChip(o)));
   tr.appendChild(tdc(planLabel(o)));
-  tr.appendChild(tdc(staffOf(o).length+' of '+MAXU));
+  tr.appendChild(tdc(staffOf(o).length+' of '+maxUsers(o)));
+  tr.appendChild(tdc(outletsText(o)));
   var ta=el('td');ta.appendChild(actions(o,true));tr.appendChild(ta);
   return tr;
 }
@@ -1145,6 +1225,83 @@ function userTr(q){
   tr.appendChild(tdc(payChip(own)));
   var ta=el('td');ta.appendChild(actions(q,true));tr.appendChild(ta);
   return tr;
+}
+
+/* ---------- company picker for Companies (plan, payment, billing tabs) ---------- */
+function coPick(box,F){
+  box.classList.add('fbar');
+  var l=box.querySelector('[data-co-pick]');
+  if(!l){
+    l=el('label','fsel');l.dataset.coPick='1';l.appendChild(el('span','','Company'));
+    var s0=document.createElement('select');s0.onchange=function(){F.c=this.value;render()};
+    l.appendChild(s0);box.insertBefore(l,box.firstChild);
+  }
+  var s=l.querySelector('select'),opts=[['all','All companies']];
+  owners().forEach(function(o){opts.push([o.id,coName(o)])});
+  if(!opts.some(function(o){return o[0]===F.c}))F.c='all';
+  s.textContent='';
+  opts.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];s.appendChild(op)});
+  s.value=F.c;
+}
+
+/* ---------- users grouped by company: filter by company, owner (admin) on top, company users under it ---------- */
+function usrGroups(){
+  var own=owners(), used={}, out=[];
+  own.forEach(function(o){
+    var s=staffOf(o); s.forEach(function(x){used[x.id]=1});
+    out.push({owner:o, name:coName(o), staff:s});
+  });
+  var orphans=accts.filter(function(q){return !isOwner(q)&&!used[q.id]});
+  if(orphans.length) out.push({owner:null, name:'No company owner', staff:orphans});
+  return out;
+}
+function usrCompanyFilter(box){
+  var l=box.querySelector('[data-fu-co]');
+  if(!l){
+    l=el('label','fsel');l.dataset.fuCo='1';l.appendChild(el('span','','Company'));
+    var s0=document.createElement('select');
+    s0.onchange=function(){FU.c=this.value;render()};
+    l.appendChild(s0);box.insertBefore(l,box.firstChild);
+  }
+  var s=l.querySelector('select'), opts=[['all','All companies']];
+  usrGroups().forEach(function(g){opts.push([g.owner?g.owner.id:'_none',g.name])});
+  if(!opts.some(function(o){return o[0]===FU.c})) FU.c='all';
+  s.textContent='';
+  opts.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];s.appendChild(op)});
+  s.value=FU.c;
+}
+function usrItems(){
+  var out=[];
+  usrGroups().forEach(function(g,i){
+    if(FU.c!=='all'&&(g.owner?g.owner.id:'_none')!==FU.c)return;
+    if(g.owner&&!passF(g.owner,FU))return;
+    if(!g.owner&&(FU.p!=='all'||FU.y!=='all'))return;
+    if(!g.owner&&uf==='owners')return;
+    var staff=uf==='owners'?[]:g.staff.filter(function(s){return !term||matchUser(s)||(g.owner&&matchUser(g.owner))});
+    var showOwner=!!g.owner&&uf!=='staff'&&(!term||matchUser(g.owner)||g.staff.some(matchUser));
+    if(!showOwner&&!staff.length)return;
+    out.push({id:'_g'+i,k:'head',g:g});
+    if(showOwner)out.push({id:g.owner.id,k:'own',q:g.owner});
+    staff.forEach(function(q){out.push({id:q.id,k:'staff',q:q})});
+  });
+  return out;
+}
+function usrRowTr(it){
+  if(it.k==='head'){
+    var tr=el('tr','grp'),td=el('td');td.colSpan=USR_COLS.length;
+    var w=el('div','grp-h');
+    w.appendChild(el('b','',it.g.name));
+    w.appendChild(el('span','grp-n',it.g.staff.length+' user'+(it.g.staff.length===1?'':'s')));
+    if(it.g.owner){
+      var p=planLabel(it.g.owner),y=payChip(it.g.owner);
+      w.appendChild(typeof p==='string'?el('span','',p):p);
+      if(y)w.appendChild(typeof y==='string'?el('span','',y):y);
+    }
+    td.appendChild(w);tr.appendChild(td);return tr;
+  }
+  var r=userTr(it.q);
+  if(it.k==='staff')r.classList.add('sub');
+  return r;
 }
 
 /* ---------- analytics: income from recorded payments ---------- */
@@ -1201,6 +1358,89 @@ function renderAnalytics(){
   });
   box.appendChild(mb);
 }
+/* ---------- Plan page: every company with a plan, the users under it, and until when ---------- */
+var PLAN_COLS=['','Company','Admin','Users on this plan','Outlets','Plan','Ends','Status','Remind'];
+var REM={};
+var PLAN_NOTE='Hi! Your AdFlare plan ends soon. Please renew in Plans & billing to keep your features open.';
+function remCount(){var n=Object.keys(REM).filter(function(k){return REM[k]}).length;var b=$('#rem-sel');if(b){b.textContent='Remind selected ('+n+')';b.disabled=!n}}
+function remSend(ids,defMsg,title){
+  ask({title:title,text:'The company admin sees this message as a notification in AFPOS.',input:'Message',ok:'Send reminder'},function(v){
+    var msg=(v||'').trim();if(!msg)return;
+    sb.rpc('master_send_reminder',{p_owners:ids,p_message:msg}).then(function(r){
+      if(r.error){toast('Could not send',nice(r.error.message)||'Try again.',true);return}
+      toast('Reminder sent',ids.length+(ids.length===1?' company':' companies')+' will see it in AFPOS.');
+      ids.forEach(function(id){delete REM[id]});remCount();renderPlansActive();
+    });
+  });
+  setTimeout(function(){var i=$('#md-i');if(i)i.value=defMsg},0);
+}
+$('#rem-sel').onclick=function(){
+  var ids=Object.keys(REM).filter(function(k){return REM[k]});if(!ids.length)return;
+  remSend(ids,PLAN_NOTE,'Remind '+ids.length+' compan'+(ids.length===1?'y':'ies')+'?');
+};
+/* custom notification to every approved company admin and company user: title, then message */
+$('#rem-broadcast').onclick=function(){
+  ask({title:'Notify all users',text:'Every approved company admin and company user gets this as a notification in AFPOS.',input:'Title, e.g. Holiday notice',ok:'Next'},function(t){
+    var title=(t||'').trim();if(!title)return;
+    ask({title:'Write the message',text:'This is what everyone reads in the notification bell.',input:'Message',ok:'Send to all'},function(m){
+      var msg=(m||'').trim();if(!msg)return;
+      sb.rpc('master_broadcast',{p_title:title,p_message:msg}).then(function(r){
+        if(r.error){toast('Could not send',nice(r.error.message)||'Try again.',true);return}
+        toast('Notification sent',(r.data||0)+(r.data===1?' user':' users')+' will see it in AFPOS.');
+      });
+    });
+  });
+};
+$('#rem-all').onclick=function(){
+  ask({title:'Send 7-day reminders now?',text:'Every company whose plan ends within 7 days gets a reminder now. The system also sends these every morning by itself.',ok:'Send now'},function(){
+    sb.rpc('master_send_reminders_now').then(function(r){
+      if(r.error){toast('Could not send',nice(r.error.message)||'Try again.',true);return}
+      toast('Reminders sent',(r.data||0)+(r.data===1?' company':' companies')+' notified.');
+    });
+  });
+};
+function plansTr(q){
+  var tr=el('tr',isOff(q)?'off':'');
+  var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!REM[q.id];cb.setAttribute('aria-label','Select '+coName(q));
+  cb.onchange=function(){if(cb.checked)REM[q.id]=true;else delete REM[q.id];remCount()};
+  var ct=el('td');ct.appendChild(cb);tr.appendChild(ct);
+  tr.appendChild(nameCell(coName(q),coName(q),q.company&&q.company!==coName(q)?q.company:''));
+  tr.appendChild(tdc('@'+(q.username||'')+(q.full_name?' · '+q.full_name:'')));
+  var st=staffOf(q),u=el('div');
+  if(!st.length)u.appendChild(el('span','tsub','No users yet'));
+  st.forEach(function(x){u.appendChild(el('div','',label(x)+' (@'+(x.username||'')+')'))});
+  tr.appendChild(tdc(u));
+  tr.appendChild(tdc(outletsText(q)));
+  tr.appendChild(tdc(planLabel(q)));
+  var e=planEnd(q),ends=el('div');
+  ends.appendChild(el('div','',e&&e.date?'Until '+e.date:'No end date'));
+  var c=endChip(q);if(c)ends.appendChild(c);
+  tr.appendChild(tdc(ends));
+  tr.appendChild(tdc(chipFor(q)));
+  var rb=el('button','btn sm','Remind');rb.type='button';
+  var pe=planEnd(q);
+  rb.onclick=function(){remSend([q.id],pe&&pe.date?'Your AdFlare plan ends on '+pe.date+'. Please renew in Plans & billing to keep your features open.':PLAN_NOTE,'Remind '+coName(q)+'?')};
+  var ra=el('td');ra.appendChild(rb);tr.appendChild(ra);
+  return tr;
+}
+function renderPlansActive(){
+  var box=$('#l-plans');if(!box)return;
+  var list=owners().filter(function(q){return q.plan&&!isPending(q)&&(FA.c==='all'||q.id===FA.c)});
+  list.sort(function(a,b){var x=a.period_end?+new Date(a.period_end):1e15,y=b.period_end?+new Date(b.period_end):1e15;return x-y});
+  remCount();
+  tblFill(box,list,empty('No active plans','Companies with an approved plan show here, with the users under them and the date it ends.'),PLAN_COLS,plansTr);
+}
+
+/* ---------- billing page: payments by state, filtered by company ---------- */
+var BT='sent';
+function renderBill(){
+  var box=$('#l-bill');if(!box)return;
+  var want=BT==='sent'?'submitted':BT==='unpaid'?'unpaid':'paid';
+  var pool=owners().filter(function(o){return !isOff(o)&&payState(o)===want&&(FA.c==='all'||o.id===FA.c)});
+  var none=BT==='sent'?empty('No payments to confirm','When a client sends their transfer reference it shows up here.'):BT==='unpaid'?empty('Nothing unpaid','Companies that chose pay later show up here.'):empty('No paid companies yet','Companies you confirmed payment for show up here.');
+  tblFill(box,pool,none,ACC_COLS,coTr);
+  document.querySelectorAll('#btabs button').forEach(function(x){x.classList.toggle('on',x.dataset.b===BT)});
+}
 function render(){
   var own=owners(),on=own.filter(isActive),wait=own.filter(isPending),off=own.filter(isOff),staff=accts.filter(function(q){return !isOwner(q)});
   function set(id,v){$(id).textContent=v}
@@ -1231,29 +1471,41 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.s===tab)});
   var pool=tab==='all'?own:tab==='active'?on:tab==='pending'?wait:tab==='unpaid'?unp:tab==='sent'?sent:off;
   fbarBuild($('#fbar-acc'),FA);
-  tblFill($('#l-acc'),pool.filter(matchOwner).filter(function(q){return passF(q,FA)}),
+  coPick($('#fbar-acc'),FA);
+  renderPlanChanges();
+  tblFill($('#l-acc'),pool.filter(matchOwner).filter(function(q){return passF(q,FA)&&(FA.c==='all'||q.id===FA.c)}),
     term?empty('No match','Nothing found for "'+term+'".'):tab==='active'?empty('No active companies','Press Create account to add one.'):tab==='pending'?empty('No pending requests','New sign-ups from the AFPOS page show up here for your approval.'):tab==='sent'?empty('No payments to confirm','When a client sends their transfer reference it shows up here.'):tab==='unpaid'?empty('Nothing unpaid','Every account chose to pay now or has paid.'):tab==='off'?empty('No disabled companies',''):empty('No companies yet','Press Create account to add one.'),ACC_COLS,coTr);
   document.querySelectorAll('#utabs button').forEach(function(x){x.classList.toggle('on',x.dataset.u===uf)});
   var up=uf==='owners'?own:uf==='staff'?staff:accts;
   fbarBuild($('#fbar-usr'),FU);
-  tblFill($('#l-usr'),up.filter(matchUser).filter(function(q){return passF(q,FU)}),term?empty('No match','Nothing found for "'+term+'".'):empty('No users','Nobody here yet.'),USR_COLS,userTr);
+  usrCompanyFilter($('#fbar-usr'));
+  tblFill($('#l-usr'),usrItems(),term?empty('No match','Nothing found for "'+term+'".'):empty('No users','Nobody here yet.'),USR_COLS,usrRowTr);
   var dt=document.getElementById('dtoday');if(dt)dt.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  coPick($('#fbar-plan'),FA);
+  coPick($('#fbar-bill'),FA);
+  renderBill();
+  renderPlansActive();
+  set('#nv-n4',planChanges.length);set('#nv-n5',sent.length+unp.length);
+  set('#b-sent',sent.length);set('#b-unpaid',unp.length);set('#b-paid',own.filter(function(q){return !isOff(q)&&payState(q)==='paid'}).length);
   renderAnalytics();
   renderInq();
   bellCount();if(!$('#np').hidden)renderBell();
 }
-var TITLES={dash:'Dashboard',acc:'Companies',usr:'Users',inq:'Inquiries'};
+var TITLES={dash:'Dashboard',acc:'Companies',plan:'Plan',bill:'Billing',usr:'Users',inq:'Inquiries'};
+var VIEWS=['dash','acc','plan','bill','usr','inq'];
 function go(v){
   view=v;
-  $('#v-dash').hidden=v!=='dash';$('#v-acc').hidden=v!=='acc';$('#v-usr').hidden=v!=='usr';$('#v-inq').hidden=v!=='inq';
-  $('#nv-dash').classList.toggle('on',v==='dash');$('#nv-acc').classList.toggle('on',v==='acc');$('#nv-usr').classList.toggle('on',v==='usr');$('#nv-inq').classList.toggle('on',v==='inq');
-  $('#ttl').textContent=TITLES[v];$('#srch').hidden=v==='dash';$('#q').placeholder=v==='inq'?'Search name, email, project':'Search company, user, outlet';
+  VIEWS.forEach(function(x){$('#v-'+x).hidden=x!==v;$('#nv-'+x).classList.toggle('on',x===v)});
+  $('#ttl').textContent=TITLES[v];$('#srch').hidden=v==='dash'||v==='plan'||v==='bill';$('#q').placeholder=v==='inq'?'Search name, email, project':'Search company, user, outlet';
   bell(false);scrollTo(0,0);
 }
 $('#nv-dash').onclick=function(){go('dash')};
 $('#nv-acc').onclick=function(){go('acc')};
 $('#nv-usr').onclick=function(){go('usr')};
 $('#nv-inq').onclick=function(){go('inq')};
+$('#nv-plan').onclick=function(){go('plan')};
+$('#nv-bill').onclick=function(){go('bill')};
+document.querySelectorAll('#btabs button').forEach(function(b){b.onclick=function(){BT=b.dataset.b;renderBill()}});
 document.querySelectorAll('#itabs button').forEach(function(b){b.onclick=function(){iTab=b.dataset.i;inqKeep={};renderInq()}});
 $('#vall').onclick=function(){tab='active';go('acc');render()};
 $('#all').onclick=function(){tab='all';go('acc');render()};

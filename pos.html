@@ -381,6 +381,9 @@
   <!-- Match AdFlare index desktop sizing and loading scale. Mobile remains unchanged. -->
   <link rel="stylesheet" href="scale.css?v=20261118">
   <link rel="stylesheet" href="login-landscape.css?v=20261126">
+  <style>
+    :root{--text:#111111;--fg:17,17,17;--bg-rgb:255,255,255;--menu-bg:#ffffff;--menu-hover:rgba(0,0,0,.06);--steel-gray:#555a60}
+  </style>
 <style>
 /* ---------- login page scrolls: sign-in card first screen, plans below ---------- */
 html{scroll-behavior:smooth}
@@ -395,6 +398,26 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
 .pl-cue:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media (max-width:880px){.pl-cue{position:static;transform:none;margin:14px auto 0;display:flex;width:max-content}}
 @keyframes plbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+/* ---------- phone fix: the card must use the full phone width ----------
+   body had place-items:center while being display:block, so the card shrank to its content (about 220px wide):
+   Remember me wrapped, Forgot password ran outside the card, placeholders were cut. Stretch it instead. */
+@media (max-width:880px){
+  body.afpos-login{place-items:stretch!important;justify-items:stretch!important;align-items:start!important}
+  .login-screen{width:100%;max-width:100%}
+  body.afpos-login .shell{width:100%;max-width:440px;margin-inline:auto;overflow-x:clip}
+  .login-screen{overflow-x:clip}
+  html:has(body.afpos-login){overflow-x:hidden!important}
+}
+@media (max-width:600px){
+  body.afpos-login .shell{max-width:420px}
+  .opts{flex-wrap:nowrap;gap:10px}
+  .rm{white-space:nowrap;flex:none}
+  .fgp{flex:none;white-space:nowrap}
+  /* shorter preview so the sign-in form shows on the first screen */
+  body.afpos-login .side{padding-top:34px}
+  body.afpos-login .stage{height:clamp(170px,24dvh,210px)}
+}
+@media (max-width:400px){.v-up .opt span{font-size:12.5px;padding-left:4px;padding-right:4px;white-space:nowrap}}
 
 /* ---------- plans & pricing ---------- */
 .plans{position:relative;padding:72px 16px 88px;scroll-margin-top:0}
