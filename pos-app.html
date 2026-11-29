@@ -417,6 +417,7 @@ html.drawer-open{overflow:hidden!important}
 .bar-col:first-child .bar-tip{left:0;--tx:0%}
 .bar-col:last-child .bar-tip{left:auto;right:0;--tx:0%}
 .lc-still .lc-svg,.lc-still .lc-dot,.lc-still .bar-wrap i{animation:none!important}
+.io-ready .home-grid .card:not(.in-view) :is(.lc-svg,.lc-dot,.bar-wrap i){animation-play-state:paused}
 .sales-detail{grid-column:1/-1;min-height:0!important;display:none;scroll-margin:86px 0 18px;padding-bottom:6px;border-color:var(--t-f6ccd1,#f6ccd1);background:linear-gradient(180deg,var(--t-fff7f8,#fff7f8),var(--paper,#fff) 90px)}
 .sales-detail.is-open{display:block;animation:sd-in .5s cubic-bezier(.2,.85,.25,1) backwards}
 .sales-detail.is-closing{display:block;animation:sd-out .17s ease-in forwards}
@@ -594,6 +595,22 @@ html[data-theme="pink"]{--t-4a2029:#4a2034;--t-4b2831:#4b2838;--t-b42030:#b42065
 fa-list{display:block;margin:6px 0;padding:6px 8px;border:1px solid rgba(var(--rgb-b,239,41,59),.22);border-radius:8px;background:rgba(127,127,127,.08)}fa-list>div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}fa-list>div b{white-space:nowrap}
 .flare-go:hover{text-decoration:underline}
 .flare-chips{display:flex;flex-wrap:wrap;gap:5px}
+.flare-sugg{display:flex;align-items:center;gap:6px;box-sizing:border-box;height:34px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);transition:height .3s ease,margin-top .3s ease,padding-top .3s ease,border-top-width .3s ease,border-color .3s ease}
+.flare-sugg.is-closed{height:0;margin-top:0;padding-top:0;border-top-width:0}
+.flare-sugg.is-closed .flare-sugg-btn{position:absolute;left:16px;bottom:-10px;width:20px;height:20px;z-index:3;background:var(--paper,#fff);box-shadow:0 3px 8px rgba(var(--rgb-b,239,41,59),.22);animation:flSuggPop .32s cubic-bezier(.2,.9,.3,1.3) both}
+.flare-sugg.is-closed .flare-sugg-btn:hover{background:var(--brand)}
+@keyframes flSuggPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+.flare-log{align-content:start;transition:min-height .3s ease,max-height .3s ease}
+.flare-sugg-btn{flex:none;width:22px;height:22px;display:grid;place-items:center;padding:0;border:1px solid rgba(var(--rgb-b,239,41,59),.3);border-radius:50%;background:rgba(255,255,255,.85);color:var(--brand);cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.flare-sugg-btn:hover{background:var(--brand);color:#fff}
+.flare-sugg-btn svg{width:13px;height:13px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.flare-sugg-btn.is-closed svg{transform:rotate(180deg)}
+.flare-sugg-in{flex:1;min-width:0;display:grid;grid-template-columns:1fr;overflow:hidden;opacity:1;transform:none;transition:grid-template-columns .3s cubic-bezier(.2,.8,.2,1),opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.flare-sugg-in>.flare-chips{min-width:0}
+.flare-sugg.is-closed .flare-sugg-in{grid-template-columns:0fr;opacity:0;transform:translateX(-16px);visibility:hidden;transition:grid-template-columns .3s cubic-bezier(.2,.8,.2,1),opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+html:has(.pt-tour.is-on) .flare-sugg.is-closed .flare-sugg-in{grid-template-columns:1fr;opacity:1;transform:none;visibility:visible}
+html:has(.pt-tour.is-on) .flare-sugg.is-closed{height:34px;margin-top:8px;padding-top:8px;border-top-width:1px}
+html:has(.pt-tour.is-on) .flare-sugg.is-closed .flare-sugg-btn{position:static;width:22px;height:22px;box-shadow:none;animation:none}
 .flare-chip{padding:4px 10px;border:1px solid rgba(var(--rgb-b,239,41,59),.3);border-radius:999px;background:rgba(255,255,255,.85);color:var(--brand);font-size:8px;font-weight:750;cursor:pointer;transition:background .15s,color .15s,transform .15s}
 .flare-chip:hover{background:var(--brand);color:#fff;transform:translateY(-1px)}
 .flare-ask{display:flex;gap:5px}
@@ -624,7 +641,7 @@ fa-list{display:block;margin:6px 0;padding:6px 8px;border:1px solid rgba(var(--r
 .flare-tools{display:inline-flex;gap:2px}
 .flare-tool{width:22px;height:22px;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
 .flare-tool:hover{background:var(--brand-soft);color:var(--brand)}
-.flare-tool[aria-pressed="true"]{color:var(--brand)}
+.flare-tool[aria-pressed="true"]{color:var(--brand)}.flare-tools{align-items:center}.flare-help{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-right:6px;padding:4px 10px;border:1px solid rgba(37,211,102,.45);border-radius:999px;background:rgba(37,211,102,.1);color:#128c4a;font-size:8px;font-weight:750;line-height:1.2;white-space:nowrap;text-decoration:none;transition:background .15s,transform .15s,box-shadow .15s}.flare-help svg{width:11px;height:11px;flex:none}.flare-help:hover{background:#25d366;border-color:#25d366;color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,211,102,.3)}@media(max-width:520px){.flare-help span{display:none}.flare-help{padding:4px 6px}}
 .flare-log{max-height:84px;min-height:36px;overflow-y:auto;display:grid;gap:5px;padding-right:2px;scroll-behavior:smooth;scrollbar-width:thin}
 .flare-msg{max-width:94%;font-size:10px;line-height:1.5;animation:flPop .25s ease}
 .flare-msg.me{justify-self:end;padding:5px 11px;border-radius:12px 12px 3px 12px;background:var(--brand);color:#fff;font-weight:600}
@@ -916,6 +933,25 @@ button.inv-kpi.is-on{border-color:var(--ink-2);box-shadow:none;background:var(--
 .an-play #inv-card tbody tr{animation:an-row .55s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*55ms + .95s)}
 .an-play #inv-card .inv-count{animation:an-pop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:1.15s}
 .an-play #inv-card .table-footer,.an-play #inv-card .inv-note{animation:an-fade .6s ease both;animation-delay:1.4s}
+/* ===== intro animation for Sales analytics + Inventory analytics (same feel as Analytics) ===== */
+.ew-wrap{display:contents}
+.ew-play .page-heading{animation:an-head .55s cubic-bezier(.2,.8,.2,1) both}
+.ew-play .ew-filters{animation:an-rise .65s cubic-bezier(.2,.85,.25,1) both;animation-delay:.1s}
+.ew-play .ew-card:not(.ew-filters){animation:an-rise .7s cubic-bezier(.2,.85,.25,1) both;animation-delay:.25s}
+.ew-play .ew-tabs{animation:an-fade .5s ease both;animation-delay:.5s}
+.ew-play .ew-kpi{animation:an-rise .6s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*80ms + .45s)}
+.ew-play .ew-h{animation:an-fade .5s ease both;animation-delay:.9s}
+.ew-play .ew-bars i{transform-origin:50% 100%;animation:bar-grow .8s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*18ms + .8s)}
+.ew-play .ew-bars em{animation:an-pop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:1.5s}
+.ew-play .ew-health i{transform-origin:0 50%;animation:an-fill .9s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*120ms + .9s)}
+.ew-play .ew-health-k span{animation:an-fade .5s ease both;animation-delay:1.4s}
+.ew-play .ew-tbl tbody tr{animation:an-row .5s cubic-bezier(.2,.85,.25,1) both}
+.ew-play .ew-tbl tbody tr:nth-child(1){animation-delay:0.85s}.ew-play .ew-tbl tbody tr:nth-child(2){animation-delay:0.91s}.ew-play .ew-tbl tbody tr:nth-child(3){animation-delay:0.97s}.ew-play .ew-tbl tbody tr:nth-child(4){animation-delay:1.03s}.ew-play .ew-tbl tbody tr:nth-child(5){animation-delay:1.09s}.ew-play .ew-tbl tbody tr:nth-child(6){animation-delay:1.15s}.ew-play .ew-tbl tbody tr:nth-child(7){animation-delay:1.21s}.ew-play .ew-tbl tbody tr:nth-child(8){animation-delay:1.27s}.ew-play .ew-tbl tbody tr:nth-child(9){animation-delay:1.33s}.ew-play .ew-tbl tbody tr:nth-child(10){animation-delay:1.39s}.ew-play .ew-tbl tbody tr:nth-child(11){animation-delay:1.45s}.ew-play .ew-tbl tbody tr:nth-child(12){animation-delay:1.51s}
+.ew-play .ew-bar i{transform-origin:0 50%;animation:an-fill 1s cubic-bezier(.2,.85,.25,1) both;animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){.ew-play,.ew-play *{animation:none!important}}
+/* Flare quick chips: always one line (scrolls sideways on very small screens) */
+.flare-chips,.brand-banner .flare-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.flare-chips::-webkit-scrollbar{display:none}.flare-chip{flex:none;white-space:nowrap}
+
 @media (prefers-reduced-motion:reduce){.an-play .inventory-kpis .card,.an-play #inv-card,.an-play #inv-card *{animation:none!important}}
 </style>
 <style>
@@ -1374,7 +1410,8 @@ html[data-mode="dark"] .inv-days.d-warn{color:#e8b25a}html[data-mode="dark"] .in
 .ew-frow{display:grid;grid-template-columns:200px 1fr;gap:10px}.ew-fgrid{display:grid;grid-template-columns:auto 1fr;gap:28px}.ew-dates{display:flex;align-items:center;gap:8px}.ew-chips{display:flex;gap:8px;flex-wrap:wrap}
 .ew-chip-b{border:1px solid var(--line);background:var(--paper);border-radius:8px;height:36px;padding:0 14px;cursor:pointer;font:inherit;color:var(--ink)}.ew-chip-b.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .ew-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px}.ew-kpi{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;gap:4px}.ew-kpi span{color:var(--muted);font-size:12px}.ew-kpi b{font-size:18px}
-.ew-h{margin:18px 0 8px;font-size:14px}.ew-h2{margin:18px 0 10px;font-size:19px}.ew-bars{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:1px solid var(--line);padding:6px 2px 0;overflow-x:auto}.ew-bars>div{flex:1;min-width:14px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.ew-bars i{width:100%;background:var(--brand);border-radius:3px 3px 0 0;display:block}.ew-bars span{font-size:9px;color:var(--muted)}
+.ew-h{margin:18px 0 8px;font-size:14px}.ew-h2{margin:18px 0 10px;font-size:19px}.ew-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(12px,1fr);align-items:end;gap:6px;height:200px;border-bottom:1px solid var(--line);padding:8px 4px 0;overflow-x:auto;background:linear-gradient(to bottom,transparent calc(25% - 1px),var(--line) calc(25% - 1px) 25%,transparent 25%,transparent calc(50% - 1px),var(--line) calc(50% - 1px) 50%,transparent 50%,transparent calc(75% - 1px),var(--line) calc(75% - 1px) 75%,transparent 75%) 0 0/100% calc(100% - 18px) no-repeat}.ew-bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}.ew-bars i{width:min(100%,26px);background:var(--brand);border-radius:4px 4px 0 0;display:block;min-height:2px}.ew-bars i.zero{background:var(--line);height:2px!important}.ew-bars em{font-style:normal;font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}.ew-bars span{font-size:9.5px;color:var(--muted);height:14px;line-height:14px;white-space:nowrap}
+.ew-health{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0 10px}.ew-health i{display:block;height:100%}.ew-health-k{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted)}.ew-health-k span{display:inline-flex;align-items:center;gap:6px}.ew-health-k b{color:var(--ink)}.ew-health-k u{width:8px;height:8px;border-radius:50%;display:inline-block;text-decoration:none}
 .ew-bar{position:relative;height:18px;background:var(--wash);border-radius:5px;min-width:90px}.ew-bar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--brand) 55%,var(--paper));border-radius:5px}.ew-bar span{position:relative;font-size:11px;padding-left:7px;line-height:18px}
 .ew-hero{position:relative;overflow:hidden;border-radius:16px;padding:28px 30px;background:linear-gradient(120deg,var(--brand-dark,var(--brand)),var(--brand));color:#fff;margin-bottom:6px}.ew-hero h2{margin:12px 0 6px;font-size:30px}.ew-hero p{margin:0;max-width:540px;opacity:.92}.ew-hero-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:4px 12px}.ew-hero-i{position:absolute;right:34px;top:50%;transform:translateY(-50%);opacity:.18}
 .ew-supgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.ew-sup{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}.ew-sup-h{display:flex;gap:12px;align-items:center}.ew-sup-h h3{margin:0;font-size:16px}.ew-sup-h small{color:var(--muted)}
@@ -2820,11 +2857,14 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     cloud.started = true;
     const cid = cloud.ctx.company_id;
     try { cSb().channel("afpos-data-" + cid).on("postgres_changes", { event: "*", schema: "public", table: "pos_rows", filter: "company_id=eq." + cid }, (p) => { if (p.new && p.new.coll) { cloud.queue.push(p.new); cDrain(); } }).subscribe(); } catch (e) {}
-    if (cloud.uid) try { cSb().channel("afpos-kv-" + cloud.uid).on("postgres_changes", { event: "*", schema: "public", table: "pos_user_kv", filter: "user_id=eq." + cloud.uid }, (p) => { const r = p.new; if (!r || r.key !== COLS_KEY) return; if (JSON.stringify(cloud.kv[COLS_KEY]) === JSON.stringify(r.data)) return; cloud.kv[COLS_KEY] = r.data; if (!state.modal) rootRender(); }).subscribe(); } catch (e) {}
+    if (cloud.uid) try { cSb().channel("afpos-kv-" + cloud.uid).on("postgres_changes", { event: "*", schema: "public", table: "pos_user_kv", filter: "user_id=eq." + cloud.uid }, (p) => { const r = p.new; if (r && r.key === APPEAR_KEY) { cloud.kv[APPEAR_KEY] = r.data; applyCloudAppearance(r.data); return; } if (!r || r.key !== COLS_KEY) return; if (JSON.stringify(cloud.kv[COLS_KEY]) === JSON.stringify(r.data)) return; cloud.kv[COLS_KEY] = r.data; if (!state.modal) rootRender(); }).subscribe(); } catch (e) {}
     /* the master admin can rename the company: the new name shows here at once */
     if (cloud.uid) try { cSb().channel("afpos-biz-" + cloud.uid).on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles", filter: "id=eq." + cloud.uid }, (p) => { const nm = p.new && String(p.new.business_name || "").trim(); if (nm && state.settings && state.settings.storeName !== nm) { state.settings.storeName = nm; save(); render(); } }).subscribe(); } catch (e) {}
     setInterval(cPoll, 20000);
     setInterval(cDrain, 1000);
+    /* appearance follows the account: re-check now and then, in case realtime is off for pos_user_kv */
+    setInterval(() => { if (!document.hidden) pullAppearance(); }, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullAppearance(); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) cPoll(); });
   }
   var kvTimer;
@@ -3491,7 +3531,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const list = [];
     const subN = window.__afSub;
     if (subN && subN.status && subN.status !== "active") list.push({ id: "sub-" + subN.status + (subN.pending ? "-p" : ""), tone: subN.status === "expired" || subN.status === "noplan" ? "red" : "amber", title: subN.status === "noplan" ? "No active plan" : subN.status === "expired" ? "Subscription ended" : `Renewal due in ${Math.max(0, subN.days_left)} day${subN.days_left === 1 ? "" : "s"}`, detail: subN.status === "noplan" ? "Choose a plan in Plan & billing" : subN.pending ? "Renewal waiting for approval and payment" : "Renew in Plan & billing", view: "settings-plans" });
-    (window.__afNotices || []).forEach((n) => list.push({ id: "nt-" + n.id, tone: n.kind === "renewal" ? "amber" : "blue", title: n.title, detail: n.body, view: n.kind === "renewal" ? "settings-plans" : "" }));
+    (window.__afNotices || []).forEach((n) => list.push({ id: "nt-" + n.id, nid: n.id, read: !!n.read_at, tone: n.kind === "renewal" || n.kind === "expired" ? "amber" : n.kind === "plan" ? "green" : "blue", title: n.title, detail: n.body, view: n.kind === "renewal" || n.kind === "expired" || n.kind === "plan" ? "settings-plans" : "" }));
     const out = d2.products.filter((p) => p.tracked !== false && Number(p.stockQty) <= 0).length;
     const low = d2.products.filter((p) => p.tracked !== false && productStatus(p) === "Low stock").length;
     if (out) list.push({ id: "out", tone: "red", title: `${out} product${out > 1 ? "s" : ""} out of stock`, detail: "Reorder to avoid missed sales", view: "inventory" });
@@ -3513,7 +3553,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     /* the bell is for alerts and messages only. Activity ("Deleted ...", "Updated QT-...", "Counter opened ...") lives in the Activity list, not here. */
     return list;
   }
-  var notificationSignature = () => notifications().map((n) => n.id).join("|");
+  var notificationSignature = () => notifications().filter((n) => !n.read).map((n) => n.id).join("|");
   function globalSearch(query) {
     const q = query.trim().toLowerCase();
     if (q.length < 2) return [];
@@ -5295,6 +5335,12 @@ ${body}`);
   window.__afRefreshPlans = function () { state.planFetchedAt = 0; return rootRender(); };
   window.__afToast = function (m, t) { return toast(m, t); };
   window.__afOpenNotif = function () { state.popover = "notif"; return rootRender(); };
+  window.__afGo = function (v) { go(v); };
+  window.__afSysNotice = function (id) {
+    const n = notifications().find((x) => x.id === id);
+    if (!n) return null;
+    return { sys: true, tone: n.tone, title: n.title, body: n.detail, view: n.view, viewLabel: n.view && pageMeta[n.view] ? pageMeta[n.view].title : "" };
+  };
   function renderTopbar(meta) {
     const sig = notificationSignature();
     const unseen = sig && sig !== state.notifSeen;
@@ -5312,8 +5358,13 @@ ${body}`);
     </header>`;
   }
   function renderNotifPop() {
-    const list = notifications();
-    return `<div class="pop pop-notif" role="dialog" aria-label="Notifications"><div class="pop-head"><b>Notifications</b><button type="button" class="text-action" data-action="mark-seen">Mark all read</button></div><div class="pop-list">${list.length ? list.map((n) => `<button type="button" class="pop-item" ${n.view ? `data-view="${n.view}"` : 'data-action="close-pop"'}><i class="activity-dot ${esc(n.tone)}"></i><span><b>${esc(n.title)}</b><small>${esc(n.detail)}</small></span></button>`).join("") : '<div class="pop-empty">You&rsquo;re all caught up.</div>'}</div></div>`;
+    const all = notifications(), f = state.notifFilter || "all";
+    const unreadN = all.filter((n) => !n.read).length, readN = all.length - unreadN;
+    const list = f === "unread" ? all.filter((n) => !n.read) : f === "read" ? all.filter((n) => n.read) : all;
+    const tab = (id, label, c) => `<button type="button" class="pop-tab${f === id ? " is-on" : ""}" data-action="notif-filter" data-filter="${id}">${label}${c ? ` <em>${c}</em>` : ""}</button>`;
+    const item = (n) => `<button type="button" class="pop-item${n.read ? " is-read" : ""}" ${n.nid ? `data-notice="${esc(n.nid)}" data-action="close-pop"` : n.view ? `data-sys="${esc(n.id)}" data-action="close-pop"` : 'data-action="close-pop"'}><i class="activity-dot ${esc(n.tone)}"></i><span><b>${esc(n.title)}</b><small>${esc(n.detail)}</small></span></button>`;
+    const empty = f === "read" ? "No read notifications yet." : f === "unread" ? "You&rsquo;re all caught up." : "You&rsquo;re all caught up.";
+    return `<div class="pop pop-notif" role="dialog" aria-label="Notifications"><div class="pop-head"><b>Notifications</b><button type="button" class="text-action" data-action="mark-seen">Mark all read</button></div><div class="pop-tabs">${tab("all", "All", "")}${tab("unread", "Unread", unreadN)}${tab("read", "Read", readN)}</div><div class="pop-list">${list.length ? list.map(item).join("") : `<div class="pop-empty">${empty}</div>`}</div></div>`;
   }
   function renderProfilePop() {
     return `<div class="pop pop-profile" role="menu"><div class="pop-user"><span class="avatar">${esc(initials(userName()))}</span><span><b>${esc(userName())}</b><small>${esc(displayName())}</small></span></div>
@@ -5337,7 +5388,7 @@ ${body}`);
     const step = Math.ceil(items.length / max);
     return items.map((x, i) => i % step === 0 ? x : "");
   };
-  var chartAnimKey = null, analyticsAnimKey = null, inventoryAnimKey = null;
+  var chartAnimKey = null, analyticsAnimKey = null, inventoryAnimKey = null, ewSalesKey = null, ewInvKey = null;
   function chartPickKey() {
     return `${state.period}|${state.outlet}`;
   }
@@ -5519,7 +5570,7 @@ ${body}`);
 
   function flareMoney(n) { return `<b>${money(n)}</b>`; }
   function flareInsight() {
-    const n = notifications().find((x) => !x.activity);
+    const n = notifications().find((x) => !x.activity && !x.read);
     if (n) return `<b>${esc(n.title)}.</b> ${esc(n.detail)}.`;
     const m = homeMetrics();
     return `Hi! ${esc(state.period)}: ${flareMoney(m.net)} from <b>${m.count}</b> sale${m.count === 1 ? "" : "s"}. Ask me anything about your store.`;
@@ -5875,12 +5926,55 @@ ${body}`);
   var FL_SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var FL_STT_LANG = "en-US", flRec = null, flListening = false;
   var flPoke = { n: 0, t: 0, away: false, gone: false, hold: false, idle: null, leave: null, back: null };
+  var FL_WA_NUM = "9607862274";
+  var ICO_WA = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 01-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>';
+  function flWaHref() {
+    return "https://wa.me/" + FL_WA_NUM + "?text=" + encodeURIComponent("Hi AdFlare, I need help with AFPOS. ");
+  }
+  var flSuggOpen = true;
+  try { flSuggOpen = localStorage.getItem("afpos-flare-sugg") !== "0"; } catch (e) {}
+  var ICO_CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  var SG_EXTRA = 42; /* row height (34) + gap (8): this is what the chat area gains while the suggestions are hidden */
+  function flFitLog(bubble, closed, instant) {
+    const log = bubble && bubble.querySelector(".flare-log");
+    if (!log) return;
+    if (closed) {
+      if (log.dataset.fit) return;
+      const h = log.offsetHeight, mh = parseFloat(getComputedStyle(log).maxHeight);
+      log.style.transition = "none";
+      log.style.minHeight = h + "px";
+      void log.offsetHeight;
+      log.style.transition = instant ? "none" : "";
+      log.style.minHeight = (h + SG_EXTRA) + "px";
+      if (isFinite(mh)) log.style.maxHeight = (mh + SG_EXTRA) + "px";
+      if (instant) { void log.offsetHeight; log.style.transition = ""; }
+      log.dataset.fit = "1";
+    } else if (log.dataset.fit) {
+      log.style.minHeight = ""; log.style.maxHeight = ""; delete log.dataset.fit;
+    }
+  }
+  var flFitQ = 0;
+  function flFitAll() { document.querySelectorAll(".flare-sugg.is-closed").forEach((r) => flFitLog(r.closest(".flare-bubble"), true, true)); }
+  try { new MutationObserver(() => { if (flFitQ) return; flFitQ = requestAnimationFrame(() => { flFitQ = 0; flFitAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  function flToggleSugg() {
+    flSuggOpen = !flSuggOpen;
+    try { localStorage.setItem("afpos-flare-sugg", flSuggOpen ? "1" : "0"); } catch (e) {}
+    const box = document.getElementById("flareSugg");
+    if (box) flFitLog(box.closest(".flare-bubble"), !flSuggOpen, false);
+    if (box) box.classList.toggle("is-closed", !flSuggOpen);
+    document.querySelectorAll("[data-flare-sugg]").forEach((b) => {
+      b.classList.toggle("is-closed", !flSuggOpen);
+      b.setAttribute("aria-expanded", String(flSuggOpen));
+      const t = flSuggOpen ? "Hide suggestions" : "Show suggestions";
+      b.setAttribute("aria-label", t); b.setAttribute("title", t);
+    });
+  }
   function flMsgHtml(m) { return `<div class="flare-msg ${m.r === "u" ? "me" : "fl"}${m.c ? " " + m.c : ""}">${m.r === "u" ? esc(m.t) : m.t}</div>`; }
   function renderFlare() {
     flLoadChat();
-    const chips = [["Sales", "sales"], ["Expenses", "expenses"], ["Reports", "reports"], ["Low stock", "low stock"], ["Who owes?", "who owes"], ["Top product", "top product"], ["What can I do?", "what can i do here"]];
+    const chips = [["Sales", "sales"], ["Low stock", "low stock"], ["Who owes?", "who owes"], ["What can I do?", "what can i do here"]];
     const msgs = flChat.map(flMsgHtml).join("") + (flGreet ? flMsgHtml({ r: "f", t: flGreet }) : "") || flMsgHtml({ r: "f", t: flareInsight(), c: "ph" });
-    return `<div class="flare-box">${FL_DEFS}<div class="flare-who${flPoke.gone ? " is-away" : ""}"><div class="flare-av${flTalking ? " is-talking" : ""}" data-ex="${flCur.ex}" data-look="${flCur.look}" role="img" aria-label="Flare">${FL_FACE}</div><span class="flare-name"><i></i>Flare · ${flPoke.gone ? "away" : "online"}</span></div><div class="flare-main"><div class="flare-bubble"><div class="flare-head"><span class="flare-tag">FLARE \xB7 LIVE FROM YOUR STORE</span><span class="flare-tools"><button type="button" class="flare-tool" data-flare-voice aria-pressed="${flVoiceOn}" aria-label="Voice ${flVoiceOn ? "on" : "off"}" title="Voice ${flVoiceOn ? "on" : "off"}">${flVoiceOn ? ICO_ON : ICO_OFF}</button><button type="button" class="flare-tool" data-flare-clear aria-label="Clear conversation" title="Clear conversation">${svgIcon("trash", 13)}</button></span></div><div class="flare-log" role="log" aria-live="polite">${msgs}</div></div><div class="flare-chips">${chips.map((c) => `<button type="button" class="flare-chip" data-flare-q="${c[1]}">${c[0]}</button>`).join("")}<button type="button" class="flare-chip flare-chip-tour" data-flare-tour>Take a tour</button></div><div class="flare-ask"><input class="flare-input" type="text" placeholder="${flListening ? "Listening… speak now" : "Ask Flare about your store…"}" aria-label="Ask Flare" autocomplete="off" maxlength="200" />${FL_SR ? `<button type="button" class="flare-mic${flListening ? " is-listening" : ""}" data-flare-mic aria-pressed="${flListening}" aria-label="Voice command" title="${flListening ? "Listening… tap to stop" : "Tap and speak"}">${ICO_MIC}</button>` : ""}<button type="button" class="flare-send" data-flare-send aria-label="Ask">${svgIcon("arrow", 14)}</button></div></div></div>`;
+    return `<div class="flare-box">${FL_DEFS}<div class="flare-who${flPoke.gone ? " is-away" : ""}"><div class="flare-av${flTalking ? " is-talking" : ""}" data-ex="${flCur.ex}" data-look="${flCur.look}" role="img" aria-label="Flare">${FL_FACE}</div><span class="flare-name"><i></i>Flare · ${flPoke.gone ? "away" : "online"}</span></div><div class="flare-main"><div class="flare-bubble"><div class="flare-head"><span class="flare-tag">FLARE \xB7 LIVE FROM YOUR STORE</span><span class="flare-tools"><a class="flare-help" href="${flWaHref()}" target="_blank" rel="noopener noreferrer" aria-label="Problem or question? Chat with us on WhatsApp" title="Chat with AdFlare on WhatsApp">${ICO_WA}<span>Problem or question?</span></a><button type="button" class="flare-tool" data-flare-voice aria-pressed="${flVoiceOn}" aria-label="Voice ${flVoiceOn ? "on" : "off"}" title="Voice ${flVoiceOn ? "on" : "off"}">${flVoiceOn ? ICO_ON : ICO_OFF}</button><button type="button" class="flare-tool" data-flare-clear aria-label="Clear conversation" title="Clear conversation">${svgIcon("trash", 13)}</button></span></div><div class="flare-log" role="log" aria-live="polite">${msgs}</div><div class="flare-sugg${flSuggOpen ? "" : " is-closed"}" id="flareSugg"><button type="button" class="flare-sugg-btn${flSuggOpen ? "" : " is-closed"}" data-flare-sugg aria-expanded="${flSuggOpen}" aria-controls="flareSugg" aria-label="${flSuggOpen ? "Hide suggestions" : "Show suggestions"}" title="${flSuggOpen ? "Hide suggestions" : "Show suggestions"}">${ICO_CHEV}</button><div class="flare-sugg-in"><div class="flare-chips">${chips.map((c) => `<button type="button" class="flare-chip" data-flare-q="${c[1]}">${c[0]}</button>`).join("")}<button type="button" class="flare-chip flare-chip-tour" data-flare-tour>Take a tour</button></div></div></div></div><div class="flare-ask"><input class="flare-input" type="text" placeholder="${flListening ? "Listening… speak now" : "Ask Flare about your store…"}" aria-label="Ask Flare" autocomplete="off" maxlength="200" />${FL_SR ? `<button type="button" class="flare-mic${flListening ? " is-listening" : ""}" data-flare-mic aria-pressed="${flListening}" aria-label="Voice command" title="${flListening ? "Listening… tap to stop" : "Tap and speak"}">${ICO_MIC}</button>` : ""}<button type="button" class="flare-send" data-flare-send aria-label="Ask">${svgIcon("arrow", 14)}</button></div></div></div>`;
   }
   function flLog() { return document.querySelector(".flare-log"); }
   function flAppend(m) {
@@ -6619,11 +6713,11 @@ ${body}`);
   function flPart() { const h = wall(Date.now()).getHours(); return h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"; }
   function flClock() { return fmtTime(Date.now()); }
   function flGreeting() {
-    const nm = flFirstName(), m = homeMetrics(), n = notifications().find((x) => !x.activity);
+    const nm = flFirstName(), m = homeMetrics(), n = notifications().find((x) => !x.activity && !x.read);
     return `Good ${flPart()}${nm ? `, <b>${esc(nm)}</b>` : ""}! Welcome to your dashboard. ${esc(state.period)}: ${flareMoney(m.net)} from <b>${m.count}</b> sale${m.count === 1 ? "" : "s"}.${n ? ` Heads up: <b>${esc(n.title)}.</b>` : " Everything looks calm."}`;
   }
   function flReminder() {
-    const nm = flFirstName(), m = homeMetrics(), n = notifications().find((x) => !x.activity);
+    const nm = flFirstName(), m = homeMetrics(), n = notifications().find((x) => !x.activity && !x.read);
     return `Good ${flPart()}${nm ? `, <b>${esc(nm)}</b>` : ""}! Quick reminder, it is now <b>${esc(flClock())}</b>. ${esc(state.period)}: ${flareMoney(m.net)} from <b>${m.count}</b> sale${m.count === 1 ? "" : "s"}.${n ? ` Don't forget: <b>${esc(n.title)}.</b>` : " Everything looks calm."}`;
   }
   function flStamp() { try { localStorage.setItem(flUserKey(FL_LAST_KEY), String(Date.now())); } catch (e) {} }
@@ -6777,6 +6871,7 @@ ${body}`);
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-flare-mic]")) { flMicToggle(); return; }
     { const fa = e.target.closest("[data-fa]"); if (fa) { flareActBtn(fa.getAttribute("data-fa")); return; } }
+    if (e.target.closest("[data-flare-sugg]")) { flToggleSugg(); return; }
     const chip = e.target.closest("[data-flare-q]");
     if (chip) { flareAsk(chip.dataset.flareQ); return; }
     if (e.target.closest("[data-flare-tour]")) { PT.start(); return; }
@@ -8328,6 +8423,33 @@ ${body}`);
     state.mode = id;
     try { localStorage.setItem(modeKey(), id); } catch (e) {}
     applyMode(true);
+    saveAppearance();
+  }
+  /* ----- Appearance (color theme + light/dark) is saved to the account, so every device shows the same ----- */
+  var APPEAR_KEY = "appearance";
+  function saveAppearance() { try { cKvSet(APPEAR_KEY, { theme: state.theme || "red", mode: state.mode || "light" }); } catch (e) {} }
+  function applyCloudAppearance(c) {
+    if (!c || typeof c !== "object") return;
+    let changed = false;
+    if (THEMES.some((x) => x.id === c.theme) && c.theme !== (state.theme || "red")) {
+      state.theme = c.theme; try { localStorage.setItem(themeKey(), c.theme); } catch (e) {} applyTheme(c.theme); changed = true;
+    }
+    if (MODES.some((x) => x.id === c.mode) && c.mode !== (state.mode || "light")) {
+      state.mode = c.mode; try { localStorage.setItem(modeKey(), c.mode); } catch (e) {} applyMode(true); changed = true;
+    }
+    if (changed && !state.modal) { try { rootRender(); } catch (e) {} }
+  }
+  function syncAppearanceFromCloud() {
+    const c = cloud.kv[APPEAR_KEY];
+    if (c && typeof c === "object") applyCloudAppearance(c);
+    else if ((state.theme || "red") !== "red" || (state.mode || "light") !== "light") saveAppearance();   /* first device seeds the account */
+  }
+  async function pullAppearance() {
+    try {
+      if (!cloud.uid || !cSb()) return;
+      const r = await cSb().from("pos_user_kv").select("data").eq("user_id", cloud.uid).eq("key", APPEAR_KEY).maybeSingle();
+      if (r && !r.error && r.data && r.data.data) { cloud.kv[APPEAR_KEY] = r.data.data; applyCloudAppearance(r.data.data); }
+    } catch (e) {}
   }
   /* circle reveal from the toggle button (same timing and easing as AFMETA) */
   function modeReveal(change, origin) {
@@ -8360,6 +8482,7 @@ ${body}`);
     state.theme = id;
     try { localStorage.setItem(themeKey(), id); } catch (e) {}
     applyTheme(id);
+    saveAppearance();
   }
   function renderAppearance(meta) {
     const cur = state.theme || loadTheme();
@@ -8367,7 +8490,7 @@ ${body}`);
     return `${pageHeading(meta, `<button class="btn btn-secondary" type="button" data-view="admin">${svgIcon("arrow", 16)} All settings</button>`)}<section class="settings-layout"><aside class="card settings-nav"><div class="settings-nav-title">Settings</div>${visibleSettingsSections().map((x) => `<button class="settings-nav-item ${x.id === state.view ? "active" : ""}" type="button" data-view="${x.id}">${svgIcon(x.icon, 16)}${esc(x.label)}</button>`).join("")}</aside>
     <article class="card settings-form-card"><div class="settings-card-head"><span class="setting-icon">${svgIcon(sec ? sec.icon : "palette", 19)}</span><div><h2>${esc(meta.title)}</h2><p>${esc(meta.subtitle)}</p></div></div>
     <div class="theme-grid" role="radiogroup" aria-label="Color theme">${THEMES.map((t) => `<button type="button" class="theme-card${cur === t.id ? " is-on" : ""}" role="radio" aria-checked="${cur === t.id}" data-theme-choice="${t.id}" style="--c:${t.color};--dark:${t.dark};--soft:${t.soft}"><span class="theme-preview" aria-hidden="true"><i class="tp-side"></i><i class="tp-btn"></i><i class="tp-card"></i><i class="tp-bar b1"></i><i class="tp-bar b2"></i><i class="tp-bar b3"></i><i class="tp-bar b4"></i></span><span class="theme-name"><span class="theme-dot"></span>${esc(t.label)}</span><span class="theme-check">${svgIcon("check", 12)}</span></button>`).join("")}</div>
-    <p class="theme-note">Saved for ${esc(state.user || "this account")} on this device. Other accounts keep their own theme.</p></article></section>`;
+    <p class="theme-note">Saved to ${esc(state.user || "this account")}. It follows you on every device you sign in on. Other accounts keep their own theme.</p></article></section>`;
   }
   /* ===== Document template: invoice / quotation / inquiry. Super Admin edits it live, everyone prints with it ===== */
   /* The logo is always printed at exactly 125px, whatever an older saved template says. */
@@ -9849,12 +9972,27 @@ ${body}`);
      Everything here is drawn from state.data.customers + state.data.bills on every render, so a change made on another
      device (a new customer, an edit, a sale, a payment) shows up in this list by itself through the live data sync. */
   var CX_PRICE_LEVELS = ["", "Retail", "Wholesale"];
-  var CX_COLORS = ["#243044", "#2a93b0", "#e5484d", "#3a4a6b", "#0f5a8f", "#175e63", "#1e97c8", "#0e4f86", "#6b4fb3", "#b8566b", "#2f7a4f", "#8a5a2b"];
+  var CX_COLORS = ["#8a5a2b", "#175e63", "#e5484d", "#6b4fb3", "#2f7a4f", "#b8566b", "#0f5a8f", "#c2570c", "#6f8a12", "#b02a8f", "#3a4a6b", "#2a93b0", "#4f5bd5"];
   function cxS() {
     if (!state.cx) state.cx = { d: { q: "", bf: "", bt: "", cf: "", ct: "" }, a: { q: "", bf: "", bt: "", cf: "", ct: "" }, menu: null };
     return state.cx;
   }
-  function cxColor(name) { let h = 0; const s2 = String(name || ""); for (let i = 0; i < s2.length; i++) h = (h * 31 + s2.charCodeAt(i)) >>> 0; return CX_COLORS[h % CX_COLORS.length]; }
+  /* every customer gets their own colour: start from a stable hash of the name, then step to the next free colour if it is taken
+     (colours only repeat once there are more customers than colours) */
+  function cxHash(n) { let h = 0; for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0; return h; }
+  function cxColor(name) {
+    const N = CX_COLORS.length, nm = String(name || "");
+    const names = [], seen = {};
+    ((state.data && state.data.customers) || []).forEach((c) => { const n = String((c && c.name) || ""); if (!seen[n]) { seen[n] = 1; names.push(n); } });
+    if (!seen[nm]) names.push(nm);
+    const used = {}, assigned = {};
+    names.forEach((n, idx) => {
+      let slot = cxHash(n) % N;
+      if (idx < N) { let t = 0; while (used[slot] && t < N) { slot = (slot + 1) % N; t++; } }
+      used[slot] = 1; assigned[n] = slot;
+    });
+    return CX_COLORS[assigned[nm]];
+  }
   function cxInitial(name) { const m = String(name || "").trim().match(/[A-Za-z0-9\u00C0-\uFFFF]/); return m ? m[0].toUpperCase() : "?"; }
   function cxLimit(row) { return row.creditLimit == null || row.creditLimit === "" ? 3e3 : num(row.creditLimit); }
   /* total spent = completed + pending bills of that customer (voided and refunded bills do not count) */
@@ -10331,38 +10469,55 @@ ${body}`);
     anInit();
     const a = EW.an, bills = anBills(), net = sumTotal(bills), n = bills.length, units = bills.reduce((s, b) => s + num(b.items), 0), tax = bills.reduce((s, b) => s + num(b.tax), 0), disc = bills.reduce((s, b) => s + num(b.discount), 0);
     const tabs = [["summary", "Summary"], ["products", "Products"], ["brands", "Brands"], ["categories", "Categories"], ["suppliers", "Suppliers"], ["customers", "Customers"]];
+    /* intro animation plays when the page / tab / date range / outlet changes, not while typing in the search box */
+    const anK = [a.tab, a.from, a.to, a.outlet, a.type].join("|"), intro = anK !== ewSalesKey;
+    ewSalesKey = anK;
+    const cu = (v, f) => intro ? ` data-cu="${Number(v) || 0}" data-cf="${f}"` : "";
     let panel = "";
     if (a.tab === "summary") {
       const days = new Map(); bills.forEach((b) => { const k = toInputDate(b.date); days.set(k, (days.get(k) || 0) + num(b.total)); });
-      const ser = [...days.entries()].sort((x, y) => x[0].localeCompare(y[0])), peak = Math.max(1, ...ser.map((x) => x[1]));
+      let ser = [...days.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+      { /* show every day of the chosen range (up to 62 days) so one sale day is not stretched across the whole chart */
+        const f = fromInputDate(a.from), t = fromInputDate(a.to);
+        if (f && t && t >= f && (t - f) / 864e5 <= 61 && ser.length) {
+          const full = []; for (let ts = f; ts <= t + 36e5; ts += 864e5) { const k = toInputDate(ts); if (!full.length || full[full.length - 1][0] !== k) full.push([k, days.get(k) || 0]); }
+          ser = full;
+        }
+      }
+      const peak = Math.max(1, ...ser.map((x) => x[1])), every = Math.ceil(ser.length / 12);
       const pm = groupSum(bills, (b) => b.method || "Other", (b) => b.total), pmRows = breakdown(pm, net || 1);
-      panel = `<div class="ew-kpis">${[["Net sales", money(net)], ["Bills", ewNum(n)], ["Average bill", money(n ? round2(net / n) : 0)], ["Units sold", ewNum(units)], ["Tax collected", money(round2(tax))], ["Discounts", money(round2(disc))]].map(([k, v]) => `<div class="ew-kpi"><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
-      <h3 class="ew-h">Sales by day</h3>${ser.length ? `<div class="ew-bars">${ser.map(([k, v]) => `<div title="${esc(k)}: ${esc(money(v))}"><i style="height:${Math.max(3, v / peak * 100)}%"></i><span>${esc(k.slice(5))}</span></div>`).join("")}</div>` : `<div class="ew-nodata"><span>${svgIcon("inventory", 30)}</span>No sales in this period</div>`}
+      panel = `<div class="ew-kpis">${[["Net sales", money(net), net, "money"], ["Bills", ewNum(n), n, "int"], ["Average bill", money(n ? round2(net / n) : 0), n ? round2(net / n) : 0, "money"], ["Units sold", ewNum(units), units, "int"], ["Tax collected", money(round2(tax)), round2(tax), "money"], ["Discounts", money(round2(disc)), round2(disc), "money"]].map(([k, v, r, f], i) => `<div class="ew-kpi" style="--i:${i}"><span>${k}</span><b${cu(r, f)}>${esc(v)}</b></div>`).join("")}</div>
+      <h3 class="ew-h">Sales by day</h3>${ser.length ? `<div class="ew-bars">${ser.map(([k, v], i) => `<div title="${esc(k)}: ${esc(money(v))}" style="--i:${i}">${v === peak && v > 0 ? `<em>${esc(money(v))}</em>` : ""}<i class="${v > 0 ? "" : "zero"}" style="height:${v > 0 ? Math.max(3, v / peak * 74) : 0}%"></i><span>${i % every === 0 || v === peak ? esc(k.slice(5)) : ""}</span></div>`).join("")}</div>` : `<div class="ew-nodata"><span>${svgIcon("inventory", 30)}</span>No sales in this period</div>`}
       <h3 class="ew-h">Payment methods</h3>${pmRows.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Method</th><th class="ew-r">Amount</th><th>Share</th></tr></thead><tbody>${pmRows.map((r) => `<tr><td><b>${esc(r.label)}</b></td><td class="ew-r">${esc(money(r.value))}</td><td><div class="ew-bar"><i style="width:${Math.max(2, r.share)}%"></i><span>${r.share}%</span></div></td></tr>`).join("")}</tbody></table></div>` : ""}`;
     } else if (a.tab === "products") panel = anTable(anGroup(bills, (l) => l.name), "Product");
     else if (a.tab === "brands") panel = anTable(anGroup(bills, (l, p) => p && p.brand), "Brand");
     else if (a.tab === "categories") panel = anTable(anGroup(bills, (l, p) => p && p.category), "Category");
     else if (a.tab === "suppliers") panel = anTable(anGroup(bills, (l, p) => p && p.supplier), "Supplier");
     else panel = anTable(anGroup(bills, (l, p, b) => b.customer || "Walk-in customer"), "Customer");
-    return `${pageHeading(meta, "")}<section class="card ew-card ew-filters"><h3>Add Filters</h3><p>You can add multiple filters of different types to drill down in to your analytics</p>
+    return `<div class="ew-wrap${intro ? " ew-play" : ""}">${pageHeading(meta, "")}<section class="card ew-card ew-filters"><h3>Add Filters</h3><p>You can add multiple filters of different types to drill down in to your analytics</p>
       <div class="ew-frow"><select data-an="type"><option ${a.type === "All" ? "selected" : ""} value="All">Bill Type: All</option><option ${a.type === "Walk-in" ? "selected" : ""} value="Walk-in">Bill Type: Walk-in</option><option ${a.type === "Online" ? "selected" : ""} value="Online">Bill Type: Online order</option></select><input data-an="q" placeholder="Search customer or bill number" value="${esc(a.q)}" /></div>
       <div class="ew-fgrid"><div><h4>Select Date Range</h4><div class="ew-dates"><input type="date" data-an="from" value="${esc(a.from)}" /><span>~</span><input type="date" data-an="to" value="${esc(a.to)}" /></div></div><div><h4>Select Outlets</h4><div class="ew-chips">${anOutletChips(a.outlet, "an-outlet")}</div></div></div></section>
-    <section class="card ew-card"><nav class="ew-tabs">${tabs.map(([id, l]) => `<button type="button" class="${a.tab === id ? "on" : ""}" data-ew="an-tab" data-id="${id}">${l}</button>`).join("")}</nav><div class="ew-pad">${panel}</div></section>`;
+    <section class="card ew-card"><nav class="ew-tabs">${tabs.map(([id, l]) => `<button type="button" class="${a.tab === id ? "on" : ""}" data-ew="an-tab" data-id="${id}">${l}</button>`).join("")}</nav><div class="ew-pad">${panel}</div></section></div>`;
   }
   function renderInventoryAnalytics(meta) {
     const a = EW.ai, prods = (d().products || []).filter((p) => p && p.status !== "Archived" && p.tracked !== false);
     const qty = (p) => num(p.stockQty), cost = (p) => num(p.cost) > 0 ? num(p.cost) : num(p.price);
     const units = prods.reduce((n, p) => n + Math.max(0, qty(p)), 0), cv = prods.reduce((n, p) => n + Math.max(0, qty(p)) * cost(p), 0), rv = prods.reduce((n, p) => n + Math.max(0, qty(p)) * num(p.price), 0);
     const out = prods.filter((p) => qty(p) <= 0).length, low = prods.filter((p) => productStatus(p) === "Low stock").length;
+    const iK = String(a.outlet), intro = iK !== ewInvKey;
+    ewInvKey = iK;
+    const cu = (v, f) => intro ? ` data-cu="${Number(v) || 0}" data-cf="${f}"` : "";
     const cat = new Map(); prods.forEach((p) => { const k = p.category || "Uncategorised", e = cat.get(k) || { name: k, n: 0, units: 0, cost: 0, retail: 0 }; e.n++; e.units += Math.max(0, qty(p)); e.cost += Math.max(0, qty(p)) * cost(p); e.retail += Math.max(0, qty(p)) * num(p.price); cat.set(k, e); });
-    const crow = [...cat.values()].sort((x, y) => y.cost - x.cost);
+    const crow = [...cat.values()].sort((x, y) => y.cost - x.cost), costAll = crow.reduce((n, r) => n + r.cost, 0) || 1;
+    const okN = Math.max(0, prods.length - out - low), pct = (n) => prods.length ? n / prods.length * 100 : 0;
     const top = prods.slice().sort((x, y) => Math.max(0, qty(y)) * cost(y) - Math.max(0, qty(x)) * cost(x)).slice(0, 10);
-    return `${pageHeading(meta, "")}<section class="card ew-card ew-filters"><h3>Add Filters</h3><p>Stock is counted live from your products.</p><h4>Select Outlets</h4><div class="ew-chips">${anOutletChips(a.outlet, "ai-outlet")}</div></section>
+    return `<div class="ew-wrap${intro ? " ew-play" : ""}">${pageHeading(meta, "")}<section class="card ew-card ew-filters"><h3>Add Filters</h3><p>Stock is counted live from your products.</p><h4>Select Outlets</h4><div class="ew-chips">${anOutletChips(a.outlet, "ai-outlet")}</div></section>
     <section class="card ew-card"><nav class="ew-tabs"><button type="button" class="on">Summary</button></nav><div class="ew-pad">
-      <div class="ew-kpis">${[["Stock value (cost)", money(round2(cv))], ["Stock value (retail)", money(round2(rv))], ["Potential margin", money(round2(rv - cv))], ["Units on hand", ewNum(units)], ["Out of stock", ewNum(out)], ["Running low", ewNum(low)]].map(([k, v]) => `<div class="ew-kpi"><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
-      <h3 class="ew-h">Stock by category</h3>${crow.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Category</th><th class="ew-r">Products</th><th class="ew-r">Units</th><th class="ew-r">Cost value</th><th class="ew-r">Retail value</th></tr></thead><tbody>${crow.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td class="ew-r">${r.n}</td><td class="ew-r">${ewNum(r.units)}</td><td class="ew-r">${esc(money(round2(r.cost)))}</td><td class="ew-r">${esc(money(round2(r.retail)))}</td></tr>`).join("")}</tbody></table></div>` : `<div class="ew-nodata"><span>${svgIcon("inventory", 30)}</span>No products yet</div>`}
+      <div class="ew-kpis">${[["Stock value (cost)", money(round2(cv)), round2(cv), "money"], ["Stock value (retail)", money(round2(rv)), round2(rv), "money"], ["Potential margin", money(round2(rv - cv)), round2(rv - cv), "money"], ["Units on hand", ewNum(units), units, "int"], ["Out of stock", ewNum(out), out, "int"], ["Running low", ewNum(low), low, "int"]].map(([k, v, r, f], i) => `<div class="ew-kpi" style="--i:${i}"><span>${k}</span><b${cu(r, f)}>${esc(v)}</b></div>`).join("")}</div>
+      <h3 class="ew-h">Stock health</h3>${prods.length ? `<div class="ew-health" role="img" aria-label="${okN} in stock, ${low} running low, ${out} out of stock"><i style="--i:0;width:${pct(okN)}%;background:#20af6b"></i><i style="--i:1;width:${pct(low)}%;background:#f0a020"></i><i style="--i:2;width:${pct(out)}%;background:#ef293b"></i></div><div class="ew-health-k"><span><u style="background:#20af6b"></u><b>${ewNum(okN)}</b> in stock</span><span><u style="background:#f0a020"></u><b>${ewNum(low)}</b> running low</span><span><u style="background:#ef293b"></u><b>${ewNum(out)}</b> out of stock</span></div>` : `<div class="ew-nodata">No tracked products yet</div>`}
+      <h3 class="ew-h">Stock by category</h3>${crow.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Category</th><th class="ew-r">Products</th><th class="ew-r">Units</th><th class="ew-r">Cost value</th><th class="ew-r">Retail value</th><th>Share</th></tr></thead><tbody>${crow.map((r) => { const sh = Math.round(r.cost / costAll * 100); return `<tr><td><b>${esc(r.name)}</b></td><td class="ew-r">${r.n}</td><td class="ew-r">${ewNum(r.units)}</td><td class="ew-r">${esc(money(round2(r.cost)))}</td><td class="ew-r">${esc(money(round2(r.retail)))}</td><td><div class="ew-bar"><i style="width:${Math.max(2, sh)}%"></i><span>${sh}%</span></div></td></tr>`; }).join("")}</tbody></table></div>` : `<div class="ew-nodata"><span>${svgIcon("inventory", 30)}</span>No products yet</div>`}
       <h3 class="ew-h">Most valuable stock</h3>${top.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Product</th><th class="ew-r">Units</th><th class="ew-r">Cost value</th></tr></thead><tbody>${top.map((p) => `<tr><td><b>${esc(p.name)}</b><small class="ew-sub">${esc(p.sku || "")}</small></td><td class="ew-r">${ewNum(qty(p))}</td><td class="ew-r">${esc(money(round2(Math.max(0, qty(p)) * cost(p))))}</td></tr>`).join("")}</tbody></table></div>` : ""}
-    </div></section>`;
+    </div></section></div>`;
   }
 
   /* ---------- Supply ---------- */
@@ -12137,7 +12292,7 @@ ${body}`);
     state.mode = loadMode();
     applyMode();
     try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (state.mode === "system") applyMode(true); }); } catch (e) {}
-    initState().then(startUi).catch(cloudFail);
+    initState().then(() => { try { syncAppearanceFromCloud(); } catch (e) {} startUi(); }).catch(cloudFail);
   }
   function startUi() {
     const hashView = decodeURIComponent(location.hash.slice(1));
@@ -12298,6 +12453,8 @@ ${body}`);
     if (state.view !== "home") chartAnimKey = null;
     if (state.view !== "analytics") analyticsAnimKey = null;
     if (state.view !== "inventory") inventoryAnimKey = null;
+    if (state.view !== "analytics-sales") ewSalesKey = null;
+    if (state.view !== "analytics-inventory") ewInvKey = null;
     const meta = pageMeta[state.view] || pageMeta.home;
     const hadDialogFocus = Boolean(app.querySelector('[role="dialog"]')?.contains(document.activeElement));
     const scroll = app.querySelector(".modal-card")?.scrollTop || 0;
@@ -12866,9 +13023,12 @@ ${body}`);
         state.popover = state.popover === "profile" ? null : "profile";
         return rootRender();
       case "mark-seen":
-        state.notifSeen = notificationSignature();
         if (window.__afReadNotices) window.__afReadNotices();
+        state.notifSeen = notificationSignature();
         save();
+        return rootRender();
+      case "notif-filter":
+        state.notifFilter = t.closest("[data-filter]").dataset.filter || "all";
         return rootRender();
       case "logout":
         flStopSpeech(); flChat = []; flChatUser = null; flPending = null;
@@ -14127,16 +14287,15 @@ ${body}`);
     css.textContent =
       '#af-pop-stack{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99990;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(440px,calc(100vw - 24px));pointer-events:none}' +
       'body.af-noplan #af-pop-stack{top:64px}' +
-      '.af-pop{position:relative;width:100%;display:flex;align-items:flex-start;gap:11px;padding:12px 38px 12px 13px;border:1px solid var(--line,#e7e9ed);border-left:4px solid var(--brand,#ef293b);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#17191f);box-shadow:0 14px 38px rgba(17,20,27,.22);cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(-18px) scale(.98);transition:opacity .25s ease,transform .25s cubic-bezier(.2,.9,.3,1.2)}' +
+      '.af-pop{position:relative;width:100%;display:flex;align-items:center;gap:10px;height:42px;padding:0 36px 0 12px;border:1px solid var(--line,#e7e9ed);border-radius:10px;background:var(--paper,#fff);color:var(--ink,#17191f);box-shadow:none;cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(-12px);transition:opacity .2s ease,transform .2s ease}' +
       '.af-pop.show{opacity:1;transform:none}' +
-      '.af-pop.out{opacity:0;transform:translateY(-14px) scale(.98)}' +
-      '.af-pop-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--brand-soft,#fff0f1);color:var(--brand,#ef293b)}' +
-      '.af-pop-ic svg{width:17px;height:17px}' +
-      '.af-pop-tx{min-width:0;display:grid;gap:3px}' +
-      '.af-pop-tx b{font-size:13px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}' +
-      '.af-pop-tx span{font-size:12px;line-height:1.45;color:var(--muted,#737886);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
-      '.af-pop-tx small{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--brand,#ef293b)}' +
-      '.af-pop-x{position:absolute;top:7px;right:7px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--muted,#737886);font-size:17px;line-height:1;cursor:pointer}' +
+      '.af-pop.out{opacity:0;transform:translateY(-10px)}' +
+      '.af-pop-ic{flex:none;width:18px;height:18px;display:grid;place-items:center;color:var(--brand,#ef293b)}' +
+      '.af-pop-ic svg{width:16px;height:16px}' +
+      '.af-pop-tx{min-width:0;flex:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.3}' +
+      '.af-pop-tx b{font-weight:700}' +
+      '.af-pop-tx span{color:var(--muted,#737886);margin-left:6px}' +
+      '.af-pop-x{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--muted,#737886);font-size:16px;line-height:1;cursor:pointer}' +
       '.af-pop-x:hover{background:var(--wash,#f4f5f7);color:var(--ink,#17191f)}' +
       '@media (prefers-reduced-motion:reduce){.af-pop{transition:opacity .15s}}';
     document.head.appendChild(css);
@@ -14153,7 +14312,7 @@ ${body}`);
       while (s.children.length >= 3) s.removeChild(s.firstChild);
       var el = document.createElement('div');
       el.className = 'af-pop'; el.setAttribute('role', 'alert');
-      el.innerHTML = '<span class="af-pop-ic">' + BELL + '</span><span class="af-pop-tx"><b>' + esc2(title) + '</b>' + (body ? '<span>' + esc2(body) + '</span>' : '') + '<small>Tap to open notifications</small></span><button type="button" class="af-pop-x" aria-label="Close">&times;</button>';
+      el.innerHTML = '<span class="af-pop-ic">' + BELL + '</span><span class="af-pop-tx"><b>' + esc2(title) + '</b>' + (body && body !== title ? '<span>' + esc2(body) + '</span>' : '') + '</span><button type="button" class="af-pop-x" aria-label="Close">&times;</button>';
       s.appendChild(el);
       var timer = null, gone = false;
       function close() {
@@ -14165,11 +14324,74 @@ ${body}`);
       el.addEventListener('mouseenter', function () { clearTimeout(timer); });
       el.addEventListener('mouseleave', arm);
       el.querySelector('.af-pop-x').addEventListener('click', function (e) { e.stopPropagation(); close(); });
-      el.addEventListener('click', function () { close(); if (window.__afOpenNotif) window.__afOpenNotif(); });
+      el.addEventListener('click', function () { close(); if (opts.notice && window.__afShowNotice) window.__afShowNotice(opts.notice); else if (window.__afOpenNotif) window.__afOpenNotif(); });
       requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('show'); }); });
       arm();
       return close;
     };
+  })();
+  /* ---- notice detail: opens from the pop-up and from the bell list ---- */
+  (function () {
+    var css = document.createElement('style');
+    css.textContent =
+      '#af-nv{position:fixed;inset:0;z-index:99995;background:rgba(17,20,27,.38);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .18s ease}' +
+      '#af-nv.show{opacity:1}' +
+      '.af-nv-card{width:min(440px,100%);max-height:86vh;overflow:auto;border:1px solid var(--line,#e7e9ed);border-radius:14px;background:var(--paper,#fff);color:var(--ink,#17191f);padding:20px 20px 16px;transform:translateY(8px);transition:transform .18s ease}' +
+      '#af-nv.show .af-nv-card{transform:none}' +
+      '.af-nv-top{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--brand,#ef293b);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}' +
+      '.af-nv-top svg{width:16px;height:16px}' +
+      '.af-nv-top time{margin-left:auto;color:var(--muted,#737886);font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}' +
+      '.af-nv-card h3{margin:0 0 8px;font-size:17px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}' +
+      '.af-nv-card p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted,#737886);white-space:pre-wrap;overflow-wrap:anywhere}' +
+      '.af-nv-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}' +
+      '.af-nv-foot button{height:36px;padding:0 18px;border:0;border-radius:9px;background:var(--brand,#ef293b);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}' +
+      '.af-nv-foot button.af-nv-2{background:transparent;border:1px solid var(--line,#e7e9ed);color:var(--ink,#17191f)}' +
+      '.pop-tabs{display:flex;gap:6px;padding:8px 13px;border-bottom:1px solid var(--line,#e7e9ed)}' +
+      '.pop-tab{height:26px;padding:0 10px;border:1px solid var(--line,#e7e9ed);border-radius:99px;background:transparent;color:var(--muted,#737886);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}' +
+      '.pop-tab em{font-style:normal;margin-left:3px;opacity:.8}' +
+      '.pop-tab.is-on{background:var(--brand-soft,#fff0f1);border-color:transparent;color:var(--brand,#ef293b)}' +
+      '.pop-item.is-read b{font-weight:600;color:var(--muted,#737886)}' +
+      '.pop-item.is-read .activity-dot{background:#c5c9d1!important}' +
+      '.af-nv-top.amber{color:#b7791f}.af-nv-top.red{color:#d92d3f}.af-nv-top.green{color:#1f9d55}.af-nv-top.blue{color:#3b6fd4}';
+    document.head.appendChild(css);
+    var BELL2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg>';
+    var esc3 = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    function when(v) { try { return new Date(v).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+    window.__afShowNotice = function (n) {
+      if (!n) return;
+      if ((n.kind === 'renewal' || n.kind === 'expired' || n.kind === 'plan') && !n.view) { n.view = 'settings-plans'; n.viewLabel = 'Plan & billing'; n.tone = n.kind === 'plan' ? 'green' : 'amber'; }
+      var old = document.getElementById('af-nv'); if (old) old.remove();
+      var o = document.createElement('div'); o.id = 'af-nv';
+      o.innerHTML = '<div class="af-nv-card" role="dialog" aria-modal="true" aria-label="Notification"><div class="af-nv-top ' + esc3(n.tone || '') + '">' + BELL2 + '<span>' + (n.sys ? 'System alert' : n.kind === 'renewal' || n.kind === 'expired' ? 'Plan reminder' : n.kind === 'plan' ? 'Your plan' : 'From AdFlare') + '</span>' + (n.created_at ? '<time>' + esc3(when(n.created_at)) + '</time>' : '') + '</div><h3>' + esc3(n.title) + '</h3><p>' + esc3(n.body) + '</p><div class="af-nv-foot">' + (n.view ? '<button type="button" class="af-nv-2">Close</button><button type="button" class="af-nv-go">Go to ' + esc3(n.viewLabel || 'page') + '</button>' : '<button type="button">Close</button>') + '</div></div>';
+      document.body.appendChild(o);
+      function close() { document.removeEventListener('keydown', key); o.classList.remove('show'); setTimeout(function () { o.remove(); }, 180); }
+      function key(e) { if (e.key === 'Escape') close(); }
+      document.addEventListener('keydown', key);
+      o.addEventListener('click', function (e) { if (e.target === o) close(); });
+      o.querySelector('button').addEventListener('click', close);
+      var goBtn = o.querySelector('.af-nv-go');
+      if (goBtn) goBtn.addEventListener('click', function () { close(); if (window.__afGo) window.__afGo(n.view); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add('show'); }); });
+      /* opening it counts as reading it */
+      if (n.sys) return;
+      var s = window.__afSb;
+      var was = false;
+      (window.__afNotices || []).forEach(function (x) { if (x.id === n.id) { was = !!x.read_at; x.read_at = x.read_at || new Date().toISOString(); } });
+      if (window.__afNoticesChanged) window.__afNoticesChanged();
+      if (was) return;
+      if (s && n.id) s.rpc('my_read_notices', { p_ids: [n.id] }).then(function (r) {
+        if (r.error) s.from('client_notices').update({ read_at: new Date().toISOString() }).eq('id', n.id).then(function () {});
+      });
+    };
+    /* a row in the bell list */
+    document.addEventListener('click', function (e) {
+      var sy = e.target.closest && e.target.closest('[data-sys]');
+      if (sy) { var sn = window.__afSysNotice && window.__afSysNotice(sy.getAttribute('data-sys')); if (sn) window.__afShowNotice(sn); return; }
+      var b = e.target.closest && e.target.closest('[data-notice]'); if (!b) return;
+      var id = b.getAttribute('data-notice');
+      var n = (window.__afNotices || []).filter(function (x) { return String(x.id) === id; })[0];
+      if (n) window.__afShowNotice(n);
+    }, true);
   })();
   /* remember which notices were already popped up on this device, so a reload does not pop the same one again */
   var poppedKey = function (uid) { return 'afpos-notice-popped-' + uid; };
@@ -14179,24 +14401,36 @@ ${body}`);
     var fresh = list.filter(function (n) { return done.indexOf(noticeHash(n)) < 0; });
     if (!fresh.length || !window.__afPopup) return;
     fresh.slice(0, 3).reverse().forEach(function (n, i) {
-      setTimeout(function () { window.__afPopup(n.title, n.body); }, 350 * i);
+      setTimeout(function () { window.__afPopup(n.title, n.body, { notice: n }); }, 350 * i);
     });
     var all = done.concat(fresh.map(noticeHash)).slice(-100);
     try { localStorage.setItem(poppedKey(uid), JSON.stringify(all)); } catch (e) {}
   }
   function loadNotices(uid) {
     var s = window.__afSb; if (!s) return;
-    s.from('client_notices').select('id,kind,title,body,created_at').eq('owner_id', uid).is('read_at', null).order('created_at', { ascending: false }).limit(5).then(function (r) {
-      if (r.error) { try { console.warn('[AFPOS] could not load notices:', r.error.message); } catch (e) {} return; }   /* keep what is on screen when the network blips */
-      window.__afNotices = r.data || [];
+    function done(rows) {
+      window.__afNotices = rows || [];
       if (window.__afNoticesChanged) window.__afNoticesChanged();
-      popNew(uid, window.__afNotices);
+      popNew(uid, window.__afNotices.filter(function (n) { return !n.read_at; }));
+    }
+    /* first choice: the my_notices() function (no table permission problems); fallback: read the table directly */
+    s.rpc('my_notices').then(function (r) {
+      if (!r.error) { done(Array.isArray(r.data) ? r.data : []); return; }
+      try { console.warn('[AFPOS] my_notices() not available, reading the table instead:', r.error.message); } catch (e) {}
+      s.from('client_notices').select('id,kind,title,body,created_at,read_at').eq('owner_id', uid).order('created_at', { ascending: false }).limit(30).then(function (t) {
+        if (t.error) { try { console.warn('[AFPOS] could not load notices:', t.error.message); } catch (e) {} return; }   /* keep what is on screen when the network blips */
+        done(t.data);
+      });
     });
   }
   window.__afReadNotices = function () {
-    var s = window.__afSb, ids = (window.__afNotices || []).map(function (n) { return n.id; });
-    window.__afNotices = [];
-    if (s && ids.length) s.from('client_notices').update({ read_at: new Date().toISOString() }).in('id', ids).then(function () {});
+    var s = window.__afSb, now = new Date().toISOString(), ids = [];
+    (window.__afNotices || []).forEach(function (n) { if (!n.read_at) { n.read_at = now; ids.push(n.id); } });
+    if (!s || !ids.length) return;
+    s.rpc('my_read_notices', { p_ids: ids }).then(function (r) {
+      if (!r.error) return;
+      s.from('client_notices').update({ read_at: new Date().toISOString() }).in('id', ids).then(function () {});
+    });
   };
   function live(uid) {
     if (liveOn || !window.__afSb) return;
@@ -14234,6 +14468,20 @@ ${body}`);
   setInterval(check, 60 * 60 * 1000);
   /* signed in AFTER the page loaded (no refresh)? start the notices as soon as the session exists */
   setInterval(function () { if (!liveOn) check(); }, 5000);
+})();
+</script>
+<script>
+/* Dashboard cards (charts) start their animation only once scrolled into view */
+(function(){
+  if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
+  document.documentElement.classList.add("io-ready");
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in-view");io.unobserve(e.target)}
+  })},{threshold:.3});
+  function scan(){document.querySelectorAll(".home-grid .card:not(.in-view):not([data-io])").forEach(function(c){c.setAttribute("data-io","1");io.observe(c)})}
+  var t=null;
+  new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;scan()},30)}).observe(document.body,{childList:true,subtree:true});
+  scan();
 })();
 </script>
 </body>
