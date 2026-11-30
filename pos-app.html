@@ -1421,8 +1421,9 @@ html[data-mode="dark"] .inv-days.d-warn{color:#e8b25a}html[data-mode="dark"] .in
 <style id="ew-css">
 .ew-card{margin-bottom:14px;overflow:hidden}.ew-card-h{padding:16px 18px 6px}.ew-card-h h2{margin:0;font-size:17px}.ew-card-h p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
 .ew-pad{padding:14px 18px 18px}.ew-tbl{width:100%;border-collapse:collapse;font-size:13px}.ew-tbl th{text-align:left;padding:10px 14px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--wash);border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+.ew-tbl-nocaps th{text-transform:none;letter-spacing:0;font-size:12px}
 .ew-tbl td{padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:middle}.ew-tbl .ew-r{text-align:right}.ew-sub{display:block;color:var(--muted);font-size:11px;margin-top:1px}
-.ew-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:150px}.ew-tbl .ew-acts .btn{height:28px;min-height:0;padding:0 10px;font-size:11.5px;line-height:1}.ew-danger{color:#c0392b}
+.ew-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:150px}.ew-tbl .ew-acts .btn{height:28px;min-height:0;padding:0 10px;font-size:11.5px;line-height:1}.ew-danger{color:#c0392b}.pop-more button.ew-danger{color:#c0392b}.pop-more button.ew-danger:hover{background:rgba(192,57,43,.08)}.table-card:has(.ew-menu .pop),.table-scroll:has(.ew-menu .pop){overflow:visible}.ew-acts .ew-menu{justify-content:flex-end}.ew-acts{min-width:0}
 .ew-empty,.ew-nodata{display:grid;place-items:center;text-align:center;gap:8px;padding:46px 20px;color:var(--muted)}.ew-empty h3{margin:6px 0 0;color:var(--ink);font-size:17px}.ew-empty p{margin:0;max-width:360px;font-size:13px}
 .ew-empty-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--brand)}.ew-nodata span{opacity:.45}
 .ew-tabs{display:flex;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden}.ew-tabs button{border:0;border-bottom:3px solid transparent;background:transparent;padding:14px 14px 12px;margin-bottom:-1px;border-radius:0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}.ew-tabs button:hover{background:transparent;color:var(--ink)}
@@ -10499,12 +10500,17 @@ ${body}`);
   var EW = { ooTab: "orders", ooSub: "Pending", an: { tab: "summary", type: "All", q: "", from: "", to: "", outlet: "All" }, ai: { outlet: "All" }, qf: { num: "", cust: "", status: "" }, slotDraft: { day: "Every day", from: "09:00", to: "12:00", kind: "Pickup", cap: "10" } };
   function ewList(k) { return d()[k] || (d()[k] = []); }
   function ewByRid(coll, rid) { return ewList(coll).find((x) => x && x._rid === rid) || null; }
+  /* three-dots row menu: every action sits inside it */
+  var ewMenu = (id, items) => {
+    const open = state.popover === "ew:" + id;
+    return `<div class="pop-anchor ew-menu"><button class="icon-btn row-menu" type="button" data-ew="ew-menu" data-id="${esc(id)}" aria-label="Actions" aria-haspopup="menu" aria-expanded="${open}">${svgIcon("dots", 18)}</button>${open ? `<div class="pop pop-more" role="menu">${items.map(([a, label, ico, cls]) => `<button type="button" role="menuitem" class="${cls || ""}" data-ew="${a}" data-id="${esc(id)}">${ico ? svgIcon(ico, 16) : ""} ${label}</button>`).join("")}</div>` : ""}</div>`;
+  };
   var ewBtn = (a, label, cls, extra) => `<button type="button" class="btn ${cls || "btn-secondary"}" data-ew="${a}" ${extra || ""}>${label}</button>`;
   var ewPill = (s) => `<span class="status-pill ${statusClass(s)}">${esc(s)}</span>`;
   var ewNum = (v, dp) => Number(v || 0).toLocaleString("en-US", { minimumFractionDigits: dp || 0, maximumFractionDigits: dp == null ? 2 : dp });
 
   /* ---------- Loyalty programs ---------- */
-  var LP_PRESETS = [["starter", "Starter", 2, "A light thank-you. Good for tight margins."], ["standard", "Standard", 5, "The most common choice. Noticeable, still affordable.", true], ["generous", "Generous", 10, "A strong reason to come back. Best for high-margin goods."], ["custom", "Custom", null, "Set your own rate."]];
+  var LP_PRESETS = []; /* no ready-made rates: each company sets its own */
   function lpList() { return ewList("loyaltyPrograms"); }
   function lpActive() { return lpList().filter((p) => p && p.status !== "Paused").sort((a, b) => (a._ts || 0) - (b._ts || 0))[0] || null; }
   /* the rules the checkout uses: the active program, or the old Loyalty settings when no program exists yet */
@@ -10515,43 +10521,44 @@ ${body}`);
       return { prog: p, on: true, unit: 1, val: pv, min: num(p.minPoints), member: (c) => p.autoEnrol !== false || !!(c && (p.members || []).indexOf(c._rid) >= 0),
         earn: (t) => { const x = Math.max(0, num(t)) / 100 * num(p.rate); return p.rounding === "nearest" ? Math.round(x) : Math.floor(x); } };
     }
-    if (lpList().length) return { prog: null, on: false, unit: 100, val: 0, min: 0, member: () => false, earn: () => 0 };
-    return { prog: null, on: s.enabled !== false, unit: 100, val: num(s.redemptionValue), min: 0, member: () => true, earn: (t) => Math.floor(num(t) / 100) * num(s.pointsPerUnit) };
+    /* no active program (none created, or all paused): no points are earned or spent */
+    return { prog: null, on: false, unit: 100, val: 0, min: 0, member: () => false, earn: () => 0 };
   }
   var lpBack = (p) => round2(num(p.rate) * (num(p.pointValue) > 0 ? num(p.pointValue) : 1));
   function lpDraft(p) {
-    return { rid: p ? p._rid : "", name: p ? p.name : "", preset: p ? (p.preset || "custom") : "standard", rate: p ? String(p.rate) : "5", minPoints: p ? String(num(p.minPoints)) : "0", autoEnrol: p ? p.autoEnrol !== false : false, rounding: p ? (p.rounding || "down") : "down", pointValue: p ? String(num(p.pointValue) > 0 ? p.pointValue : 1) : "1", adv: false, error: "" };
+    return { rid: p ? p._rid : "", name: p ? p.name : "", preset: "custom", rate: p ? String(p.rate) : "", minPoints: p ? String(num(p.minPoints)) : "", autoEnrol: p ? p.autoEnrol !== false : false, rounding: p ? (p.rounding || "down") : "down", pointValue: p ? String(num(p.pointValue) > 0 ? p.pointValue : 1) : "1", adv: false, error: "" };
   }
+  function lpHint(v) { const r = Math.max(0, num(v.rate)); return r > 0 ? `Customers get ${ewNum(round2(r * (num(v.pointValue) > 0 ? num(v.pointValue) : 1)), 2)}% back as points, and can spend them on their next visit.` : "Set the points rate to start. Customers earn nothing until you do."; }
   function lpPreview(v) {
     const rate = Math.max(0, num(v.rate)), pv = num(v.pointValue) > 0 ? num(v.pointValue) : 1, pts = ewNum(rate, 2), worth = round2(rate * pv);
+    if (!(rate > 0)) return `<div class="ew-prev"><small>WHAT YOUR CUSTOMER SEES</small><div class="ew-prev-row"><div><span>Earns</span><b>Set your points rate below</b></div></div></div>`;
     return `<div class="ew-prev"><small>WHAT YOUR CUSTOMER SEES</small><div class="ew-prev-row"><div><span>Spends</span><b>${esc(money(100))}</b></div><i>→</i><div><span>Earns</span><b class="ew-blue">${pts} pts</b></div><i>→</i><div><span>Worth</span><b>${esc(money(worth))}</b></div><div class="ew-prev-r"><span>That's</span><b>${ewNum(worth, 2)}% back</b></div></div></div>`;
   }
   function renderLoyalty(meta) {
     const rows = lpList().slice().sort((a, b) => (b._ts || 0) - (a._ts || 0)), act = lpActive();
     const head = `<button type="button" class="btn btn-primary" data-ew="lp-new">${svgIcon("plus", 16)} New program</button>`;
-    const body = rows.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Program</th><th>Customers get back</th><th>Earn rate</th><th>Spend from</th><th>Members</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((p) => {
+    const body = rows.length ? `<div class="table-scroll"><table class="ew-tbl ew-tbl-nocaps"><thead><tr><th>Program</th><th>Customers get back</th><th>Earn rate</th><th>Spend from</th><th>Members</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((p) => {
       const members = p.autoEnrol !== false ? "All customers" : `${(p.members || []).length} enrolled`, st = p.status === "Paused" ? "Paused" : (act && act._rid === p._rid ? "Active" : "Active");
-      return `<tr><td><b>${esc(p.name)}</b></td><td>${ewNum(lpBack(p), 2)}% back</td><td>${ewNum(p.rate, 2)} pts per ${esc(money(100))}</td><td>${num(p.minPoints) > 0 ? ewNum(p.minPoints) + " pts" : "No minimum"}</td><td>${esc(members)}</td><td>${ewPill(st)}</td>
-      <td class="ew-acts">${p.autoEnrol === false ? ewBtn("lp-members", "Members", "btn-secondary", `data-id="${esc(p._rid)}"`) : ""}${ewBtn("lp-edit", "Edit", "btn-secondary", `data-id="${esc(p._rid)}"`)}${ewBtn("lp-toggle", p.status === "Paused" ? "Activate" : "Pause", "btn-secondary", `data-id="${esc(p._rid)}"`)}${ewBtn("lp-del", svgIcon("trash", 15), "btn-secondary ew-danger", `data-id="${esc(p._rid)}" aria-label="Delete program"`)}</td></tr>`;
+      return `<tr><td><b>${esc(p.name)}</b></td><td>${num(p.rate) > 0 ? ewNum(lpBack(p), 2) + "% back" : "No points"}</td><td>${num(p.rate) > 0 ? ewNum(p.rate, 2) + " pts per " + esc(money(100)) : "\u2014"}</td><td>${num(p.minPoints) > 0 ? ewNum(p.minPoints) + " pts" : "No minimum"}</td><td>${esc(members)}</td><td>${ewPill(st)}</td>
+      <td class="ew-acts">${ewMenu(p._rid, [].concat(p.autoEnrol === false ? [["lp-members", "Members", "users"]] : [], [["lp-edit", "Edit", "edit"], ["lp-toggle", p.status === "Paused" ? "Activate" : "Pause", p.status === "Paused" ? "check" : "close"], ["lp-del", "Delete", "trash", "ew-danger"]]))}</td></tr>`;
     }).join("")}</tbody></table></div>` : `<div class="ew-empty"><span class="ew-empty-i">${svgIcon("gift", 30)}</span><h3>No loyalty program yet</h3><p>Create one and customers start earning points on their next purchase.</p></div>`;
     return `${pageHeading(meta, head)}<section class="card table-card ew-card"><div class="ew-card-h"><h2>Loyalty Programs</h2><p>Points customers earn on every purchase and spend at the register.${act ? "" : ""}</p></div>${body}</section>`;
   }
   function renderLpEdit(m) {
     const v = m.v, edit = !!v.rid, back = round2(num(v.rate) * (num(v.pointValue) > 0 ? num(v.pointValue) : 1));
-    const cards = LP_PRESETS.map(([id, label, rate, text, rec]) => `<button type="button" class="ew-preset ${v.preset === id ? "on" : ""}" data-ew="lp-preset" data-id="${id}"><b>${label}</b>${rate != null ? `<span class="ew-chip">${rate}% back</span>` : ""}<p>${text}</p>${rec ? '<em class="ew-rec">Recommended</em>' : ""}</button>`).join("");
+    const cards = LP_PRESETS.map(([id, label, rate, text, rec]) => `<button type="button" class="ew-preset ${v.preset === id ? "on" : ""}" data-ew="lp-preset" data-id="${id}"><b>${label}</b>${rate ? `<span class="ew-chip">${rate}% back</span>` : ""}<p>${text}</p>${rec ? '<em class="ew-rec">Recommended</em>' : ""}</button>`).join("");
     const body = `<div class="ew-form" data-ew-form>
       <div data-lp-prev>${lpPreview(v)}</div>
       <section class="ew-sec"><h3>Name your program</h3><p>Customers see this name on receipts and in the customer app.</p><label class="ew-f"><span>Program name</span><input data-lp="name" maxlength="60" placeholder="e.g. AdFlare Rewards" value="${esc(v.name)}" /></label></section>
-      <section class="ew-sec"><h3>How much do customers get back?</h3><p>A share of every purchase comes back to the customer as points.</p><div class="ew-presets">${cards}</div>
-        <label class="ew-f"><span>Points earned per purchase</span><div class="ew-in"><input data-lp="rate" type="number" min="0" max="100" step="any" value="${esc(v.rate)}" /><i>%</i></div><small>For every ${esc(money(100))} spent, the customer earns this many points.</small></label>
-        <label class="ew-f"><span>Minimum points before they can be spent</span><div class="ew-in"><input data-lp="minPoints" type="number" min="0" step="1" value="${esc(v.minPoints)}" /><i>pts</i></div><small>Below this, points keep building up but can't be used yet. 0 means no minimum.</small></label></section>
+      <section class="ew-sec"><h3>How much do customers get back?</h3><p>A share of every purchase comes back to the customer as points.</p>        <label class="ew-f"><span>Points earned per purchase</span><div class="ew-in"><input data-lp="rate" type="number" min="0" max="100" step="any" placeholder="e.g. 5" value="${esc(v.rate)}" /><i>%</i></div><small>For every ${esc(money(100))} spent, the customer earns this many points.</small></label>
+        <label class="ew-f"><span>Minimum points before they can be spent</span><div class="ew-in"><input data-lp="minPoints" type="number" min="0" step="1" placeholder="0" value="${esc(v.minPoints)}" /><i>pts</i></div><small>Below this, points keep building up but can't be used yet. 0 means no minimum.</small></label></section>
       <section class="ew-sec"><h3>Who joins?</h3><label class="ew-sw"><span><b>Automatically enrol new customers</b><small>Every customer you add starts earning right away. Turn this off if you'd rather add customers one by one from the program's Members list.</small></span><input type="checkbox" data-lp="autoEnrol" ${v.autoEnrol ? "checked" : ""} /></label></section>
       <section class="ew-sec"><button type="button" class="ew-adv" data-ew="lp-adv"><i>${v.adv ? "▾" : "▸"}</i><span><b>Advanced settings</b><small>Rounding and what a point is worth. The defaults suit most shops.</small></span></button>
         ${v.adv ? `<div class="ew-advbody"><label class="ew-f"><span>Rounding</span><select data-lp="rounding"><option value="down" ${v.rounding === "down" ? "selected" : ""}>Round points down</option><option value="nearest" ${v.rounding === "nearest" ? "selected" : ""}>Round to the nearest point</option></select></label>
         <label class="ew-f"><span>Value of one point (${esc(curCode())})</span><input data-lp="pointValue" type="number" min="0.01" step="any" value="${esc(v.pointValue)}" /></label></div>` : ""}</section>
       ${v.error ? `<p class="form-error" role="alert">${svgIcon("info", 15)} ${esc(v.error)}</p>` : ""}
     </div>
-    <div class="modal-foot ew-foot"><div class="ew-foot-b">${ewBtn("lp-save", edit ? "Save program" : "Create program", "btn-primary")}${ewBtn("lp-cancel", "Cancel", "btn-secondary")}</div><span class="modal-hint" data-lp-hint>Customers get ${ewNum(back, 2)}% back as points, and can spend them on their next visit.</span></div>`;
+    <div class="modal-foot ew-foot"><div class="ew-foot-b">${ewBtn("lp-save", edit ? "Save program" : "Create program", "btn-primary")}${ewBtn("lp-cancel", "Cancel", "btn-secondary")}</div><span class="modal-hint" data-lp-hint>${esc(lpHint(v))}</span></div>`;
     return shell(edit ? "Edit loyalty program" : "New loyalty program", "LOYALTY", body, { wide: true });
   }
   function renderLpMembers(m) {
@@ -10611,7 +10618,7 @@ ${body}`);
   var SLOT_DAYS = ["Every day", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   function renderSlots() {
     const sl = ewList("orderSlots").slice().sort((a, b) => SLOT_DAYS.indexOf(a.day) - SLOT_DAYS.indexOf(b.day) || String(a.from).localeCompare(String(b.from))), s = EW.slotDraft;
-    const rows = sl.map((x) => `<tr><td><b>${esc(x.day)}</b></td><td>${esc(x.from)} – ${esc(x.to)}</td><td>${esc(x.kind)}</td><td>${ewNum(x.cap)} orders</td><td>${ewPill(x.active === false ? "Paused" : "Active")}</td><td class="ew-acts">${ewBtn("slot-toggle", x.active === false ? "Activate" : "Pause", "btn-secondary", `data-id="${esc(x._rid)}"`)}${ewBtn("slot-del", svgIcon("trash", 15), "btn-secondary ew-danger", `data-id="${esc(x._rid)}" aria-label="Delete slot"`)}</td></tr>`).join("");
+    const rows = sl.map((x) => `<tr><td><b>${esc(x.day)}</b></td><td>${esc(x.from)} – ${esc(x.to)}</td><td>${esc(x.kind)}</td><td>${ewNum(x.cap)} orders</td><td>${ewPill(x.active === false ? "Paused" : "Active")}</td><td class="ew-acts">${ewMenu(x._rid, [["slot-toggle", x.active === false ? "Activate" : "Pause", x.active === false ? "check" : "close"], ["slot-del", "Delete", "trash", "ew-danger"]])}</td></tr>`).join("");
     const opt = (arr, v) => arr.map((o) => `<option ${o === v ? "selected" : ""}>${esc(o)}</option>`).join("");
     return `<section class="card table-card ew-card"><div class="ew-card-h"><h2>Order slots</h2><p>Pickup and delivery windows customers can choose when they order online.</p></div>
     <div class="ew-slotform"><label class="ew-f"><span>Day</span><select data-slot="day">${opt(SLOT_DAYS, s.day)}</select></label><label class="ew-f"><span>From</span><input type="time" data-slot="from" value="${esc(s.from)}" /></label><label class="ew-f"><span>To</span><input type="time" data-slot="to" value="${esc(s.to)}" /></label><label class="ew-f"><span>Type</span><select data-slot="kind">${opt(["Pickup", "Delivery"], s.kind)}</select></label><label class="ew-f"><span>Capacity</span><input type="number" min="1" data-slot="cap" value="${esc(s.cap)}" /></label>${ewBtn("slot-add", svgIcon("plus", 15) + " Add slot", "btn-primary")}</div>
@@ -10775,6 +10782,8 @@ ${body}`);
     const el = e.target.closest && e.target.closest("[data-ew]"); if (!el) return;
     const a = el.dataset.ew, id = el.dataset.id, m = state.modal;
     e.preventDefault(); e.stopPropagation();
+    if (a === "ew-menu") { state.popover = state.popover === "ew:" + id ? null : "ew:" + id; return rootRender(); }
+    if (String(state.popover || "").indexOf("ew:") === 0) state.popover = null;
     switch (a) {
       case "me-pw": state.popover = null; state.modal = { type: "ew-pw", p1: "", p2: "" }; return rootRender();
       case "pw-save": if (m && m.type === "ew-pw") pwSave(m); return;
@@ -10815,7 +10824,7 @@ ${body}`);
       const v = state.modal.v, k = t.dataset.lp; v[k] = t.type === "checkbox" ? t.checked : t.value;
       if (k === "rate") { const pr = LP_PRESETS.find((x) => x[2] != null && String(x[2]) === String(t.value)); v.preset = pr ? pr[0] : "custom"; app.querySelectorAll(".ew-preset").forEach((b) => b.classList.toggle("on", b.dataset.id === v.preset)); }
       const pv = app.querySelector("[data-lp-prev]"); if (pv) pv.innerHTML = lpPreview(v);
-      const h = app.querySelector("[data-lp-hint]"); if (h) h.textContent = `Customers get ${ewNum(round2(num(v.rate) * (num(v.pointValue) > 0 ? num(v.pointValue) : 1)), 2)}% back as points, and can spend them on their next visit.`;
+      const h = app.querySelector("[data-lp-hint]"); if (h) h.textContent = lpHint(v);
       return;
     }
     if (t.matches("[data-an]")) { EW.an[t.dataset.an] = t.value; if (t.tagName === "SELECT" || t.type === "date") rootRender(); else { clearTimeout(ewInput.tm); ewInput.tm = setTimeout(() => { const pos = t.selectionStart; rootRender(); const n = app.querySelector('[data-an="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }, 350); } return; }
