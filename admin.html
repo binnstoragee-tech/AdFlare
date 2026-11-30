@@ -103,6 +103,15 @@
     .endl{display:block;margin-top:2px;color:var(--mu);font-size:12px}
     .chip.own{background:var(--orl);color:var(--or2)}
     .acts{display:flex;gap:6px;flex-wrap:wrap}
+    .kb{position:relative;display:inline-flex}
+    .kb-t{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#2b2e36;cursor:pointer;padding:0}
+    .kb-t:hover{background:var(--wash,#f6f7f9)}
+    .kb-t svg circle{fill:#2b2e36}
+    .kb-m{display:none;position:fixed;z-index:9999;min-width:190px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+    .kb-m.open{display:grid;gap:2px}
+    .kb-m .btn{width:100%;justify-content:flex-start;text-align:left;border:0;background:transparent;border-radius:8px;padding:9px 10px;box-shadow:none}
+    .kb-m .btn:hover{background:var(--wash,#f6f7f9)}
+    .kb-m .btn.dan{color:#e5484d}
     .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-weight:500;white-space:nowrap}
     .btn:hover{background:var(--bg);border-color:var(--bd2)}
     .btn.pri{background:var(--or);border-color:var(--or);color:#fff}
@@ -364,7 +373,7 @@
   .dhero .dsub{margin:4px 0 0;font-size:13.5px}
   .kgrid .st{position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
   .kgrid .st:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,16,24,.07)}
-  .kgrid .st::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--acc,#d1d5db)}
+  .kgrid .st::before{content:none;display:none}
   .kgrid .st:nth-child(1){--acc:var(--red,#ef2b3a)}
   .kgrid .st:nth-child(2){--acc:#16a34a}
   .kgrid .st:nth-child(3){--acc:#9ca3af}
@@ -424,20 +433,94 @@
   .nc-row small{color:var(--mu);font-size:12px}
   .nc-none{padding:16px;text-align:center;color:var(--mu);font-size:13px}
   @media (max-width:760px){.md textarea{font-size:16px}}
+    .kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+    @media (max-width:980px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .kgrid .st{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border-radius:18px;background:var(--card);border:1px solid var(--bd);box-shadow:0 1px 2px rgba(17,17,17,.03);color:var(--tx)}
+    .kgrid .st:hover{box-shadow:0 8px 22px rgba(17,17,17,.06)}
+    .kgrid .st small{font-size:13px;color:var(--mu);font-weight:500}
+    .kgrid .st strong{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+    .kgrid .st strong.sm{font-size:20px}
+    .sttop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+    .sti{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+    .sti svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .sti.red{background:#fdecef;color:#ef293b}.sti.green{background:#e9f9ef;color:#16a34a}.sti.gray{background:#f1f2f4;color:#6b6e76}
+    .sti.blue{background:#eaf2ff;color:#2563eb}.sti.purple{background:#f3eefe;color:#7c3aed}.sti.amber{background:#fff6e5;color:#b45309}
+    .kgrid .arr{width:18px;height:18px;fill:none;stroke:var(--mu2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .rv-panel{margin-bottom:22px}
+    .rv-panel .ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .rv-sub{font-size:13px;color:var(--mu)}
+    .rv-bars{display:flex;align-items:flex-end;gap:12px;height:190px;padding:14px 4px 0}
+    .rvc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+    .rvc i{display:block;width:100%;max-width:56px;border-radius:12px;background:var(--bd);transition:height .45s cubic-bezier(.2,.8,.2,1)}
+    .rvc.cur i{background:linear-gradient(180deg,#ff6b6b 0%,var(--or) 100%)}
+    .rvc span{font-size:12px;font-weight:600;color:var(--mu)}
+    .rvc.cur span{color:var(--tx)}
+</style>
+<style id="side-badges">
+.side .nv .n{display:none!important}
+.side .nv .n.alert,.side .nv.on .n.alert{background:#ef293b;color:#fff}
+</style>
+<style id="side-afpos">
+.side{padding:20px 13px 12px;gap:2px;background:var(--card)}
+.shead{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 14px}
+.shead .brand{margin:0 6px;font-size:22px}
+.sico{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:var(--mu)}
+.sico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sws{display:flex;align-items:center;gap:10px;padding:10px;margin:0 0 6px;border-radius:14px;background:var(--card);border:1px solid var(--bd)}
+.sav{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--or);color:#fff;font:700 12px Geist,sans-serif;letter-spacing:.02em}
+.sws b{display:block;font-size:14px;font-weight:650;color:var(--tx)}
+.sws small{display:block;font-size:12px;color:var(--mu)}
+.sgl{padding:14px 12px 6px;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--mu2)}
+.nv{padding:10px 12px;border-radius:10px;color:var(--ink-2,#4b505b);font-weight:500}
+.nv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nv:hover{background:var(--bg);color:var(--tx)}
+.nv.on{background:var(--bg);color:var(--tx)}
+.nv.on svg{color:var(--tx)}
+.nv .n{background:var(--bg)}
+.nv.on .n{background:var(--bd);color:var(--tx)}
+.sfoot{margin-top:0;display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--bd)}
+.sgl.sfl{margin-top:auto;padding-top:18px}
+.sfoot b{display:block;font-size:13.5px;font-weight:650;color:var(--tx)}
+.sfoot small{display:block;margin-top:1px;font-size:11.5px;line-height:1.3;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdot{width:9px;height:9px;flex:none;margin-top:5px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.16)}
+@media (max-width:860px){.side .shead,.side .sws,.side .sgl,.side .sfoot{display:none}}
+.side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+.sico{border:0;background:transparent;padding:0;cursor:pointer}
+.sico:hover{background:var(--bg);color:var(--tx)}
+.app{transition:grid-template-columns .25s cubic-bezier(.2,.8,.2,1)}
+.app.side-collapsed{grid-template-columns:76px minmax(0,1fr)}
+.app.side-collapsed .side{padding:20px 12px 12px;align-items:center;overflow-x:hidden}
+.app.side-collapsed .shead{justify-content:center;margin:2px 0 14px}
+.app.side-collapsed .shead .brand{display:none}
+.app.side-collapsed .sws{padding:0;border:0;background:none;justify-content:center}
+.app.side-collapsed .sws>div{display:none}
+.app.side-collapsed .sgl{height:1px;width:28px;margin:12px auto;padding:0;background:var(--bd);font-size:0}
+.app.side-collapsed .nv{width:44px;height:44px;padding:0;justify-content:center}
+.app.side-collapsed .nv span{display:none}
+.app.side-collapsed .nv .n{position:absolute;top:4px;right:2px;min-width:16px;padding:0 4px;line-height:16px;font-size:10px}
+.app.side-collapsed .nv{position:relative}
+.app.side-collapsed .sgl.sfl{display:none}
+.app.side-collapsed .sfoot{padding:0;border:0;background:none;justify-content:center}
+.app.side-collapsed .sfoot div{display:none}
+@media (max-width:860px){.app.side-collapsed{grid-template-columns:none}.app.side-collapsed .side{align-items:stretch;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body style="visibility:hidden">
 <div class="app">
   <aside class="side">
-    <div class="brand">Ad<b>Flare</b></div>
+    <div class="shead"><div class="brand">Ad<b>Flare</b></div><button class="sico" id="side-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
+    <div class="sgl">Workspace</div>
     <button class="nv on" id="nv-dash" type="button"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span></button>
+    <div class="sgl">Management</div>
     <button class="nv" id="nv-acc" type="button"><svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2"/></svg><span>Companies</span><i class="n" id="nv-n1">0</i></button>
     <button class="nv" id="nv-plan" type="button"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg><span>Plan</span><i class="n" id="nv-n4">0</i></button>
     <button class="nv" id="nv-bill" type="button"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18M7 15h3"/></svg><span>Billing</span><i class="n" id="nv-n5">0</i></button>
+    <div class="sgl">Communication</div>
     <button class="nv" id="nv-ntc" type="button"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 004 0"/></svg><span>Notices</span></button>
     <button class="nv" id="nv-usr" type="button"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 20v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.65a3.5 3.5 0 010 6.7"/></svg><span>Users</span><i class="n" id="nv-n2">0</i></button>
     <button class="nv" id="nv-inq" type="button"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-5 4V6z"/><path d="M8 9h8M8 12h5"/></svg><span>Inquiries</span><i class="n" id="nv-n3">0</i></button>
-    <div class="who-me"><strong>Master admin</strong>You see every company and every user.</div>
+    <div class="sgl sfl">Master workspace</div>
+    <div class="sws sfoot"><span class="sav">AF</span><div><b>AdFlare</b><small>All companies and users</small></div></div>
   </aside>
 
   <main class="main">
@@ -460,11 +543,17 @@
       </div>
 
       <div class="kgrid">
-        <div class="st hot go" id="c-total-card"><small>Companies</small><strong id="c-total">0</strong></div>
-        <div class="st"><small>Active</small><strong id="c-active">0</strong></div>
-        <div class="st"><small>Disabled</small><strong id="c-off">0</strong></div>
-        <div class="st go" id="c-users-card"><small>Company users</small><strong id="c-users">0</strong></div>
-        <div class="st" title="Plans of active companies that are marked Paid"><small>Paid per month</small><strong class="sm" id="c-mrr">USD 0</strong></div>
+        <div class="st" id="c-total-card"><div class="sttop"><span class="sti red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2"/></svg></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><small>Companies</small><strong id="c-total">0</strong></div>
+        <div class="st"><div class="sttop"><span class="sti green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><small>Active</small><strong id="c-active">0</strong></div>
+        <div class="st"><div class="sttop"><span class="sti gray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><small>Disabled</small><strong id="c-off">0</strong></div>
+        <div class="st" id="c-users-card"><div class="sttop"><span class="sti blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 20v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.65a3.5 3.5 0 010 6.7"/></svg></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><small>Company users</small><strong id="c-users">0</strong></div>
+        <div class="st"><div class="sttop"><span class="sti purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 7l13-3v3M16 13h2"/></svg></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><small>Paid per month</small><strong class="sm" id="c-mrr">USD 0</strong></div>
+        <div class="st" id="c-rev-card"><div class="sttop"><span class="sti amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l4-4 3 3 5-6"/></svg></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><small>Revenue this month</small><strong class="sm" id="c-rev">USD 0</strong></div>
+      </div>
+
+      <div class="panel rv-panel">
+        <div class="ph"><h2>Revenue</h2><small class="rv-sub" id="rv-sub">Approved plan payments · last 7 months</small></div>
+        <div class="rv-bars" id="rv-bars"></div>
       </div>
 
       <div class="ph"><h2>Needs your attention</h2></div>
@@ -600,12 +689,12 @@ var store={
 var C=window.SUPABASE_CONFIG||{},sb=window.supabase.createClient(C.url,C.anonKey,{auth:{storage:store,storageKey:'sb-adflare-master-auth',persistSession:true,autoRefreshToken:true}});
 var $=function(s){return document.querySelector(s)};
 var MASTER='binnfrancisco@gmail.com',SQLHINT='Run private/admin-accounts.sql, private/outlet-admins.sql and private/master-company-users.sql in the Supabase SQL Editor once.';
-/* staff accounts allowed by the plan: Starter 2, Business 5, plus the extra-accounts add-on (same rule as the database) */
-/* outlets: Starter 1, Business 3 included, plus the extra-outlets add-on. Used = the outlets the company has set up (1 by default) */
-function maxOutlets(q){return(q&&q.plan&&q.plan!=='starter'?3:1)+(q&&q.plan&&q.plan!=='starter'?(Number(q.plan_extra_outlets)||0):0)}
+/* staff accounts allowed by the plan: Starter 3, Business 8, no add-ons (same rule as the database) */
+/* outlets: Starter 1, Business 5, no add-ons. Used = the outlets the company has set up (1 by default) */
+function maxOutlets(q){return q&&q.plan&&q.plan!=='starter'?5:1}
 function usedOutlets(q){return q&&Array.isArray(q.outlet_names)?q.outlet_names.length:1}
 function outletsText(q){return usedOutlets(q)+' of '+maxOutlets(q)}
-function maxUsers(q){return (q&&q.plan==='business'?5:2)+(Number(q&&q.plan_extra_accounts)||0)}
+function maxUsers(q){return q&&q.plan==='business'?8:3}
 var creds={},accts=[],tab='active',view='dash',uf='all',term='',shown={},shut={},leaving=false,loaded=false,failed='';
 
 function toLogin(){location.replace('login.html')}
@@ -754,7 +843,26 @@ function pcGroupTr(q,n){
 }
 var PCN={starter:'Starter',business:'Business'},PCC={monthly:'Monthly',biannual:'Every 6 months',annual:'Yearly'};
 function pcLine(plan,cy,xo,xa,tot){return(PCN[plan]||plan)+' · '+(PCC[cy]||cy)+' · USD '+Math.round(tot||0)+'/mo'+(xo?' · +'+xo+' outlet(s)':'')+(xa?' · +'+xa+' account(s)':'')}
-function loadPlanChanges(){sb.rpc('list_plan_changes').then(function(r){planChanges=r.error?[]:(r.data||[]);renderPlanChanges();if(loaded)render()})}
+function loadPlanChanges(){sb.rpc('list_plan_changes').then(function(r){planChanges=r.error?[]:(r.data||[]);renderPlanChanges();if(loaded)render();loadRevenue()})}
+var REV=[];
+function loadRevenue(){sb.rpc('master_revenue_monthly',{p_months:7}).then(function(r){REV=r.error?[]:(r.data||[]);renderRevenue()})}
+function renderRevenue(){
+  var now=new Date(),months=[];
+  for(var i=6;i>=0;i--){
+    var d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    var f=REV.filter(function(x){return String(x.month_start).slice(0,7)===key})[0];
+    months.push({label:d.toLocaleDateString('en-GB',{month:'short'}),total:f?+f.total:0,n:f?f.payments:0});
+  }
+  var max=Math.max.apply(null,months.map(function(m){return m.total}).concat([1]));
+  var box=$('#rv-bars');if(!box)return;box.innerHTML='';
+  months.forEach(function(m,i){
+    var col=document.createElement('div');col.className='rvc'+(i===6?' cur':'');
+    col.innerHTML='<i style="height:'+Math.max(4,Math.round(m.total/max*100))+'%" title="USD '+Math.round(m.total)+' · '+m.n+' payment(s)"></i><span>'+m.label+'</span>';
+    box.appendChild(col);
+  });
+  var c=$('#c-rev');if(c)c.textContent='USD '+Math.round(months[6].total).toLocaleString('en-US');
+}
 function pcPlan(plan,cy,xo,xa,tot){
   var d=el('div');
   d.appendChild(el('b','',PCN[plan]||plan));
@@ -771,9 +879,9 @@ function renderPlanChanges(){
 }
 function pcFill(box,full){
   box.textContent='';
-  if(!planChanges.length){box.hidden=!full;if(full)box.appendChild(empty('No plan requests','Plan changes, add-ons and renewals show here when a company asks for them.'));return}
+  if(!planChanges.length){box.hidden=!full;if(full)box.appendChild(empty('No plan requests','Plan changes and renewals show here when a company asks for them.'));return}
   box.hidden=false;
-  if(!full)box.appendChild(el('h3','','Plan, add-on and renewal requests ('+planChanges.length+')'));
+  if(!full)box.appendChild(el('h3','','Plan and renewal requests ('+planChanges.length+')'));
 
   var wrap=el('div','pc-wrap'),t=el('table','pc-table'),thead=el('thead'),hr=el('tr'),tb=el('tbody');
   ['Type','Company','Current plan','Requested plan','Due now','Payment sent','Action'].forEach(function(h){hr.appendChild(el('th','',h))});
@@ -784,7 +892,7 @@ function pcFill(box,full){
   list.forEach(function(q){
     if(pcKey(q)!==lastKey){lastKey=pcKey(q);tb.appendChild(pcGroupTr(q,keys[lastKey]))}
     var tr=el('tr'), isRen=q.kind==='renewal';
-    var isAdd=!isRen&&!!q.from_plan&&q.from_plan===q.to_plan&&q.from_cycle===q.to_cycle;
+    var isAdd=false; /* no add-ons: every non-renewal request is a plan change */
     var dO=(q.to_extra_outlets||0)-(q.from_extra_outlets||0), dA=(q.to_extra_accounts||0)-(q.from_extra_accounts||0);
 
     tr.appendChild(pcCell('Type',el('span','pc-tag '+(isRen?'ren':isAdd?'add':'chg'),isRen?'Renewal':isAdd?'Add-on':'Plan change')));
@@ -803,7 +911,7 @@ function pcFill(box,full){
 
     var a=el('div','pc-act');
     var ok=el('button','btn sm pri','Approve');ok.type='button';
-    ok.onclick=function(){ask({title:isAdd?'Approve this add-on?':'Approve and apply the new plan?',text:'Confirm you received USD '+Math.round(q.amount_due)+' from '+(q.business_name||q.company)+'.',ok:'Approve'},function(){rpc('review_plan_change',{p_request:q.id,p_decision:'approve',p_paid:true},null,(isAdd?'Add-on approved':'Plan updated'),(q.company||'')+' is now on '+(PCN[q.to_plan]||q.to_plan))})};
+    ok.onclick=function(){ask({title:isAdd?'Approve this add-on?':'Approve and apply the new plan?',text:'Confirm you received USD '+Math.round(q.amount_due)+' from '+(q.business_name||q.company)+'. If the current plan is still running, the new plan starts when it ends.',ok:'Approve'},function(){rpc('review_plan_change',{p_request:q.id,p_decision:'approve',p_paid:true},null,(isAdd?'Add-on approved':'Plan updated'),(q.company||'')+' is now on '+(PCN[q.to_plan]||q.to_plan))})};
     var no=el('button','btn sm','Reject');no.type='button';
     no.onclick=function(){ask({title:'Reject this change?',text:'The current plan stays as it is.',ok:'Reject',danger:true},function(){rpc('review_plan_change',{p_request:q.id,p_decision:'reject',p_paid:false},null,'Request rejected',(q.company||''))})};
     a.append(ok,no);
@@ -938,8 +1046,7 @@ function assignPlan(q){
     +'<div style="flex:1 1 auto;min-height:0;overflow:auto;padding:14px 20px"><div style="display:grid;gap:10px">'
     +lab('Plan','<select id="ap-plan" '+inp+'><option value="starter">Starter</option><option value="business">Business</option></select>')
     +lab('Billing','<select id="ap-cy" '+inp+'><option value="monthly">Monthly</option><option value="biannual">Every 6 months</option><option value="annual">Yearly</option></select>')
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+lab('Extra outlets <small style="font-weight:500;color:#999">Business only</small>','<input id="ap-xo" type="number" min="0" max="19" value="0" '+inp+'>')
-    +lab('Extra staff accounts','<input id="ap-xa" type="number" min="0" max="50" value="0" '+inp+'>')+'</div>'
+    +'<input id="ap-xo" type="hidden" value="0"><input id="ap-xa" type="hidden" value="0">'
     +lab('Payment reference','<input id="ap-ref" type="text" placeholder="Transfer reference" '+inp+'>')
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+lab('Date paid','<input id="ap-date" type="date" '+inp+'>')
     +lab('Amount received (USD)','<input id="ap-amt" type="number" min="0" '+inp+'>')+'</div>'
@@ -949,8 +1056,8 @@ function assignPlan(q){
   card.querySelector('#ap-who').textContent=coName(q)+' · '+(q.plan?planLabel(q):'No plan yet');
   var sel=card.querySelector('#ap-plan');if(q.plan)sel.value=q.plan;
   var cy=card.querySelector('#ap-cy');if(q.plan_cycle)cy.value=q.plan_cycle;
-  card.querySelector('#ap-xo').value=q.plan_extra_outlets||0;
-  card.querySelector('#ap-xa').value=q.plan_extra_accounts||0;
+  card.querySelector('#ap-xo').value=0;
+  card.querySelector('#ap-xa').value=0;
   var close=function(){ov.remove()};
   var rm=card.querySelector('#ap-rm');rm.hidden=!q.plan;rm.style.display=q.plan?'':'none';
   rm.onclick=function(){
@@ -966,6 +1073,50 @@ function assignPlan(q){
     if(v('ap-ref').trim().length<2){toast('Enter the payment reference','It is needed before the plan can be assigned.',true);return}
     rpc('admin_assign_plan',{p_target:q.id,p_plan:v('ap-plan'),p_cycle:v('ap-cy'),p_extra_outlets:+v('ap-xo')||0,p_extra_accounts:+v('ap-xa')||0,p_reference:v('ap-ref').trim(),p_date:v('ap-date'),p_amount:+v('ap-amt')||0},function(ok){if(ok){close();if(payState(q)&&payState(q)!=='paid')sb.rpc('admin_mark_paid',{p_target:q.id,p_reference:v('ap-ref').trim(),p_date:v('ap-date'),p_amount:+v('ap-amt')||0}).then(loadAccts)}},'Plan assigned',coName(q)+' · '+v('ap-plan')+' · '+v('ap-cy'));
   };
+}
+/* ---- row actions: the main action (pri) stays visible, everything else sits behind one ⋯ menu ---- */
+function menuify(a){
+  var items=Array.prototype.slice.call(a.children).filter(function(x){return x.tagName==='BUTTON'||x.tagName==='A'});
+  var keep=items.filter(function(x){return x.classList.contains('pri')});
+  var rest=items.filter(function(x){return keep.indexOf(x)<0});
+  if(rest.length<2)return;
+  var wrap=document.createElement('div');wrap.className='kb';
+  var t=document.createElement('button');t.type='button';t.className='kb-t';t.setAttribute('aria-label','More actions');t.setAttribute('aria-haspopup','menu');
+  t.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
+  /* the menu lives on <body> and is positioned from the button, so the list's own scroll box never clips it */
+  var m=document.createElement('div');m.className='kb-m';m.setAttribute('role','menu');m.__btn=t;
+  rest.forEach(function(x){m.appendChild(x)});
+  t.onclick=function(e){
+    e.stopPropagation();
+    var was=m.classList.contains('open');
+    closeMenus();
+    if(was)return;
+    var r=t.getBoundingClientRect();
+    m.style.left='auto';
+    m.style.right=(window.innerWidth-r.right)+'px';
+    m.style.maxHeight=(window.innerHeight-16)+'px';
+    m.style.overflowY='auto';
+    m.classList.add('open');
+    /* open upward when there is no room below the button, so every option stays on screen */
+    var h=m.offsetHeight, below=r.bottom+6;
+    m.style.top=(below+h > window.innerHeight-8 ? Math.max(8, r.top-h-6) : below)+'px';
+  };
+  m.addEventListener('click',function(){m.classList.remove('open')});
+  wrap.appendChild(t);
+  a.appendChild(wrap);
+  document.body.appendChild(m);
+  if(!window.__kbBound){
+    window.__kbBound=1;
+    document.addEventListener('click',closeMenus);
+    document.addEventListener('scroll',closeMenus,true);
+    window.addEventListener('resize',closeMenus);
+  }
+}
+function closeMenus(){
+  document.querySelectorAll('.kb-m').forEach(function(o){
+    o.classList.remove('open');
+    if(o.__btn&&!o.__btn.isConnected)o.remove();   /* drop menus whose row has been redrawn */
+  });
 }
 function actions(q,small){
   var a=el('div','acts'),owner=isOwner(q);
@@ -994,6 +1145,7 @@ function actions(q,small){
   if(!isPending(q)){if(isActive(q))b('Disable','',function(x){setStatus(q,false,x)});else b('Enable','pri',function(x){setStatus(q,true,x)})}
   b(shown[q.id]?'Hide details':'Details','',function(){shown[q.id]=!shown[q.id];render()});
   b('Delete','dan',function(){owner?delCompany(q):delUser(q)});
+  menuify(a);
   return a;
 }
 function dtl(q){
@@ -1167,6 +1319,7 @@ function inqRow(q){
   b(inqOpen[q.id]?'Hide':'Open','',function(){inqOpen[q.id]=!inqOpen[q.id];if(inqOpen[q.id]&&nw){inqKeep[q.id]=1;setInqStatus(q,'read')}else{delete inqKeep[q.id];renderInq()}});
   b(nw?'Mark read':'Mark new','',function(){setInqStatus(q,nw?'read':'new')});
   b('Delete','dan',function(){delInq(q)});
+  menuify(a);
   it.appendChild(a);
   if(inqOpen[q.id])it.appendChild(inqDtl(q));
   return it;
@@ -1721,6 +1874,31 @@ sb.auth.getSession().then(function(r){
   });
 }).catch(function(){toLogin()});
 sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'&&!leaving)toLogin()});
+</script>
+<script>
+(function(){
+  var app=document.querySelector('.app'),btn=document.getElementById('side-toggle');
+  if(!app||!btn)return;
+  function apply(c){app.classList.toggle('side-collapsed',c);btn.setAttribute('aria-expanded',String(!c));btn.setAttribute('aria-label',c?'Expand sidebar':'Collapse sidebar');btn.title=c?'Expand sidebar':'Collapse sidebar'}
+  var saved=null;try{saved=localStorage.getItem('af-side')}catch(e){}
+  apply(saved==='collapsed');
+  btn.addEventListener('click',function(){var c=!app.classList.contains('side-collapsed');apply(c);try{localStorage.setItem('af-side',c?'collapsed':'open')}catch(e){}});
+})();
+</script>
+<script>
+/* sidebar counters: hidden at 0, red only when something needs attention */
+(function(){
+  var side=document.querySelector('.side');if(!side)return;
+  function paint(){
+    side.querySelectorAll('.nv .n').forEach(function(n){
+      var v=parseInt(n.textContent,10)||0;
+      n.hidden=v===0;
+      n.classList.toggle('alert',v>0);
+    });
+  }
+  new MutationObserver(paint).observe(side,{childList:true,subtree:true,characterData:true});
+  paint();
+})();
 </script>
 </body>
 </html>

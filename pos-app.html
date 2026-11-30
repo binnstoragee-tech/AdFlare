@@ -3579,7 +3579,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const d2 = state.data;
     const list = [];
     const subN = window.__afSub;
-    if (subN && subN.status && subN.status !== "active") list.push({ id: "sub-" + subN.status + (subN.pending ? "-p" : ""), tone: subN.status === "expired" || subN.status === "noplan" ? "red" : "amber", title: subN.status === "noplan" ? "No active plan" : subN.status === "expired" ? "Subscription ended" : `Renewal due in ${Math.max(0, subN.days_left)} day${subN.days_left === 1 ? "" : "s"}`, detail: subN.status === "noplan" ? "Choose a plan in Plan & billing" : subN.pending ? "Renewal waiting for approval and payment" : "Renew in Plan & billing", view: "settings-plans" });
+    if (subN && subN.status && subN.status !== "active") list.push({ id: "sub-" + subN.status + (subN.pending ? "-p" : ""), tone: subN.status === "expired" || subN.status === "noplan" ? "red" : "amber", title: subN.status === "noplan" ? "No active plan" : subN.status === "expired" ? "Pay to reactivate your plan" : `Renewal due in ${Math.max(0, subN.days_left)} day${subN.days_left === 1 ? "" : "s"}`, detail: subN.status === "noplan" ? "Choose a plan in Plan & billing" : subN.pending ? "Renewal waiting for approval and payment" : "Renew in Plan & billing", view: "settings-plans" });
     (window.__afNotices || []).forEach((n) => list.push({ id: "nt-" + n.id, nid: n.id, read: !!n.read_at, tone: n.kind === "renewal" || n.kind === "expired" ? "amber" : n.kind === "plan" ? "green" : "blue", title: n.title, detail: n.body, view: n.kind === "renewal" || n.kind === "expired" || n.kind === "plan" ? "settings-plans" : "" }));
     const out = d2.products.filter((p) => p.tracked !== false && Number(p.stockQty) <= 0).length;
     const low = d2.products.filter((p) => p.tracked !== false && productStatus(p) === "Low stock").length;
@@ -3897,6 +3897,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const v = parseValues(key, raw);
     const err = validate(key, v);
     if (err) return err;
+    if (key === "products" && planProductLimit() && (d().products || []).length >= planProductLimit()) return "Your Starter plan allows " + planProductLimit().toLocaleString("en-US") + " products. Upgrade to Business for unlimited products.";
     if (key === "products" && v.sku) { const ex = d().products.find((r) => r && String(r.sku).toLowerCase() === String(v.sku).toLowerCase()); if (ex && productRestorable(ex)) { productRestore(ex); save(); return null; } }
     const now = Date.now();
     const s = state.settings;
@@ -5037,12 +5038,15 @@ ${body}`);
   /* Everything in one Excel workbook: one sheet per kind of record (a readable backup) */
   function exportAllXlsx() {
     const names = { sessions: "Register sessions", cashMoves: "Cash in-out", bills: "Bills", giftCards: "Gift cards", onlinePayments: "Online payments", stockCounts: "Stock counts", stockLevels: "Stock levels", stockBatches: "Stock batches", serialNos: "Serial numbers", purchaseOrders: "Purchase orders", landedCosts: "Landed costs", onlineOrders: "Online orders", expenseCategories: "Expense categories", expenses: "Expenses", customerLog: "Customer credit and loyalty log", customerNotes: "Customer comments" };
-    const order = ["sessions", "cashMoves", "bills", ...CLOUD_COLLS.filter((k) => !["sessions", "cashMoves", "bills"].includes(k))];
+    /* every list in the data, not only the cloud ones, so nothing is left out of the file */
+    const allKeys = [...new Set([...Object.keys(state.data || {}).filter((k) => Array.isArray(state.data[k])), ...CLOUD_COLLS])];
+    const order = ["sessions", "cashMoves", "bills", ...allKeys.filter((k) => !["sessions", "cashMoves", "bills"].includes(k))];
     const counts = [];
     const sheets = [];
     order.forEach((coll) => {
       const rows = (state.data[coll] || []).filter((r) => r && typeof r === "object");
-      if (!rows.length) return;
+      const title0 = names[coll] || coll.charAt(0).toUpperCase() + coll.slice(1).replace(/([A-Z])/g, " $1").toLowerCase();
+      if (!rows.length) { sheets.push({ name: title0, columns: [{ label: "Note", type: "text" }], rows: [["No records yet"]] }); return; }
       const keys = [];
       rows.forEach((r) => Object.keys(r).forEach((k) => { if (k[0] !== "_" && !keys.includes(k)) keys.push(k); }));
       const cols = keys.map((k) => ({ label: k, type: (DATE_KEYS[coll] || []).includes(k) || DATE_COLS.has(k) || k === "ts" ? "datetime" : MONEY_COLS.has(k) ? "money" : "text" }));
@@ -5051,6 +5055,11 @@ ${body}`);
       sheets.push({ name: title, columns: cols, rows: lines });
       counts.push([title, rows.length]);
     });
+    const st = state.settings || {};
+    const setRows = Object.keys(st).map((k) => { const v = st[k]; return [k, v && typeof v === "object" ? JSON.stringify(v) : (v == null ? "" : v)]; });
+    sheets.push({ name: "Settings", columns: [{ label: "Setting", type: "text" }, { label: "Value", type: "text" }], rows: setRows.length ? setRows : [["No settings", ""]] });
+    const outRows = (Array.isArray(OUTLETS) ? OUTLETS : []).map((o) => [typeof o === "string" ? o : (o && o.name) || JSON.stringify(o)]);
+    sheets.push({ name: "Outlets", columns: [{ label: "Outlet", type: "text" }], rows: outRows.length ? outRows : [["No outlets"]] });
     const info = { name: "Backup info", columns: [{ label: "Item", type: "text" }, { label: "Value", type: "text" }], rows: [["Company", (state.settings && state.settings.storeName) || ""], ["Exported by", userName()], ["Exported on", (/* @__PURE__ */ new Date()).toLocaleString()], ["Outlet", state.outlet || ""], ...counts.map(([t, n]) => ["Records: " + t, String(n)])] };
     exportXlsx("adflare-pos-backup", [info, ...sheets]);
     return counts.reduce((n, c) => n + c[1], 0);
@@ -8222,8 +8231,9 @@ ${body}`);
   /* what the availed plan allows. Read from my_subscription (window.__afSub) so it is known on every page and for staff accounts too. */
   var STARTER_LOCKED_VIEWS = ["gift-cards", "quotations", "online-payments", "stock-transfers", "suppliers", "purchase-orders", "receive-stock", "landed-costs", "online-orders", "supply", "settings-transfers", "settings-gift-cards", "settings-online-orders"];
   function subPlan() { const d = window.__afSub; return d && d.plan ? d.plan : ""; }
-  function planOutletLimit() { const d = window.__afSub; if (!d || !d.plan) return 0; return d.plan === "business" ? 3 + (Number(d.extra_outlets) || 0) : 1; }
-  function planAccountLimit() { const d = window.__afSub; if (!d || !d.plan) return 0; return (d.plan === "business" ? 5 : 2) + (Number(d.extra_accounts) || 0); }
+  function planOutletLimit() { const d = window.__afSub; if (!d || !d.plan) return 0; return d.plan === "business" ? 5 : 1; }
+  function planAccountLimit() { const d = window.__afSub; if (!d || !d.plan) return 0; return d.plan === "business" ? 8 : 3; }
+  function planProductLimit() { const d = window.__afSub; return d && d.plan === "starter" ? 5000 : 0; }   /* 0 = unlimited */
   function planBlocks(id) { return subPlan() === "starter" && STARTER_LOCKED_VIEWS.indexOf(id) !== -1; }
   function viewRestricted(id) { return planBlocks(id) || (!isSuperUser() && (SU_ONLY_VIEWS.indexOf(id) !== -1 || (String(id).indexOf("settings-") === 0 && id !== "settings-appearance" && id !== "settings-plans"))); }
   function visibleSettingsSections() { return settingsSections; }
@@ -8467,7 +8477,7 @@ ${body}`);
     }
     if (a === "br-add") {
       const olim = planOutletLimit();
-      if (olim && OUTLETS.length >= olim) { const om = "Your plan allows " + olim + " outlet" + (olim > 1 ? "s" : "") + ". Add extra outlets or upgrade first."; return isSuperUser() ? openAddons("outlet", om) : toast(om + " Ask your Super Admin.", "warn"); }
+      if (olim && OUTLETS.length >= olim) return toast("Your plan allows " + olim + " outlet" + (olim > 1 ? "s" : "") + ". " + (subPlan() === "starter" ? "Upgrade to Business for up to 5 outlets." : "Sign up for another AFPOS account to add more.") + (isSuperUser() ? "" : " Ask your Super Admin."), "warn");
       let k = OUTLETS.length + 1, nm = "Outlet " + k; while (OUTLETS.some((x) => x.toLowerCase() === nm.toLowerCase())) nm = "Outlet " + (++k);
       return usersSaveOutlets([...OUTLETS, nm], `Outlet "${nm}" added. You can rename it from the \u22ee menu.`, "ok", () => { const ix = OUTLETS.indexOf(nm); U.edit = ix >= 0 ? ix : null; });
     }
@@ -8486,7 +8496,7 @@ ${body}`);
       /* instant check against the accounts already listed (the database re-checks everything, including the owner) */
       if ((U.list || []).some((u) => String(u.username || "").toLowerCase() === user.toLowerCase())) return usersDrawerErr('Username "' + user + '" is already taken. Choose another one.');
       const alim = planAccountLimit();
-      if (alim && (U.list || []).length >= alim) { const am = "Your plan allows " + alim + " staff account" + (alim > 1 ? "s" : "") + ". Add extra staff accounts or upgrade first."; if (isSuperUser()) { usersDrawerErr(am); return openAddons("staff", am); } return usersDrawerErr(am + " Ask your Super Admin."); }
+      if (alim && (U.list || []).length >= alim) return usersDrawerErr("Your plan allows " + alim + " staff accounts. " + (subPlan() === "starter" ? "Upgrade to Business for up to 8 staff accounts." : "Sign up for another AFPOS account to add more.") + (isSuperUser() ? "" : " Ask your Super Admin."));
       t.disabled = true;
       return usersSb().rpc("sa_create_outlet_admin", { p_username: user, p_password: pw, p_name: name, p_outlet: br === "All outlets" ? null : br }).then((r) => {
         t.disabled = false;
@@ -9139,21 +9149,21 @@ ${body}`);
     starter: {
       name: "Starter",
       blurb: "For a single shop that wants fast selling and tidy stock.",
-      limits: [["Products", "Up to 1,000 products"], ["Outlets", "1 outlet"], ["Staff accounts", "2 included"], ["Live sync", "Across all your devices"]],
+      limits: [["Products", "Up to 5,000 products"], ["Outlets", "1 outlet"], ["Staff accounts", "3 staff accounts"], ["Live sync", "Across all your devices"]],
       opts: {
-        monthly:  { perMonth: 30, total: 30,  outlet: 0,  account: 6 },
-        biannual: { perMonth: 26, total: 156, outlet: 0,  account: 5 },
-        annual:   { perMonth: 23, total: 276, outlet: 0,  account: 5 }
+        monthly:  { perMonth: 30, total: 30,  outlet: 0,  account: 0 },
+        biannual: { perMonth: 26, total: 156, outlet: 0,  account: 0 },
+        annual:   { perMonth: 23, total: 276, outlet: 0,  account: 0 }
       }
     },
     business: {
       name: "Business",
-      blurb: "For growing shops and anyone running more than one outlet.",
-      limits: [["Products", "Unlimited"], ["Outlets", "3 included, more with add-ons"], ["Staff accounts", "5 included, more with add-ons"], ["Stock", "Kept per outlet"]],
+      blurb: "For growing shops that run more than one outlet.",
+      limits: [["Products", "Unlimited"], ["Outlets", "Up to 5 outlets"], ["Staff accounts", "Up to 8 staff accounts"], ["Stock", "Kept per outlet"]],
       opts: {
-        monthly:  { perMonth: 50, total: 50,  outlet: 20, account: 6 },
-        biannual: { perMonth: 43, total: 258, outlet: 17, account: 5 },
-        annual:   { perMonth: 38, total: 456, outlet: 15, account: 5 }
+        monthly:  { perMonth: 50, total: 50,  outlet: 0, account: 0 },
+        biannual: { perMonth: 43, total: 258, outlet: 0, account: 0 },
+        annual:   { perMonth: 38, total: 456, outlet: 0, account: 0 }
       }
     }
   };
@@ -9239,14 +9249,7 @@ ${body}`);
     const o = planEff(tier, key), row = PLAN_INT.find((x) => x[0] === key);
     return key === "monthly" ? planMv(o.total) + " billed monthly" : planMv(o.total) + " billed " + (key === "biannual" ? "every 6 months" : "annually");
   }
-  function planExtra(tier, key) {
-    const o = planEff(tier, key);
-    const per = key === "monthly" ? "" : " - billed " + (key === "biannual" ? "every 6 months" : "annually");
-    const parts = [];
-    if (o.outlet) parts.push("Extra outlet (" + planMv(o.outlet) + " per month)");
-    parts.push("Extra staff account (" + planMv(o.account) + " per month)");
-    return parts.join(" \u00b7 ") + per;
-  }
+  function planExtra() { return ""; }   /* no add-ons any more: limits are fixed per plan */
   function planSave(tier, key) {
     if (key === "monthly") return 0;
     const o = PLANS[tier].opts, e = planEff(tier, key);
@@ -9262,9 +9265,39 @@ ${body}`);
       + ".pl-lim{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;font-size:12.5px}.pl-lim dt{color:var(--muted)}.pl-lim dd{margin:0;color:var(--ink-2)}.pl-lim-t{margin:14px 0 0;font-size:12px;font-weight:650}"
       + ".pl-opts{display:grid;gap:8px;margin-top:12px}.pl-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.pl-opt.is-cur{border-color:var(--green);background:var(--green-soft)}.pl-opt b{display:block;font-size:13.5px}.pl-opt span{display:block;font-size:12px;color:var(--muted);margin-top:2px}.pl-save{display:inline-block!important;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--green-soft);color:var(--green)!important;font-size:11px!important;font-weight:650;margin-top:0!important}"
       + ".pl-opt .pl-tot{margin-top:5px;font-size:12.5px;color:var(--ink-2)}.pl-opt .pl-tot b{display:inline-block;margin-right:4px;padding:3px 10px;border-radius:8px;background:var(--brand-soft);color:var(--brand-dark);font-size:15px;font-weight:750}.pl-opt .pl-tot-g b{background:var(--green-soft);color:var(--green)}"
-      + ".pl-drawer{padding:4px 2px 24px;display:grid;gap:14px}.pl-drawer h3{margin:0 0 2px;font-size:13.5px}.pl-pay{display:grid;gap:8px;padding-top:6px}.plans-page{max-width:1100px;margin:0 auto;display:grid;gap:14px;width:100%;box-sizing:border-box;padding:0 4px}";
+      + ".pl-gpt{background:#ffffff;color:#111111;border-radius:22px;padding:22px 16px 20px;margin-top:6px}.pl-gpt h2{margin:0 0 12px;text-align:center;font-size:18px;font-weight:650;color:#111111}"
+      + ".g-tog{position:relative;display:flex;width:max-content;max-width:100%;margin:0 auto 18px;padding:4px;border-radius:999px;background:#f1f2f4;gap:2px;overflow:auto}.g-tog button{border:0;border-radius:999px;padding:7px 14px;background:transparent;color:#6b6e76;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .35s cubic-bezier(.2,.8,.2,1),color .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1),transform .2s cubic-bezier(.2,.8,.2,1)}.g-tog button:active{transform:scale(.95)}.g-tog button{position:relative;z-index:1}.g-tog button.on{background:transparent;color:#111111}.g-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#ffffff;box-shadow:0 1px 3px rgba(17,17,17,.12),0 0 0 1px rgba(17,17,17,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}.g-tog small{margin-left:6px;color:#15803d;font-size:11px;font-weight:700}"
+      + ".g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}@media(max-width:760px){.g-grid{grid-template-columns:minmax(0,1fr)}}"
+      + ".g-card{display:flex;flex-direction:column;min-width:0;padding:18px 18px 16px;border:1px solid #e7e9ed;border-radius:26px;background:#ffffff}.g-card.g-rec{border-color:#ef293b;background:linear-gradient(180deg,#ffffff 0%,#fff1f2 55%,#ffffff 100%);box-shadow:0 0 34px rgba(239,41,59,.26)}"
+      + ".g-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}.g-hd b{font-size:16px;font-weight:650;color:#111111}.g-badge{padding:6px 12px;border-radius:999px;background:rgba(239,41,59,.16);color:#ef293b;font-size:11px;font-weight:700;letter-spacing:.04em}"
+      + ".g-card h3{margin:10px 0 2px;font-size:20px;font-weight:650;color:#111111;line-height:1.2}.g-card .g-sub{margin:0 0 12px;font-size:13px;color:#6b6e76}"
+      + ".g-btn{display:flex;align-items:center;justify-content:center;width:100%;height:40px;border:1px solid transparent;border-radius:999px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}.g-btn.blue{background:#ef293b;color:#fff}.g-btn.blue:hover{background:#c51d31}.g-btn.white{background:#fff;color:#111;box-shadow:inset 0 0 0 1px #d5d8df}.g-btn:disabled{cursor:default}.g-btn.off{background:transparent;border-color:#d5d8df;color:#9aa1ae}"
+      + ".g-price{margin:14px 0 2px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.g-price .g-cur{font-size:14px;font-weight:600;color:#6b6e76}.g-price .g-amt{font-size:30px;font-weight:650;color:#111111;line-height:1}.g-price .g-per{font-size:14px;color:#6b6e76}.g-billed{margin:0 0 12px;font-size:12px;color:#6b6e76;min-height:18px}"
+      + ".g-ft{list-style:none;margin:0;padding:0;display:grid;gap:9px;flex:1}.g-ft li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#111111;line-height:1.4}.g-ft svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:#6b6e76;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.g-rec .g-ft svg{stroke:#ef293b}"
+      + ".g-foot{margin:14px 0 0;font-size:11px;color:#6b6e76;line-height:1.5}.g-foot b{color:#111111;font-weight:600}"
+      + ".g-card.g-cur{border-color:#16a34a;background:linear-gradient(180deg,#ffffff 0%,#f0fdf4 55%,#ffffff 100%);box-shadow:0 0 34px rgba(22,163,74,.22)}.g-card.g-cur .g-badge{background:rgba(22,163,74,.14);color:#15803d}.g-card.g-cur .g-ft svg{stroke:#16a34a}.g-card.g-cur .g-btn.off{color:#15803d;border-color:#86efac;background:#f0fdf4}.g-card:not(.g-cur):not(.g-rec){border-color:#e7e9ed;background:#ffffff;box-shadow:none}.g-card:not(.g-cur):not(.g-rec) .g-ft svg{stroke:#6b6e76}.g-card.g-cur .g-btn.green{background:#16a34a;color:#ffffff}.g-card.g-cur .g-btn.green:hover{background:#15803d}.pl-drawer{padding:4px 2px 24px;display:grid;gap:14px}.pl-drawer h3{margin:0 0 2px;font-size:13.5px}.pl-pay{display:grid;gap:8px;padding-top:6px}.plans-page{max-width:1100px;margin:0 auto;display:grid;gap:14px;width:100%;box-sizing:border-box;padding:0 4px}";
     document.head.appendChild(st);
   }
+  function plPill() {
+    const t = document.querySelector(".g-tog"); if (!t) return;
+    const on = t.querySelector("button.on"), pl = t.querySelector(".g-pill");
+    if (!on || !pl || !on.offsetWidth) return;
+    const x = on.offsetLeft, w = on.offsetWidth, last = window.__plPos;
+    /* the toggle is redrawn on every change, so the new pill would start at the left edge.
+       Put it back where it was (no animation), then glide to the newly selected option. */
+    if (last && pl.dataset.ready !== "1") {
+      pl.style.transition = "none";
+      pl.style.width = last.w + "px";
+      pl.style.transform = "translateX(" + last.x + "px)";
+      void pl.offsetWidth;
+      pl.style.transition = "";
+    }
+    pl.dataset.ready = "1";
+    pl.style.width = w + "px";
+    pl.style.transform = "translateX(" + x + "px)";
+    window.__plPos = { x: x, w: w };
+  }
+  if (!window.__plPillObs) { window.__plPillObs = new MutationObserver(function () { plPill(); }); window.__plPillObs.observe(document.documentElement, { childList: true, subtree: true }); }
   function planLimits(tier) {
     return '<dl class="pl-lim">' + PLANS[tier].limits.map((l) => "<dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd>").join("") + "</dl>";
   }
@@ -9310,6 +9343,30 @@ ${body}`);
     "</div>";
     return shell("Send payment", "PAYMENT", body, { wide: false, id: "pay-title" });
   }
+  var PL_FEATS = {
+    starter: ["Up to 5,000 products", "1 outlet", "3 staff accounts", "Live sync across all your devices", "Selling, stock, customers and reports"],
+    business: ["Unlimited products", "Up to 5 outlets", "Up to 8 staff accounts", "Stock kept per outlet", "Gift cards, quotations and online orders", "Suppliers, purchase orders and stock transfers"]
+  };
+  var PL_TAG = { starter: ["Essentials", "Everything one shop needs to sell fast."], business: ["Growth", "More outlets, more staff, no product limit."] };
+  function plGpt(cur, su) {
+    const key = state.planGptCy && PLAN_INT.some((x) => x[0] === state.planGptCy) ? state.planGptCy : (cur.none ? "monthly" : cur.interval);
+    const ck = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const tog = PLAN_INT.map((i) => '<button type="button" class="' + (i[0] === key ? "on" : "") + '" data-action="plan-gpt-cy" data-int="' + i[0] + '">' + esc(i[1]) + (i[0] !== "monthly" ? "<small>Save " + planSave("business", i[0]) + "%</small>" : "") + "</button>").join("");
+    const cards = PLAN_ORDER.map((k) => {
+      const o = planEff(k, key), isCur = !cur.none && cur.tier === k, same = isCur && cur.interval === key, rec = k === "business";
+      const expiredNow = !!(window.__afSub && window.__afSub.status === "expired");
+      const can = su && !state.planPending && (!same || expiredNow);
+      const label = same ? (expiredNow ? "Reactivate " + PLANS[k].name : "Your current plan") : isCur ? "Switch to " + PLAN_INT.find((x) => x[0] === key)[1] : cur.none ? "Choose " + PLANS[k].name : (PLAN_ORDER.indexOf(k) > PLAN_ORDER.indexOf(cur.tier) ? "Upgrade to " : "Switch to ") + PLANS[k].name;
+      const btn = '<button type="button" class="g-btn ' + (can ? (rec ? "blue" : "white") : "off") + '" ' + (can ? 'data-action="plan-apply" data-tier="' + k + '" data-int="' + key + '"' : "disabled") + ">" + esc(label) + "</button>";
+      return '<article class="g-card ' + (rec ? "g-rec" : "") + (same ? " g-cur" : "") + '"><div class="g-hd"><b>' + esc(PLANS[k].name) + "</b>" + (rec ? '<span class="g-badge">RECOMMENDED</span>' : "") + "</div>"
+        + "<h3>" + esc(PL_TAG[k][0]) + '</h3><p class="g-sub">' + esc(PL_TAG[k][1]) + "</p>" + btn
+        + '<div class="g-price"><span class="g-cur">USD</span><span class="g-amt">' + esc(Number(o.perMonth).toLocaleString("en-US")) + '</span><span class="g-per">/ month</span></div>'
+        + '<p class="g-billed">' + esc(planBilled(k, key)) + "</p>"
+        + '<ul class="g-ft">' + PL_FEATS[k].map((f) => "<li>" + ck + "<span>" + esc(f) + "</span></li>").join("") + "</ul>"
+        + '<p class="g-foot">' + (rec ? "<b>Limit per account:</b> 5 outlets and 8 staff accounts. Need more? Sign up for another AFPOS account." : "<b>Limit per account:</b> 5,000 products, 1 outlet and 3 staff accounts. Need more? Upgrade to Business.") + "</p></article>";
+    }).join("");
+    return '<div class="pl-gpt"><h2>Upgrade your plan</h2><div class="g-tog"><i class="g-pill" aria-hidden="true"></i>' + tog + '</div><div class="g-grid">' + cards + "</div></div>";
+  }
   function renderPlans(meta) {
     plStyle();
     /* read the account's real state from the server (refreshed at most every 15 seconds),
@@ -9337,17 +9394,14 @@ ${body}`);
     }
     const su = isSuperUser(), cur = planCur(), P = PLANS[cur.tier], o = P.opts[cur.interval], sec = settingsSections.find((x) => x.id === state.view);
     const banner = su ? "" : '<div style="margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--line);color:var(--amber);font-size:13px"><b>View only.</b> Only the Super Admin can change the plan.</div>';
-    const curHtml = (state.planLoaded && !state.planCurrent) ? '<div class="pl-cur"><div><small>Current plan</small><h3>No active plan</h3><p>Waiting for AdFlare to approve your plan.</p></div></div>' : plStatusCard(cur, P, o, su);
-    const offers = PLAN_ORDER.map((k) => '<article class="pl-card ' + (!cur.none && cur.tier === k ? "is-cur" : "") + '"><div class="pl-top"><div><h4>' + esc(PLANS[k].name) + (!cur.none && cur.tier === k ? '<span class="pl-pill">Current</span>' : "") + "</h4><p>" + esc(PLANS[k].blurb) + "</p></div></div>"
-      + planLimits(k) + '<div class="pl-opts">' + PLAN_INT.map((i) => planOptRow(k, i[0], cur, su)).join("") + "</div></article>").join("");
-    const aiP = su && subPlan() ? addonInfo() : null;
-    const addCard = aiP ? '<div class="pl-cur" style="margin-top:14px"><div><small>Add-ons</small><h3>Outlets and staff accounts</h3><p>' + esc("Allowed now: " + planOutletLimit() + " outlet" + (planOutletLimit() > 1 ? "s" : "") + " \u00b7 " + planAccountLimit() + " staff accounts. " + planExtra(aiP.tier, aiP.cy)) + '</p></div>'
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" data-action="addons-open" ' + (state.planPending ? "disabled" : "") + '>Add outlets or staff</button>'
-      + (aiP.tier === "starter" ? '<button type="button" class="btn btn-secondary" data-action="plan-open" data-tier="business">Upgrade to Business</button>' : "") + '</div></div>' : "";
+    const curHtml = (state.planLoaded && !state.planCurrent) ? '<div class="pl-cur"><div><small>Current plan</small><h3>No active plan</h3><p>Waiting for AdFlare to approve your plan.</p></div></div>' : "";
+    const addCard = "";
     const pendBanner = su && state.planPending ? '<div style="margin:0 0 14px;padding:14px 16px;border-radius:12px;background:var(--amber-soft);border:1px solid var(--line);color:var(--amber);font-size:13px;line-height:1.5"><b style="font-size:15px">Waiting for verification</b><br>' + esc(planReqText()) + '<br>' + (state.paySent ? "Payment details sent. AdFlare is verifying your payment. Your current plan stays the same until it is confirmed." : "Send your payment details so AdFlare can verify it. Your current plan stays the same until it is confirmed.") + '</div>' : "";
+    const sd = window.__afSub || {};
+    const schedBanner = sd.next_plan ? '<div style="margin:0 0 14px;padding:14px 16px;border-radius:12px;background:var(--wash);border:1px solid var(--line);color:var(--ink-2);font-size:13px;line-height:1.5"><b style="font-size:15px;color:var(--tx)">Scheduled change</b><br>' + esc((PLANS[sd.next_plan] ? PLANS[sd.next_plan].name : sd.next_plan) + " · " + ((PLAN_INT.find((x) => x[0] === sd.next_cycle) || [0, sd.next_cycle])[1])) + ' starts <b>' + esc(plDateTxt(sd.next_starts_at)) + '</b>. Your current plan and its features stay the same until then.</div>' : "";
     const discNote = "";
     const payCard = su && state.planPending && state.payInfo && !state.paySent ? payHtml() : "";
-    const body = banner + pendBanner + payCard + curHtml + addCard + discNote + (su ? '<h3 class="pl-h">Other offers</h3><div class="pl-offers">' + offers + "</div>" : "");
+    const body = banner + pendBanner + schedBanner + payCard + curHtml + addCard + discNote + (su ? plGpt(cur, su) : "");
     return `${pageHeading(meta, `<button class="btn btn-secondary" type="button" data-view="admin">${svgIcon("arrow", 16)} All settings</button>`)}<section class="plans-page">${body}</section>`;
   }
   function renderPlanModal(m) {
@@ -9363,7 +9417,7 @@ ${body}`);
     if (!PLANS[tier] || !PLANS[tier].opts[key]) return;
     if (state.planPending) return toast("A plan change is already waiting for approval.", "warn");
     const cur = planCur();
-    if (!cur.none && cur.tier === tier && cur.interval === key) return toast("That is already your plan.", "warn");
+    if (!cur.none && cur.tier === tier && cur.interval === key && !(window.__afSub && window.__afSub.status === "expired")) return toast("That is already your plan.", "warn");
     state.modal = { type: "switch", tier, int: key };
     return rootRender();
   }
@@ -9384,80 +9438,6 @@ ${body}`);
     return '<dt>' + esc(label) + '</dt><dd style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span>' + esc(value || "") + '</span>' + (value ? copyBtn(value, label) : "") + '</dd>';
   }
   /* popup: what they are switching to, the bank details, and the payment details. Submit sends both. */
-  /* ---- Add-ons: buy extra outlets / staff accounts, or go up to Business. Opened from Plans & billing and from the "plan limit" messages. ---- */
-  function addonInfo() {
-    const d = window.__afSub || {}, c = planCur();
-    const tier = d.plan || (c.none ? "" : c.tier), cy0 = d.cycle || c.interval || "monthly";
-    const du = !!(d.discount_used || state.discountUsed);
-    return { tier, cy0, cy: cy0, ownO: Number(d.extra_outlets) || 0, ownA: Number(d.extra_accounts) || 0 };
-  }
-  function addonTotal(ai, xo, xa) {
-    const o = planDisc() ? PLANS[ai.tier].opts.monthly : PLANS[ai.tier].opts[ai.cy];
-    return o.perMonth + (ai.tier === "business" ? xo * o.outlet : 0) + xa * o.account;
-  }
-  /* add-on lang: ang presyo ng mga bagong extra kada buwan, hindi kasama ang plan na bayad na */
-  function addonCharge(ai, ao, aa) {
-    const o = planDisc() ? PLANS[ai.tier].opts.monthly : PLANS[ai.tier].opts[ai.cy];
-    return (ai.tier === "business" ? ao * o.outlet : 0) + aa * o.account;
-  }
-  function addonMonths(cy) { return PLAN_INT.find((x) => x[0] === cy)[2]; }
-  function openAddons(focus, reason) {
-    if (!isSuperUser()) return toast("Only the Super Admin can add outlets or staff accounts. Ask your Super Admin.", "warn");
-    if (state.planPending) return toast("A plan change is already waiting for approval.", "warn");
-    if (!addonInfo().tier) return toast("Choose a plan first in Plans & billing.", "warn");
-    state.modal = { type: "addons", addO: focus === "outlet" ? 1 : 0, addA: focus === "staff" ? 1 : 0, reason: reason || "" };
-    rootRender();
-    if (!state.payInfo && window.__afSb) window.__afSb.rpc("get_payment_info").then((r) => { if (r && r.data) { state.payInfo = r.data; if (state.modal && state.modal.type === "addons") rootRender(); } });
-  }
-  function addonSumHtml(m) {
-    const ai = addonInfo(), xo = ai.ownO + m.addO, xa = ai.ownA + m.addA;
-    const add = addonCharge(ai, m.addO, m.addA), total = addonTotal(ai, xo, xa), months = addonMonths(ai.cy);
-    return '<div><span>Add-on per month</span><b>' + esc(planMv(add)) + '</b></div>'
-      + '<div><span>Total per month after</span><b>' + esc(planMv(total)) + '</b></div>'
-      + '<div><span>Amount to pay now (' + esc(PLAN_INT.find((x) => x[0] === ai.cy)[1].toLowerCase()) + ')</span><b>' + esc(planMv(add * months)) + '</b></div>';
-  }
-  function addonsRefresh() {
-    const m = state.modal; if (!m || m.type !== "addons") return;
-    const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
-    set("ad-o", m.addO); set("ad-a", m.addA);
-    const sm = document.getElementById("ad-sum"); if (sm) sm.innerHTML = addonSumHtml(m);
-    const ai = addonInfo(), amt = document.getElementById("ad-amt");
-    if (amt) amt.value = addonCharge(ai, m.addO, m.addA) * addonMonths(ai.cy);
-  }
-  function renderAddonsModal(m) {
-    swStyle(); plStyle();
-    const ai = addonInfo(), P = PLANS[ai.tier], o = planDisc() ? P.opts.monthly : P.opts[ai.cy], i = state.payInfo || {}, biz = ai.tier === "business";
-    const field = (id, label, type, value, ph) => '<label class="sw-field"><span>' + label + '</span><input id="' + id + '" type="' + (type || "text") + '" value="' + esc(value || "") + '" placeholder="' + esc(ph || "") + '" autocomplete="off"></label>';
-    const step = (k, title, note, val) => '<div class="pl-opt"><div><b>' + title + '</b><span>' + note + '</span></div><div style="display:flex;align-items:center;gap:10px">'
-      + '<button type="button" class="btn btn-secondary" data-action="ad-step" data-k="' + k + '" data-d="-1" aria-label="Fewer">&minus;</button>'
-      + '<b id="ad-' + k + '" style="min-width:22px;text-align:center">' + val + '</b>'
-      + '<button type="button" class="btn btn-secondary" data-action="ad-step" data-k="' + k + '" data-d="1" aria-label="More">+</button></div></div>';
-    const allowO = 1 + ai.ownO, allowA = (biz ? 5 : 2) + ai.ownA;
-    const outletRow = biz ? step("o", "Extra outlets", esc(planMv(o.outlet)) + " / month each. You can have " + allowO + " outlet" + (allowO > 1 ? "s" : "") + " now.", m.addO) : "";
-    /* Starter: Upgrade to Business is shown at the bottom, after the add-on request */
-    const upgradeCard = biz ? "" : '<div class="pl-cur" style="display:block;margin-top:14px"><small>Need more outlets?</small><p style="margin:6px 0 10px">Starter covers 1 outlet. Go up to Business to run more outlets.</p><button type="button" class="btn btn-primary" data-action="plan-open" data-tier="business" style="width:100%;justify-content:center">Upgrade to Business</button></div>';
-    const staffRow = step("a", "Extra staff accounts", esc(planMv(o.account)) + " / month each. You can have " + allowA + " staff account" + (allowA > 1 ? "s" : "") + " now.", m.addA);
-    const body = '<div class="pl-drawer">'
-      + (m.reason ? '<p class="pl-adnote" style="margin:0"><b>' + esc(m.reason) + '</b></p>' : "")
-      + '<div class="pl-cur" style="display:block"><small>Current plan</small><h3>' + esc(P.name) + " \u00b7 " + esc(PLAN_INT.find((x) => x[0] === ai.cy)[1]) + '</h3>'
-      + (planDisc() && ai.cy !== 'monthly' ? '<p>Add-ons are charged at the regular rate (no discount).</p>' : '<p>' + esc(planMv(o.perMonth)) + ' / month</p>') + '</div>'
-      + '<div class="pl-opts" style="margin-top:0">' + outletRow + staffRow + '</div>'
-      + '<div id="ad-sum" class="pl-cur" style="display:grid;gap:8px">' + addonSumHtml(m) + '</div>'
-      + '<div class="pl-cur" style="display:block"><small>Send the payment to</small><dl class="pl-lim" style="margin-top:8px">' + bankRow("Bank", i.bank_name) + bankRow("Account name", i.account_name) + bankRow("Account number", i.account_number) + '</dl></div>'
-      + '<div class="sw-form">'
-      + field("sw-name", "Sender name", "text", "", "Name on the transfer")
-      + field("sw-bank", "Bank you paid from", "text", "", "Your bank")
-      + field("sw-ref", "Transfer reference", "text", "", "Reference or receipt number")
-      + field("sw-date", "Date paid", "date", "", "")
-      + field("ad-amt", "Amount paid (USD)", "number", addonCharge(ai, m.addO, m.addA) * addonMonths(ai.cy), "")
-      + field("sw-note", "Note (optional)", "text", "", "")
-      + '</div>'
-      + '<p class="pl-adnote">The extra outlets and staff accounts turn on after AdFlare confirms the payment.</p>'
-      + '<button type="button" class="btn btn-primary" data-action="addons-submit" style="width:100%;justify-content:center">Send add-on request</button>'
-      + upgradeCard
-      + '</div>';
-    return shell("Add outlets or staff", "SUBSCRIPTION", body, { wide: false, id: "addons-title" });
-  }
   function renderSwitchModal(m) {
     swStyle();
     const o = planEff(m.tier, m.int), lab = PLAN_INT.find((x) => x[0] === m.int)[1], i = state.payInfo || {};
@@ -12413,8 +12393,6 @@ ${body}`);
     switch (m.type) {
       case "switch":
         return renderSwitchModal(m);
-      case "addons":
-        return renderAddonsModal(m);
       case "pay":
         return renderPayModal();
       case "plan-pick":
@@ -13253,14 +13231,14 @@ ${body}`);
         if (v("sw-ref").trim().length < 2) return toast("Enter the transfer reference.", "warn");
         if (!v("sw-date")) return toast("Enter the date paid.", "warn");
         const s = window.__afSb, cyKey = m.int, o = planEff(m.tier, cyKey);
-        s.rpc("request_plan_change", { p_plan: PLAN_DB[m.tier] || "", p_plan_cycle: cyKey, p_extra_outlets: m.tier === "business" ? (Number((window.__afSub || {}).extra_outlets) || 0) : 0, p_extra_accounts: Number((window.__afSub || {}).extra_accounts) || 0 }).then((r) => {
+        s.rpc("request_plan_change", { p_plan: PLAN_DB[m.tier] || "", p_plan_cycle: cyKey, p_extra_outlets: 0, p_extra_accounts: 0 }).then((r) => {
           if (r.error) return toast(r.error.message || "Could not send the request.", "warn");
           const id = r.data && r.data.id;
           return s.rpc("submit_payment_details", { p_request: id, p_name: v("sw-name"), p_bank: v("sw-bank"), p_reference: v("sw-ref"), p_date: v("sw-date"), p_amount: Number(v("sw-amt")) || o.total, p_note: v("sw-note") }).then((q) => {
             state.planPending = { tier: m.tier, interval: cyKey };
             state.planPendingId = id;
             state.planPendingAmount = o.total;
-            state.planPendingQ = { to_extra_outlets: m.tier === "business" ? (Number((window.__afSub || {}).extra_outlets) || 0) : 0, to_extra_accounts: Number((window.__afSub || {}).extra_accounts) || 0 };
+            state.planPendingQ = { to_extra_outlets: 0, to_extra_accounts: 0 };
             state.paySent = !q.error; if (!q.error) state.paySentFor = id;
             planSentGo();
             if (q.error) toast("Request sent, but the payment details were not saved. Use Send payment details.", "warn");
@@ -13269,41 +13247,8 @@ ${body}`);
         });
         return;
       }
-      case "addons-open":
-        return openAddons(ds.focus || "");
-      case "ad-step": {
-        const m = state.modal; if (!m || m.type !== "addons") return;
-        const ai = addonInfo(), d = Number(ds.d) || 0;
-        if (ds.k === "o") m.addO = Math.max(0, Math.min(19 - ai.ownO, m.addO + d));
-        else m.addA = Math.max(0, Math.min(50 - ai.ownA, m.addA + d));
-        return addonsRefresh();
-      }
-      case "addons-submit": {
-        const v = (id) => (document.getElementById(id) || {}).value || "";
-        const m = state.modal;
-        if (!m || m.type !== "addons") return;
-        if (!m.addO && !m.addA) return toast("Choose how many outlets or staff accounts to add.", "warn");
-        if (v("sw-name").trim().length < 2) return toast("Enter the sender name.", "warn");
-        if (v("sw-bank").trim().length < 2) return toast("Enter the bank you paid from.", "warn");
-        if (v("sw-ref").trim().length < 2) return toast("Enter the transfer reference.", "warn");
-        if (!v("sw-date")) return toast("Enter the date paid.", "warn");
-        const s = window.__afSb, ai = addonInfo(), xo = ai.ownO + m.addO, xa = ai.ownA + m.addA, due = addonCharge(ai, m.addO, m.addA) * addonMonths(ai.cy);
-        s.rpc("request_plan_change", { p_plan: ai.tier, p_plan_cycle: ai.cy, p_extra_outlets: ai.tier === "business" ? xo : 0, p_extra_accounts: xa }).then((r) => {
-          if (r.error) return toast(r.error.message || "Could not send the request.", "warn");
-          const id = r.data && r.data.id;
-          return s.rpc("submit_payment_details", { p_request: id, p_name: v("sw-name"), p_bank: v("sw-bank"), p_reference: v("sw-ref"), p_date: v("sw-date"), p_amount: Number(v("ad-amt")) || due, p_note: v("sw-note") }).then((q) => {
-            state.planPending = { tier: ai.tier, interval: ai.cy };
-            state.planPendingId = id;
-            state.planPendingAmount = due;
-            state.planPendingQ = { to_extra_outlets: ai.tier === "business" ? xo : 0, to_extra_accounts: xa };
-            state.paySent = !q.error; if (!q.error) state.paySentFor = id;
-            planSentGo();
-            if (q.error) toast("Request sent, but the payment details were not saved. Use Send payment details in Plans & billing.", "warn");
-            else toast("Add-on request and payment details sent. Waiting for AdFlare to confirm.");
-          });
-        });
-        return;
-      }
+      case "plan-gpt-cy":
+        state.planGptCy = ds.int; return rootRender();
       case "pay-open":
         state.modal = { type: "pay" };
         return rootRender();
@@ -14250,10 +14195,7 @@ ${body}`);
       body = '<form id="pb-f" class="pb-form"><div class="pb-body">' +
         '<label class="pb-l">Plan<select name="pl"><option value="starter">Starter</option><option value="business">Business</option></select></label>' +
         '<label class="pb-l">Billing<select name="cy"><option value="monthly">Monthly</option><option value="biannual">Every 6 months</option><option value="annual">Yearly</option></select></label>' +
-        '<div class="pb-row">' +
-        '<label class="pb-l"><span>Extra outlets <small>(Business only)</small></span><input name="xo" type="number" inputmode="numeric" min="0" max="19" value="' + (me.plan_extra_outlets || 0) + '"></label>' +
-        '<label class="pb-l"><span>Extra staff accounts</span><input name="xa" type="number" inputmode="numeric" min="0" max="50" value="' + (me.plan_extra_accounts || 0) + '"></label>' +
-        '</div>' +
+        '<input type="hidden" name="xo" value="0"><input type="hidden" name="xa" value="0">' +
         '<div id="pb-sum" class="pb-sum"></div>' +
         '<p class="pb-note">Sent to the AdFlare admin for approval. The plan changes only after approval and payment.</p>' +
         '</div><div class="pb-foot"><button type="submit" class="pb-go">Send change request</button></div></form>';
@@ -14482,9 +14424,9 @@ ${body}`);
   var payLocked = false, payState = '', payData = null;
   (function () {
     var st = document.createElement('style');
-    st.textContent = '.af-noplan .sidebar,.af-noplan .topbar-left,.af-noplan .topbar .notification-btn,.af-noplan .top-user,.af-noplan .mobile-scrim{pointer-events:none}'
+    st.textContent = '.af-noplan [data-action="export-all-xlsx"],.af-noplan [data-action="export-all-json"],.af-noplan #np-exp{pointer-events:auto!important}' + '.af-noplan .sidebar,.af-noplan .topbar-left,.af-noplan .top-user,.af-noplan .mobile-scrim{pointer-events:none}'
       + '.af-noplan .sidebar{opacity:.55;filter:grayscale(.4)}'
-      + '.af-noplan .page-content:not(:has(.pl-cur)){pointer-events:none;user-select:none}'
+      + '.af-noplan .page-content:not(:has(.pl-cur)):not(:has(.pl-gpt)){pointer-events:none;user-select:none}'
       + '.af-noplan .pop-profile button:not([data-action="plan-billing"]):not([data-action="logout"]){opacity:.4;pointer-events:none}'
       + '#np-bar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99970;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);padding:9px 9px 9px 16px;border-radius:16px;background:#111;color:#fff;font:13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.3);transition:opacity .2s,transform .2s}'
       + '#np-bar .np-t{min-width:0}'
@@ -14502,11 +14444,12 @@ ${body}`);
   })();
   function npAllowed(t) {
     if (!t || !t.closest) return true;
-    if (t.closest('.top-avatar,.modal-backdrop,#pb-ov,#pay-form,#pay-bar,#np-bar,#sub-lock,#sub-remind')) return true;
+    if (t.closest('[data-action="export-all-xlsx"],[data-action="export-all-json"],#np-exp')) return true;
+    if (t.closest('.top-avatar,.modal-backdrop,#pb-ov,#pay-form,#pay-bar,#np-bar,#sub-lock,#sub-remind,.notification-btn,.pop-notif')) return true;
     var pb = t.closest('.pop-profile button');
     if (pb) return pb.matches('[data-action="plan-billing"],[data-action="logout"]');
     if (t.closest('.pop-profile')) return true;
-    if (t.closest('#page-content') && document.querySelector('#page-content .pl-cur')) return true;
+    if (t.closest('#page-content') && document.querySelector('#page-content .pl-cur, #page-content .pl-gpt')) return true;
     return false;
   }
   function npBlock(e) {
@@ -14525,18 +14468,20 @@ ${body}`);
     if (old) old.remove();
     var pb0 = document.getElementById('pay-bar'); if (pb0 && payLocked) pb0.remove();
     var owner = window.__afIsOwner;
-    var title = payLocked ? (payState === 'submitted' ? 'Payment sent.' : 'Payment required.') : 'No active plan.';
-    var line = payLocked
+    var expiredBar = !payLocked && !!(window.__afSub && window.__afSub.status === 'expired');
+    var title = payLocked ? (payState === 'submitted' ? 'Payment sent.' : 'Payment required.') : expiredBar ? 'Plan expired.' : 'No active plan.';
+    var line = expiredBar ? (owner ? 'Pay to reactivate AFPOS. Your features are locked, but you can still export your data.' : 'Ask your account owner to renew the plan.') : payLocked
       ? (payState === 'submitted' ? 'AdFlare is confirming your payment. AFPOS unlocks once it is confirmed.' : (owner ? 'Pay for your plan to unlock AFPOS.' : 'Ask your account owner to pay the plan.'))
       : (owner ? 'Choose a plan to unlock AFPOS.' : 'Ask your account owner to choose a plan.');
-    var btnText = payLocked ? (payState === 'submitted' || !owner ? '' : 'Pay now') : (owner ? 'Choose a plan' : '');
+    var btnText = expiredBar ? (owner ? 'Reactivate' : '') : payLocked ? (payState === 'submitted' || !owner ? '' : 'Pay now') : (owner ? 'Choose a plan' : '');
     var b = document.createElement('div'); b.id = 'np-bar'; b.dataset.mode = mode;
     var chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
     var up = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';
-    b.innerHTML = '<span class="np-t"><b>' + title + '</b> ' + line + '</span>' + (btnText ? '<button type="button" id="np-go">' + btnText + '</button>' : '')
+    b.innerHTML = '<span class="np-t"><b>' + title + '</b> ' + line + '</span>' + (btnText ? '<button type="button" id="np-go">' + btnText + '</button>' : '') + (expiredBar && owner ? '<button type="button" id="np-exp">Export data</button>' : '')
       + '<button type="button" class="np-min" id="np-min" aria-label="Minimize" title="Minimize">' + chev + '</button>'
       + '<span class="np-pill"><i></i>' + title.replace(/\.$/, '') + up + '</span>';
     document.body.appendChild(b);
+    var ex = b.querySelector('#np-exp'); if (ex) ex.onclick = function () { if (window.__afGo) window.__afGo('admin'); };
     function setMin(v) {
       b.classList.toggle('min', v); document.body.classList.toggle('np-min', v);
       if (v) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); b.setAttribute('aria-label', 'No active plan. Tap to expand'); } else { b.removeAttribute('role'); b.removeAttribute('tabindex'); b.removeAttribute('aria-label'); }
@@ -14595,7 +14540,7 @@ ${body}`);
       var d = r && !r.error ? r.data : null;
       payLocked = !!(d && d.unpaid); payState = payLocked ? String(d.pay_status || 'unpaid') : '';
       afPayWatch(d);
-      noPlan = !!(d && (d.no_plan || d.unpaid)); window.__afIsOwner = !!(d && d.is_owner);
+      noPlan = !!(d && (d.no_plan || d.unpaid)) || !!(window.__afSub && window.__afSub.status === 'expired'); window.__afIsOwner = !!(d && d.is_owner);
       var o = document.getElementById('np-bar'); if (o && !noPlan) o.remove();
       npBar();
     });
@@ -14789,7 +14734,8 @@ ${body}`);
         var d = x.data;
         if (!d || !d.status) { refresh(null); return; }
         refresh(d);
-        if (d.status === 'expired' || d.status === 'noplan') lock(d);
+        if (d.status === 'noplan') lock(d);
+        else if (d.status === 'expired') { noPlan = true; npBar(); }
         else if (d.status === 'due') remind(d);
       });
     });
