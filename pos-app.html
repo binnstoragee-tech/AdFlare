@@ -63,7 +63,6 @@
             var timer = null;
             function soon() { clearTimeout(timer); timer = setTimeout(function () { check(false); }, 300); }
             try { sb.channel("afpos-me").on("postgres_changes", { event: "*", schema: "public", table: "profiles", filter: "id=eq." + uid }, soon).subscribe(); } catch (e) {}
-            setInterval(function () { if (!document.hidden) check(false); }, 15000);
             document.addEventListener("visibilitychange", function () { if (!document.hidden) check(false); });
           }
           sb.auth.getSession().then(function (r) {
@@ -114,7 +113,9 @@
 .pv-info{padding:16px 22px 20px;border-top:1px solid #eef0f3;background:#fff}.pv-info h2{margin:0 0 12px;font-size:16px;line-height:1.35;font-weight:700;color:#1f2330;text-wrap:balance}.pv-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.pv-meta .l{display:grid;gap:3px;min-width:0}.pv-meta .l span{color:#6b7280;font-size:12.5px;overflow-wrap:anywhere}.pv-meta .r{display:grid;gap:3px;text-align:right;flex:none}.pv-meta .r b{color:#ef293b;font-size:18px;font-weight:700;line-height:1.1}.pv-meta .r span{color:#8a8e98;font-size:12px}
 @media(max-width:520px){.pv-card{width:calc(94vw / var(--uz,1))}}
 .table-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--dm-bd-f0f1f3,#f0f1f3);color:#9296a0;font-size:8px}.pagination{display:flex;align-items:center;gap:8px}.pagination .icon-btn{width:25px;height:25px;border:1px solid var(--line);background:var(--paper,#fff)}.flip-x{transform:rotate(180deg)}.empty-state{padding:24px;color:#9a9da6;text-align:center;font-size:10px}.table-card table [hidden]{display:none!important}
-.pos-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(295px,.8fr);align-items:start;gap:13px}.catalog-panel{padding:14px}.catalog-toolbar{display:flex;gap:8px}.catalog-search{height:36px;flex:1}.filter-button{border:1px solid var(--line)}.category-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--paper,#fff);color:var(--dm-fg-676b75,#676b75);font-size:8px;font-weight:630}.chip:hover,.chip.active{border-color:var(--t-f1b2b8,#f1b2b8);background:var(--t-fff2f3,#fff2f3);color:var(--t-ba2032,#ba2032)}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.product-tile{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--paper,#fff);transition:border-color .15s,transform .15s}.product-tile:hover{transform:translateY(-1px);border-color:var(--t-efabb1,#efabb1)}.product-tile-art{position:relative;height:68px;display:grid;place-items:center;background:linear-gradient(140deg,var(--dm-bg-f7f8fa,#f7f8fa),var(--dm-bg-f1f2f5,#f1f2f5));color:#adb1ba}.product-category{position:absolute;right:7px;bottom:6px;padding:3px 6px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--dm-fg-777b86,#777b86);font-size:7px}.product-tile-info{padding:8px}.product-tile-info>b{display:block;overflow:hidden;color:var(--dm-fg-333741,#333741);font-size:9px;text-overflow:ellipsis;white-space:nowrap}.product-tile-info>small{display:block;overflow:hidden;margin-top:3px;color:#969aa4;font-size:7px;text-overflow:ellipsis;white-space:nowrap}.product-tile-info>div{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.product-tile-info strong{font-size:9px;font-weight:720}.add-product{width:30px;height:30px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:var(--brand);color:#fff;cursor:pointer;line-height:0;box-shadow:0 3px 8px rgba(var(--rgb-b,239,41,59),.22);transition:transform .15s,background .15s,box-shadow .15s}.add-product svg{width:15px;height:15px;display:block;stroke-width:2.4}.add-product:hover:not(:disabled){background:var(--brand-dark);transform:scale(1.06)}.add-product:active:not(:disabled){transform:scale(.92)}.add-product:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.add-product:disabled{background:var(--dm-bg-d7dce5,#d7dce5);box-shadow:none;cursor:not-allowed}.cart-panel{position:sticky;top:80px;padding:14px}.cart-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}.cart-head h2{margin:0;font-size:12px}.cart-head p{margin:3px 0 0;color:#979ba5;font-size:8px}.cart-register{display:flex;align-items:center;gap:8px;margin:9px 0;padding:8px;border-radius:8px;background:var(--dm-bg-f8f9fa,#f8f9fa)}.cart-register>span:nth-child(2){min-width:0;flex:1;display:grid;gap:2px}.cart-register b{font-size:8px}.cart-register small{color:#969aa3;font-size:7px}.cart-register .text-action{font-size:8px}.customer-select{display:grid;gap:5px;margin:9px 0;color:var(--dm-fg-737783,#737783);font-size:8px;font-weight:650}.customer-select select{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper,#fff);color:var(--dm-fg-555963,#555963);font-size:9px}.cart-lines{max-height:290px;min-height:135px;overflow:auto}.cart-empty{min-height:135px;display:grid;align-content:center;justify-items:center;gap:5px;color:#9ba0aa;text-align:center}.cart-empty-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--dm-bg-f5f6f8,#f5f6f8);color:#8e939e}.cart-empty b{color:var(--dm-fg-646873,#646873);font-size:9px}.cart-empty small{font-size:8px}.cart-line{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:7px;padding:9px 0;border-bottom:1px solid var(--dm-bd-f0f1f3,#f0f1f3)}.cart-line-thumb{width:38px;height:38px;overflow:hidden;display:grid;place-items:center;border-radius:7px;background:var(--dm-bg-f5f6f8,#f5f6f8);color:#7e838e}.cart-line-name{min-width:0;display:grid;gap:2px}.cart-line-name b{overflow:hidden;font-size:8px;text-overflow:ellipsis;white-space:nowrap}.cart-line-name small{color:#9296a0;font-size:7px}.cart-line>strong{grid-column:2;justify-self:start;color:var(--dm-fg-3a3e47,#3a3e47);font-size:8px}.qty-stepper{display:flex;align-items:center;gap:5px}.qty-stepper button{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--paper,#fff);color:var(--dm-fg-656a74,#656a74);font-size:12px}.qty-stepper button:hover{border-color:var(--t-eaa2a9,#eaa2a9);color:var(--brand)}.qty-stepper b{min-width:10px;font-size:8px;text-align:center}.cart-summary{display:grid;gap:7px;margin-top:10px}.cart-summary>div{display:flex;align-items:center;justify-content:space-between;color:#797d87;font-size:8px}.cart-summary b{color:var(--dm-fg-454954,#454954);font-weight:650}.cart-summary .cart-total{margin-top:2px;padding-top:9px;border-top:1px dashed var(--dm-bd-dfe1e5,#dfe1e5);color:var(--dm-fg-353943,#353943);font-size:10px;font-weight:700}.cart-total strong{font-size:14px}.checkout-button{margin-top:12px}.checkout-button span{margin-left:auto;font-size:9px}.cart-footnote{margin:7px 0 0;color:var(--dm-fg-9d8457,#9d8457);font-size:7px;text-align:center}
+.pos-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(295px,.8fr);align-items:start;gap:13px}.catalog-panel{padding:14px}.catalog-toolbar{display:flex;gap:8px}.catalog-search{height:36px;flex:1}.filter-button{border:1px solid var(--line)}.category-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--paper,#fff);color:var(--dm-fg-676b75,#676b75);font-size:8px;font-weight:630}.chip:hover,.chip.active{border-color:var(--t-f1b2b8,#f1b2b8);background:var(--t-fff2f3,#fff2f3);color:var(--t-ba2032,#ba2032)}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.product-tile{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--paper,#fff);transition:border-color .15s,transform .15s}.product-tile:hover{transform:translateY(-1px);border-color:var(--t-efabb1,#efabb1)}.product-tile-art{position:relative;height:68px;display:grid;place-items:center;background:linear-gradient(140deg,var(--dm-bg-f7f8fa,#f7f8fa),var(--dm-bg-f1f2f5,#f1f2f5));color:#adb1ba}.product-category{position:absolute;right:7px;bottom:6px;padding:3px 6px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--dm-fg-777b86,#777b86);font-size:7px}.product-tile-info{padding:8px}.product-tile-info>b{display:block;overflow:hidden;color:var(--dm-fg-333741,#333741);font-size:9px;text-overflow:ellipsis;white-space:nowrap}.product-tile-info>small{display:block;overflow:hidden;margin-top:3px;color:#969aa4;font-size:7px;text-overflow:ellipsis;white-space:nowrap}.product-tile-info>div{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.product-tile-info strong{font-size:9px;font-weight:720}.add-product{width:30px;height:30px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:var(--brand);color:#fff;cursor:pointer;line-height:0;box-shadow:0 3px 8px rgba(var(--rgb-b,239,41,59),.22);transition:transform .15s,background .15s,box-shadow .15s}.add-product svg{width:15px;height:15px;display:block;stroke-width:2.4}.add-product:hover:not(:disabled){background:var(--brand-dark);transform:scale(1.06)}.add-product:active:not(:disabled){transform:scale(.92)}.add-product:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.add-product:disabled{background:var(--dm-bg-d7dce5,#d7dce5);box-shadow:none;cursor:not-allowed}.cart-panel{position:sticky;top:80px;padding:14px}.cart-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}.cart-head h2{margin:0;font-size:12px}.cart-head p{margin:3px 0 0;color:#979ba5;font-size:8px}.cart-register{display:flex;align-items:center;gap:8px;margin:9px 0;padding:8px;border-radius:8px;background:var(--dm-bg-f8f9fa,#f8f9fa)}.cart-register>span:nth-child(2){min-width:0;flex:1;display:grid;gap:2px}.cart-register b{font-size:8px}.cart-register small{color:#969aa3;font-size:7px}.cart-register .text-action{font-size:8px}.customer-select{display:grid;gap:5px;margin:9px 0;color:var(--dm-fg-737783,#737783);font-size:8px;font-weight:650}.cart-cust .pf-ta{width:100%}.cart-cust-input{width:100%;box-sizing:border-box;height:32px;padding:0 30px 0 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--dm-fg-555963,#555963);font-size:9px;font-weight:650;cursor:pointer}.cart-cust-input:not([readonly]){cursor:text;font-weight:500}.cart-cust-input[data-locked]{background-color:var(--wash,#f4f5f7);background-image:none;cursor:not-allowed}.cc-sub{color:var(--muted);font-size:8px;font-weight:500}
+.cc-item{display:block;width:100%;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink,#17191f);font:inherit;font-size:9px;font-weight:650;text-align:left;cursor:pointer}.cc-item small{color:var(--muted);font-weight:500;margin-left:6px}.cc-item:hover,.cc-item.is-hi{background:var(--wash,#f4f5f7)}.cc-item.is-on{background:rgba(239,41,59,.08);color:#d61f2f}.cc-note{padding:8px 10px;color:var(--muted);font-size:9px}
+.customer-select select{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper,#fff);color:var(--dm-fg-555963,#555963);font-size:9px}.cart-lines{max-height:290px;min-height:135px;overflow:auto}.cart-empty{min-height:135px;display:grid;align-content:center;justify-items:center;gap:5px;color:#9ba0aa;text-align:center}.cart-empty-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--dm-bg-f5f6f8,#f5f6f8);color:#8e939e}.cart-empty b{color:var(--dm-fg-646873,#646873);font-size:9px}.cart-empty small{font-size:8px}.cart-line{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:7px;padding:9px 0;border-bottom:1px solid var(--dm-bd-f0f1f3,#f0f1f3)}.cart-line-thumb{width:38px;height:38px;overflow:hidden;display:grid;place-items:center;border-radius:7px;background:var(--dm-bg-f5f6f8,#f5f6f8);color:#7e838e}.cart-line-name{min-width:0;display:grid;gap:2px}.cart-line-name b{overflow:hidden;font-size:8px;text-overflow:ellipsis;white-space:nowrap}.cart-line-name small{color:#9296a0;font-size:7px}.cart-line>strong{grid-column:2;justify-self:start;color:var(--dm-fg-3a3e47,#3a3e47);font-size:8px}.qty-stepper{display:flex;align-items:center;gap:5px}.qty-stepper button{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--paper,#fff);color:var(--dm-fg-656a74,#656a74);font-size:12px}.qty-stepper button:hover{border-color:var(--t-eaa2a9,#eaa2a9);color:var(--brand)}.qty-stepper b{min-width:10px;font-size:8px;text-align:center}.cart-summary{display:grid;gap:7px;margin-top:10px}.cart-summary>div{display:flex;align-items:center;justify-content:space-between;color:#797d87;font-size:8px}.cart-summary b{color:var(--dm-fg-454954,#454954);font-weight:650}.cart-summary .cart-total{margin-top:2px;padding-top:9px;border-top:1px dashed var(--dm-bd-dfe1e5,#dfe1e5);color:var(--dm-fg-353943,#353943);font-size:10px;font-weight:700}.cart-total strong{font-size:14px}.checkout-button{margin-top:12px}.checkout-button span{margin-left:auto;font-size:9px}.cart-footnote{margin:7px 0 0;color:var(--dm-fg-9d8457,#9d8457);font-size:7px;text-align:center}
 .register-summary-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:13px}.register-main-card,.register-stats{padding:17px}.register-hero{display:flex;align-items:center;justify-content:space-between}.register-icon,.setting-icon,.link-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--t-fff0f1,#fff0f1);color:var(--t-d72639,#d72639)}.status-open,.status-closed{padding:5px 8px}.status-open{background:var(--green-soft);color:var(--dm-fg-147c57,#147c57)}.status-closed{background:var(--dm-bg-f0f1f4,#f0f1f4);color:var(--dm-fg-737782,#737782)}.status-open i,.status-closed i{width:5px;height:5px;border-radius:50%;background:currentColor}.register-main-card h2{margin:14px 0 2px;font-size:16px;letter-spacing:-.3px}.register-main-card>p{margin:0;color:#8d919c;font-size:9px}.register-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:19px 0 14px;padding-top:13px;border-top:1px solid var(--line-2)}.register-meta div{display:grid;gap:3px}.register-meta span,.shift-stat span{color:#8b8f99;font-size:8px}.register-meta b{font-size:9px;font-weight:650}.register-note,.preview-callout{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border:1px solid var(--dm-bd-f2e2c2,#f2e2c2);border-radius:8px;background:var(--dm-bg-fffbf3,#fffbf3);color:var(--dm-fg-89601c,#89601c);font-size:8px}.register-note .icon,.preview-callout .icon{flex:none}.register-stats h3{margin:1px 0 11px;font-size:11px}.shift-stat{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--dm-bd-f0f1f3,#f0f1f3)}.shift-stat b{font-size:9px}.shift-stat.total{margin-bottom:9px;border-bottom:0}.activity-list{padding:8px 16px 14px}.activity-list>div{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--dm-bd-f0f1f3,#f0f1f3)}.activity-list>div:last-child{border-bottom:0}.activity-list span{min-width:0;flex:1;display:grid;gap:2px}.activity-list b{font-size:9px}.activity-list small{color:#9599a3;font-size:8px}.activity-list strong{font-size:9px}.activity-dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}.activity-dot.blue{background:#4c77d4}.activity-dot.green{background:#20a477}.register-lower{margin-top:13px}.inventory-kpis,.report-stats,.analytics-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:13px}.inventory-kpi,.report-stats .card,.analytics-kpis .card{display:grid;gap:5px;padding:14px}.inventory-kpi>span,.report-stats .card>span,.analytics-kpis .card>span{color:var(--dm-fg-777b86,#777b86);font-size:8px}.inventory-kpi>strong,.report-stats strong,.analytics-kpis strong{font-size:17px;letter-spacing:-.4px}.inventory-kpi small,.report-stats small,.analytics-kpis small{color:#9296a0;font-size:8px}.inventory-grid{grid-template-columns:minmax(0,1.55fr) minmax(235px,.7fr)}.stock-table{padding:5px 15px 12px}.stock-table-row{display:grid;grid-template-columns:30px minmax(115px,1fr) minmax(65px,.7fr) auto auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--dm-bd-f0f1f3,#f0f1f3)}.stock-table-row:last-child{border-bottom:0}.stock-meter,.channel-meter{height:5px;overflow:hidden;border-radius:99px;background:var(--dm-bg-f0f1f4,#f0f1f4)}.stock-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--t-ef293b,#ef293b),var(--t-f68a91,#f68a91))}.low-stock-side{padding-bottom:12px}.attention-count{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:var(--dm-bg-fff1f1,#fff1f1);color:var(--dm-fg-c52234,#c52234);font-size:9px;font-weight:750}.attention-row{padding:10px 15px}.attention-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--dm-bg-fff5e6,#fff5e6);color:var(--dm-fg-a66a11,#a66a11)}.attention-row>span:nth-child(2){min-width:0;flex:1;display:grid;gap:2px}.attention-row b{overflow:hidden;font-size:8px;text-overflow:ellipsis;white-space:nowrap}.attention-row small{color:#9498a2;font-size:7px}.low-stock-side>.btn{width:calc(100% - 30px);margin:7px 15px 0}.inventory-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}.inventory-link{display:flex;align-items:center;gap:9px;padding:12px;text-align:left}.inventory-link>span:nth-child(2){min-width:0;flex:1;display:grid;gap:3px}.inventory-link b{font-size:8px}.inventory-link small{color:#9296a0;font-size:7px}.inventory-link>.icon{color:#a4a7b0}.link-icon{width:30px;height:30px;flex:none;background:var(--dm-bg-f5f6f8,#f5f6f8);color:var(--dm-fg-525967,#525967)}
 .register-icon.reg-on{background:#e6f6ec!important;color:#16a34a!important}.register-icon.reg-off{background:#fdecee!important;color:#e5233b!important}
 .report-intro{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:12px}.report-intro-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:11px;background:var(--t-fff0f1,#fff0f1);color:var(--brand)}.report-intro>div:nth-child(2){min-width:0;flex:1}.report-intro h2{margin:0;font-size:11px}.report-intro p{margin:4px 0 0;color:#858a95;font-size:8px}.report-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.report-card{display:flex;align-items:center;gap:10px;padding:13px;text-align:left;transition:transform .15s,border-color .15s}.report-card:hover,.setting-tile:hover,.inventory-link:hover{transform:translateY(-1px);border-color:var(--dm-bd-d8dbe2,#d8dbe2)}.report-card>.icon{margin-left:auto;color:#a0a4ae}.report-icon{width:33px;height:33px;display:grid;place-items:center;flex:none;border-radius:9px}.accent-red{background:var(--t-fff0f1,#fff0f1);color:var(--t-d72a3b,#d72a3b)}.accent-blue{background:var(--dm-bg-edf3ff,#edf3ff);color:var(--dm-fg-3c6ccb,#3c6ccb)}.accent-violet{background:var(--dm-bg-f4efff,#f4efff);color:#7756c4}.accent-amber{background:var(--dm-bg-fff5e5,#fff5e5);color:var(--dm-fg-a77018,#a77018)}.accent-green{background:var(--dm-bg-e9f7f0,#e9f7f0);color:var(--dm-fg-16815b,#16815b)}.accent-orange{background:var(--dm-bg-fff0e8,#fff0e8);color:var(--dm-fg-c96d2b,#c96d2b)}.accent-slate{background:var(--dm-bg-f1f3f5,#f1f3f5);color:var(--dm-fg-58606c,#58606c)}.report-card-copy{min-width:0;display:grid;gap:3px}.report-card-copy b{font-size:9px}.report-card-copy small{overflow:hidden;color:#9296a0;font-size:8px;text-overflow:ellipsis;white-space:nowrap}.report-foot{margin-top:13px;color:#9a9ea7;font-size:8px}.report-foot span{display:inline-flex;align-items:center;gap:6px}.report-foot .icon{color:#8f949e}.report-controls{display:flex;align-items:center;gap:8px;padding:10px;margin-bottom:12px}.report-sample-note{margin-left:auto;color:var(--dm-fg-a18a61,#a18a61);font-size:8px}.report-stats{margin-bottom:12px}.report-detail-grid{grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);margin-bottom:12px}.report-bars{height:155px;display:flex;align-items:flex-end;justify-content:space-around;gap:10px;padding:15px}.report-bar{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;color:#969aa4;font-size:8px}.report-bar i{width:min(28px,60%);min-height:8px;border-radius:5px 5px 1px 1px;background:linear-gradient(0deg,var(--t-e9293a,#e9293a),var(--t-f9959c,#f9959c))}.chart-tag{padding:4px 7px;border-radius:6px;background:var(--dm-bg-f5f6f8,#f5f6f8);color:var(--dm-fg-747985,#747985);font-size:8px}.payment-breakdown{display:grid;gap:13px;padding:20px 16px}.payment-breakdown>div{display:flex;align-items:center;justify-content:space-between;font-size:9px}.payment-breakdown span{display:flex;align-items:center;gap:7px;color:var(--dm-fg-727681,#727681)}.payment-swatch{width:7px;height:7px;border-radius:50%}.payment-swatch.red{background:#ef293b}.payment-swatch.blue{background:#5383d7}.payment-swatch.green{background:#18a273}.payment-swatch.amber{background:#e8a632}.report-table{margin-top:0}
@@ -225,7 +226,7 @@
 .mini-click:hover{background:var(--dm-bg-fafbfc,#fafbfc)}
 tr.row-click{cursor:pointer}tr.row-click:hover td{background:var(--dm-bg-fafbfc,#fafbfc)}
 .th-sort{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
-.th-sort i{font-style:normal;color:var(--brand);min-width:8px}
+.th-sort i{font-style:normal;color:var(--brand);min-width:8px}.table-scroll table.fixed-cols th{text-overflow:clip;white-space:nowrap}.table-scroll th .th-sort{max-width:none}
 .filter-button.active{border-color:var(--t-f39da5,#f39da5);background:var(--brand-soft);color:var(--brand)}
 .product-tile.is-out{opacity:.55}
 /* cart + / - buttons: symbols drawn with CSS so they sit exactly in the middle; smaller red add button on product tiles */
@@ -949,8 +950,42 @@ button.inv-kpi.is-on{border-color:var(--ink-2);box-shadow:none;background:var(--
 .ew-play .ew-tbl tbody tr:nth-child(1){animation-delay:0.85s}.ew-play .ew-tbl tbody tr:nth-child(2){animation-delay:0.91s}.ew-play .ew-tbl tbody tr:nth-child(3){animation-delay:0.97s}.ew-play .ew-tbl tbody tr:nth-child(4){animation-delay:1.03s}.ew-play .ew-tbl tbody tr:nth-child(5){animation-delay:1.09s}.ew-play .ew-tbl tbody tr:nth-child(6){animation-delay:1.15s}.ew-play .ew-tbl tbody tr:nth-child(7){animation-delay:1.21s}.ew-play .ew-tbl tbody tr:nth-child(8){animation-delay:1.27s}.ew-play .ew-tbl tbody tr:nth-child(9){animation-delay:1.33s}.ew-play .ew-tbl tbody tr:nth-child(10){animation-delay:1.39s}.ew-play .ew-tbl tbody tr:nth-child(11){animation-delay:1.45s}.ew-play .ew-tbl tbody tr:nth-child(12){animation-delay:1.51s}
 .ew-play .ew-bar i{transform-origin:0 50%;animation:an-fill 1s cubic-bezier(.2,.85,.25,1) both;animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.ew-play,.ew-play *{animation:none!important}}
-/* Flare quick chips: always one line (scrolls sideways on very small screens) */
-.flare-chips,.brand-banner .flare-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.flare-chips::-webkit-scrollbar{display:none}.flare-chip{flex:none;white-space:nowrap}
+/* Flare quick chips: wrap on laptop/desktop so none get cut; scroll sideways only on phones */
+.flare-chips,.brand-banner .flare-chips{flex-wrap:wrap;overflow:visible}.flare-chips::-webkit-scrollbar{display:none}.flare-chip{flex:none;white-space:nowrap}
+.flare-sugg{height:auto;min-height:34px;max-height:120px;overflow:visible;align-items:flex-start}
+.flare-sugg.is-closed{height:0;min-height:0;max-height:0}
+html:has(.pt-tour.is-on) .flare-sugg.is-closed{height:auto;min-height:34px;max-height:120px}
+.flare-sugg-in{overflow:visible}
+.flare-sugg.is-closed .flare-sugg-in{overflow:hidden}
+@media(max-width:520px){
+  .flare-chips,.brand-banner .flare-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .flare-sugg{height:34px;min-height:0;align-items:center}
+  .flare-sugg.is-closed{height:0}
+}
+/* Flare header title: always one line, shrinks with ellipsis instead of wrapping */
+.flare-head .flare-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+.flare-head .flare-tools{flex:0 0 auto}
+.brand-banner .flare-tag{letter-spacing:.06em}
+@media(max-width:1280px){.brand-banner .flare-tag{font-size:8px;letter-spacing:.04em}}
+/* Keep the whole Flare box inside the banner (don't let nowrap content push it out) */
+.brand-banner .flare-box{min-width:0;max-width:100%}
+.brand-banner .flare-main{grid-template-columns:minmax(0,1fr);min-width:0}
+.brand-banner .flare-bubble,.brand-banner .flare-head,.brand-banner .flare-log,.brand-banner .flare-sugg,.brand-banner .flare-ask{min-width:0;max-width:100%;box-sizing:border-box}
+.brand-banner .flare-log{overflow-x:hidden}
+.brand-banner .flare-msg{max-width:100%;overflow-wrap:anywhere}
+.brand-banner .flare-input{flex:1 1 auto;min-width:0}
+.brand-banner .flare-help{margin-right:2px;padding:4px 8px}
+/* Narrow laptops: WhatsApp button becomes icon-only so the title stays on one line */
+.brand-banner .flare-bubble{container-type:inline-size;container-name:flbubble}
+.brand-banner .flare-head{justify-content:flex-start}.brand-banner .flare-tools{display:flex;align-items:center;flex:1 1 auto;margin-left:0}.brand-banner .flare-tools .flare-help{margin-right:auto}.brand-banner .flare-help span{display:inline}
+/* Compact chips that scale with the bubble width so all 4 stay on one line */
+.brand-banner .flare-bubble .flare-chips{gap:.45em;font-size:clamp(8px,2.7cqw,13px)}
+.brand-banner .flare-bubble .flare-chip{font-size:1em;padding:0 .85em;height:2.1em;line-height:1}
+.brand-banner .flare-bubble .flare-sugg{gap:.5em}
+.brand-banner .flare-bubble .flare-sugg-btn{width:2.1em;height:2.1em;font-size:clamp(8px,2.7cqw,13px)}
+.brand-banner .flare-bubble .flare-sugg-btn svg{width:1.1em;height:1.1em}
+@media(min-width:521px){.brand-banner .flare-bubble .flare-chips{flex-wrap:nowrap}}
+@container flbubble (max-width:340px){.flare-bubble .flare-chips{flex-wrap:wrap!important}}
 
 @media (prefers-reduced-motion:reduce){.an-play .inventory-kpis .card,.an-play #inv-card,.an-play #inv-card *{animation:none!important}}
 </style>
@@ -1507,6 +1542,14 @@ html[data-mode="dark"] .inv-days.d-warn{color:#e8b25a}html[data-mode="dark"] .in
 .pf-cbx-item{display:block;width:100%;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink,#17191f);font:inherit;font-size:9px;text-align:left;cursor:pointer}
 .pf-cbx-item:hover{background:var(--wash,#f4f5f7)}
 .pf-cbx-item.is-on{background:rgba(239,41,59,.08);color:#d61f2f;font-weight:650}
+.is-invalid{border-color:#e11d48!important;box-shadow:0 0 0 3px rgba(225,29,72,.14)!important;background:#fff5f6!important}.photo-box.is-invalid{border:1px dashed #e11d48!important;border-radius:12px}
+.photo-box [data-photo-prev] img{cursor:zoom-in}
+.pv-side{position:fixed;top:0;bottom:0;left:0;z-index:1150;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line,#e7e9ed);box-shadow:8px 0 30px rgba(0,0,0,.18);animation:pvFade .16s ease-out}
+.pv-side-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line,#e7e9ed);font-size:14px}
+.pv-side-x{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:0;background:none;box-shadow:none;color:#111;font-size:28px;line-height:1;cursor:pointer;padding:0}.pv-side-x:hover{color:#e11d48;background:none}
+.pv-side-body{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:16px;background:#f6f7f9;cursor:zoom-in}
+.pv-side-body img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
+.pv-side-body.is-zoom{place-items:start center;cursor:zoom-out}.pv-side-body.is-zoom img{max-width:none;max-height:none;width:170%}
 .co-layaway{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--line);border-radius:9px;cursor:pointer;font-size:var(--fs-body,12px)}.co-layaway input{margin-top:3px;flex:none}.co-layaway b{display:block;color:var(--ink)}.co-layaway small{display:block;margin-top:2px;color:var(--muted)}.co-lbl-lay{display:none}form[data-form="checkout"]:has([data-layaway]:checked) :is(.fx-box,.method-grid,[data-method-section],[data-proof-wrap]){display:none!important}form[data-form="checkout"]:has([data-layaway]:checked) .co-lbl-sale{display:none}form[data-form="checkout"]:has([data-layaway]:checked) .co-lbl-lay{display:inline}
 .adj-qty-row{display:flex;gap:8px;align-items:stretch}.adj-qty-row input{flex:1;min-width:0}.adj-qty-row select{width:112px;flex:none}
 .inv-superbar{padding:12px 16px 0}.inv-superdel{margin:8px 0 4px}
@@ -1619,8 +1662,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     sessions: { title: "Register sessions", subtitle: "Review opening and closing activity.", dataKey: "sessions", action: "New session", columns: [["id", "Session"], ["register", "Register"], ["openedBy", "Opened by"], ["openedAt", "Opened"], ["closedAt", "Closed"], ["closedBy", "Closed by"], ["expectedCash", "Expected cash"], ["variance", "Variance"], ["status", "Status"]], fields: [["register", "Register", "text", true], ["openingFloat", "Opening float", "number", true], ["openedBy", "Opened by", "text", true]] },
     "gift-cards": { title: "Gift cards", subtitle: "Track gift-card balances and activity.", dataKey: "giftCards", action: "Issue gift card", columns: [["code", "Card number"], ["customer", "Customer"], ["mobile", "Mobile"], ["email", "Email"], ["company", "Company"], ["location", "Location"], ["issuedAt", "Issued"], ["balance", "Balance"], ["expires", "Expires"], ["status", "Status"]], fields: [["code", "Card number", "text", true], ["customer", "Customer", "text", true], ["balance", "Initial value", "number", true], ["expires", "Expires", "date", false]] },
     quotations: { title: "Quotations", subtitle: "Create and review quotes before a sale.", dataKey: "quotations", action: "New quotation", columns: [["id", "Quote"], ["customer", "Customer"], ["createdAt", "Created"], ["issuedBy", "Created by"], ["items", "Items"], ["total", "Total"], ["expires", "Valid until"], ["status", "Status"]], fields: [["customer", "Customer", "text", true], ["items", "Items", "number", true], ["total", "Total", "number", true], ["expires", "Valid until", "date", false], ["note", "Notes", "text", false]] },
-    "online-payments": { title: "Online payments", subtitle: "Online orders rung up at the POS, with the payment slip.", dataKey: "transferBills", action: null, columns: [["id", "Id"], ["customer", "Customer"], ["cashier", "Created by"], ["proof", "Payment slip"], ["date", "Placed"], ["total", "Total"], ["status", "Status"]] },
-    "bill-history": { title: "Bill history", subtitle: "Search completed, pending and void bills.", dataKey: "bills", action: null, columns: [["id", "Bill"], ["date", "Date"], ["customer", "Customer"], ["cashier", "Created by"], ["items", "Items"], ["method", "Payment"], ["total", "Total"], ["status", "Status"]] },
+    "online-payments": { title: "Online payments", subtitle: "Online orders rung up at the POS, with the payment slip.", dataKey: "transferBills", action: null, columns: [["id", "Id"], ["customer", "Customer"], ["channel", "Type"], ["cashier", "Created by"], ["proof", "Payment slip"], ["date", "Placed"], ["total", "Total"], ["status", "Status"]] },
+    "bill-history": { title: "Bill history", subtitle: "Search completed, pending and void bills.", dataKey: "bills", action: null, columns: [["id", "Bill"], ["date", "Date"], ["customer", "Customer"], ["channel", "Type"], ["cashier", "Created by"], ["items", "Items"], ["method", "Payment"], ["total", "Total"], ["status", "Status"]] },
     customers: { title: "Customers", subtitle: "Customer profiles, loyalty and account balances.", dataKey: "customers", action: "Add customer", columns: [["name", "Customer"], ["mobile", "Phone"], ["email", "Email"], ["visits", "Visits"], ["outstanding", "Outstanding"], ["loyalty", "Loyalty points"], ["status", "Status"]], fields: [["name", "Customer name", "text", true], ["mobile", "Phone", "tel", false], ["email", "Email", "email", false], ["address", "Address", "text", false], ["loyalty", "Loyalty points", "number", false]] },
     products: { title: "Products", subtitle: "Maintain products, prices and stock status.", dataKey: "products", action: "Add product", columns: [["name", "Product"], ["brand", "Brand"], ["category", "Category"], ["ptype", "Type"], ["barcode", "Barcode"], ["cost", "Cost price"], ["price", "Sales price"], ["stockQty", "Stock count"], ["status", "Status"]], fields: [["sku", "SKU", "text", true], ["name", "Product name", "text", true], ["category", "Category", "text", true], ["stockQty", "Opening stock", "number", true], ["price", "Price (MVR)", "number", true], ["status", "Status", "text", false]] },
     categories: { title: "Categories", subtitle: "Organize the product catalog.", dataKey: "categories", action: "Add category", columns: [["name", "Category"], ["products", "Products"], ["updatedAt", "Last updated"], ["status", "Status"]], fields: [["name", "Category name", "text", true], ["description", "Description", "text", false]] },
@@ -2429,6 +2472,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     // sell
     cart: [],
     cartCustomer: "Walk-in customer",
+    cartOnline: false,
     cartDiscount: "",
     cartDiscountType: "amount",
     cartTaxMode: "gst",
@@ -2860,10 +2904,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     if (cloud.uid) try { cSb().channel("afpos-kv-" + cloud.uid).on("postgres_changes", { event: "*", schema: "public", table: "pos_user_kv", filter: "user_id=eq." + cloud.uid }, (p) => { const r = p.new; if (r && r.key === APPEAR_KEY) { cloud.kv[APPEAR_KEY] = r.data; applyCloudAppearance(r.data); return; } if (!r || r.key !== COLS_KEY) return; if (JSON.stringify(cloud.kv[COLS_KEY]) === JSON.stringify(r.data)) return; cloud.kv[COLS_KEY] = r.data; if (!state.modal) rootRender(); }).subscribe(); } catch (e) {}
     /* the master admin can rename the company: the new name shows here at once */
     if (cloud.uid) try { cSb().channel("afpos-biz-" + cloud.uid).on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles", filter: "id=eq." + cloud.uid }, (p) => { const nm = p.new && String(p.new.business_name || "").trim(); if (nm && state.settings && state.settings.storeName !== nm) { state.settings.storeName = nm; save(); render(); } }).subscribe(); } catch (e) {}
-    setInterval(cPoll, 20000);
     setInterval(cDrain, 1000);
     /* appearance follows the account: re-check now and then, in case realtime is off for pos_user_kv */
-    setInterval(() => { if (!document.hidden) pullAppearance(); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pullAppearance(); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) cPoll(); });
   }
@@ -2957,7 +2999,11 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     try {
       const u = JSON.parse(localStorage.getItem(UI_KEY()) || "null") || {};
       state.cart = Array.isArray(u.cart) ? u.cart : [];
-      state.cartCustomer = u.cartCustomer || "Walk-in customer";
+      state.cartCustomer = u.cartCustomer || "Walk-in customer"; state.cartOnline = !!u.cartOnline;
+      /* a cart loaded from a quotation stays linked to it after a reload (same customer, prices, discount and quotation rules) */
+      const uq = u.cartQuote ? (state.data.quotations || []).find((x) => x.id === u.cartQuote) : null;
+      state.cartQuote = uq && uq.status !== "Converted" && uq.status !== "Cancelled" && state.cart.length ? uq.id : null;
+      if (state.cartQuote) { state.cartDiscount = u.cartDiscount || ""; state.cartDiscountType = u.cartDiscountType === "percent" ? "percent" : "amount"; }
       state.cartPayCur = normPayCur(u.cartPayCur); state.cartFxRate = u.cartFxRate || ""; state.cartTaxMode = u.cartTaxMode === "none" ? "none" : "gst"; state.coDraft = u.coDraft || null;
       state.outlet = u.outlet || "All outlets";
       state.period = u.period || "Last 7 days";
@@ -2973,7 +3019,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     state.data = buildSeed();
     state.settings = clone(demoSettings);
     state.cart = [];
-    state.cartCustomer = "Walk-in customer";
+    state.cartCustomer = "Walk-in customer"; state.cartOnline = false;
     state.cartQuote = null;
     state.cartDiscount = ""; state.cartTaxMode = "gst"; state.cartPayCur = "MVR"; state.cartFxRate = ""; state.coDraft = null;
     state.notifSeen = "";
@@ -2987,7 +3033,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
   function flush() {
     clearTimeout(timer);
     try {
-      localStorage.setItem(UI_KEY(), JSON.stringify({ cart: state.cart, cartCustomer: state.cartCustomer, cartPayCur: state.cartPayCur, cartFxRate: state.cartFxRate, cartTaxMode: state.cartTaxMode, coDraft: state.coDraft ? Object.fromEntries(Object.entries(state.coDraft).filter(([k]) => k.indexOf("proof") !== 0)) : null, outlet: state.outlet, period: state.period, notifSeen: state.notifSeen }));
+      localStorage.setItem(UI_KEY(), JSON.stringify({ cart: state.cart, cartCustomer: state.cartCustomer, cartOnline: !!state.cartOnline, cartQuote: state.cartQuote || null, cartDiscount: state.cartDiscount || "", cartDiscountType: state.cartDiscountType, cartPayCur: state.cartPayCur, cartFxRate: state.cartFxRate, cartTaxMode: state.cartTaxMode, coDraft: state.coDraft ? Object.fromEntries(Object.entries(state.coDraft).filter(([k]) => k.indexOf("proof") !== 0)) : null, outlet: state.outlet, period: state.period, notifSeen: state.notifSeen }));
     } catch (error) {
     }
     cPush();
@@ -3109,7 +3155,9 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
   };
   function go(view) {
     if (!pageMeta[view]) return;
+    if (state.view === "settings-documents" && view !== "settings-documents" && DT.edit && DT.dirty) return dtLeaveAsk(view);
     state.view = view;
+    proofSideClose();
     state.modal = null;
     state.query = "";
     state.statusFilter = "all";
@@ -3592,6 +3640,18 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
   };
   var ONLINE_CUST = "Online order";
+  /* the sale is an online order when Online order is picked (a named customer can still be attached to it) */
+  function cartIsOnline() { return !!state.cartOnline || state.cartCustomer === ONLINE_CUST; }
+  /* the real customer name written on a quotation (Walk-in / Online order are only placeholders, not names) */
+  function quoteRealCust(q) { const n = String(q && q.customer || "").trim(); return n && n !== "Walk-in customer" && n !== ONLINE_CUST ? n : ""; }
+  function cartPlaceholder() { return cartIsOnline() ? ONLINE_CUST : "Walk-in customer"; }
+  function setCartCustomer(name) {
+    state.cartCustomer = name;
+    /* the customer's default price level applies to what is already in the cart (carts loaded from a quotation keep the quoted prices) */
+    if (!state.cartQuote) state.cart.forEach((l) => { const pp = l.sku ? productBySku(l.sku) : null; const inf = pp ? pfSellInfo(pp, l.unit || void 0) : null; if (inf) { l.price = inf.price; l.priceEx = inf.ex; l.priceInc = inf.inc; } });
+    state.redeemPoints = false;
+    save();
+  }
   var customerByName = (name) => d().customers.find((c) => c.name === name);
   var productBySku = (sku) => d().products.find((p) => p.sku === sku);
   /* ---- stock per outlet: one row per product + outlet (collection "stockLevels", private to that outlet by RLS).
@@ -4043,11 +4103,14 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         if (row.status !== "Voided" && row.status !== "Refunded") {
           const fixed = row.method === "Credit" || row.method === "Gift card" || row.status === "Layaway";
           const mopts = ["Cash", "Card", "Transfer", "Cheque", ...(row.method === "Online" ? ["Online"] : [])];
+          const placeholder = row.customer === "Walk-in customer" || row.customer === ONLINE_CUST;
+          const custOpts = [row.customer, ...(d().customers || []).filter((c) => c && c.name && !c.deleted && c.status !== "Blocked" && (c.outlet || OUTLETS[0] || "") === (row.outlet || OUTLETS[0] || "")).map((c) => c.name)].filter((v, i, a) => v && a.indexOf(v) === i);
           list.push(A("edit-bill", "Edit bill", "edit", { prompt: [
+            ...(placeholder && row.method !== "Credit" ? [{ name: "customer", label: "Customer", type: "select", options: custOpts, value: row.customer }] : []),
             { name: "saleType", label: "Sale type", type: "select", options: ["Walk-in", "Online order"], value: row.channel === "Online" ? "Online order" : "Walk-in" },
             ...(fixed ? [] : [{ name: "method", label: "Payment method", type: "select", options: mopts, value: mopts.includes(row.method) ? row.method : "Cash" }]),
             { name: "payBank", label: "Bank / app (optional)", type: "text", value: row.payBank || "" },
-            { name: "payRef", label: "Reference number (optional)", type: "text", value: row.payRef || "" },
+            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Transfer, Cheque)", type: "text", value: row.payRef || "" },
             { name: "note", label: "Note (optional)", type: "text", value: row.note || "" }
           ], hint: "Fix a wrong Walk-in / Online choice or payment details. To change items or the amount, use Void or Refund, then make the sale again." }));
         }
@@ -4056,13 +4119,15 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
           list.push(A("layaway-complete", "Collect payment & complete", "check", { prompt: [
             { name: "method", label: "Payment method", type: "select", options: lmo, value: lmo[0] || "Cash" },
             { name: "payBank", label: "Bank / app (optional)", type: "text", value: "" },
-            { name: "payRef", label: "Reference number (needed for Transfer / Cheque)", type: "text", value: "" }
+            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Transfer, Cheque)", type: "text", value: "" }
           ], hint: `Customer pays ${money(row.total)} now. The items are already set aside.` }));
           list.push(A("layaway-cancel", "Cancel layaway", "ban", { danger: true, confirm: "Cancel this layaway? The items go back into stock." }));
         }
         if (row.status === "Pending") list.push(A("mark-paid", "Mark as paid", "check"));
         if (row.status === "Completed") list.push(A("refund", "Refund bill", "undo", { danger: true, confirm: "Refund this bill? Stock and customer balances will be restored." }));
         if (row.status === "Completed" || row.status === "Pending") list.push(A("void", "Void bill", "ban", { danger: true, confirm: "Void this bill? Stock and customer balances will be restored." }));
+        /* only the super admin can remove a bill for good */
+        if (isSuperUser()) list.push(A("delete-bill", "Delete bill", "trash", { danger: true, confirm: ["Completed", "Pending", "Layaway"].includes(row.status) ? `Delete ${row.id} permanently? Stock, points and customer balances are restored first, then the bill is removed from Bill history. This cannot be undone.` : `Delete ${row.id} (${row.status}) permanently from Bill history? This cannot be undone.` }));
         break;
       case "sessions":
         if (row.status === "Open") list.push(A("close-session", "Close session", "cash"));
@@ -4163,7 +4228,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         const online = values.saleType === "Online order";
         const method = row.method === "Credit" || row.method === "Gift card" ? row.method : String(values.method || row.method);
         const bank = String(values.payBank || "").trim(), ref = String(values.payRef || "").trim();
-        if (["Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: "Enter the reference number for this payment method." };
+        if (["Card", "Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
         if (ref && method !== "Card") {
           const dup = d().bills.find((b) => b !== row && b.method === method && b.payRef && String(b.payRef).toLowerCase() === ref.toLowerCase() && String(b.payBank || "").toLowerCase() === bank.toLowerCase() && b.status !== "Voided" && b.status !== "Refunded");
           if (dup) return { error: "This reference was already used on bill " + dup.id + "." };
@@ -4173,8 +4238,14 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         if (online && row.customer === "Walk-in customer") row.customer = ONLINE_CUST;
         if (!online && row.customer === ONLINE_CUST) row.customer = "Walk-in customer";
         row.method = method; row.payBank = bank; row.payRef = ref; row.note = String(values.note || "").trim();
+        const newCust = String(values.customer || "").trim();
+        if (newCust && newCust !== "Walk-in customer" && newCust !== ONLINE_CUST && newCust !== row.customer && (row.customer === "Walk-in customer" || row.customer === ONLINE_CUST) && row.method !== "Credit") {
+          const cr = (d().customers || []).find((c) => c && c.name === newCust && !c.deleted);
+          row.customer = newCust;
+          if (cr) { cr.visits = num(cr.visits) + 1; }
+        }
         logActivity(`${row.id} edited${was !== row.channel ? " (now " + (online ? "Online" : "Walk-in") + ")" : ""}`, "blue", online ? "online-payments" : "bill-history");
-        return ok(`${row.id} updated.` + (online ? " It now shows in Online payments." : " It now shows in Bill history."));
+        return ok(`${row.id} updated.` + (online ? " It shows in Bill history and Online payments." : " It shows in Bill history."));
       }
       case "layaway-complete": {
         if (row.status !== "Layaway") return { error: "This bill is no longer on layaway." };
@@ -4185,7 +4256,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         const method = lmo.includes(values.method) ? values.method : lmo[0];
         if (!method) return { error: "No payment method is turned on in settings." };
         const bank = String(values.payBank || "").trim(), ref = String(values.payRef || "").trim();
-        if (["Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: "Enter the reference number for this payment method." };
+        if (["Card", "Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
         if (ref && method !== "Card") {
           const dup = d().bills.find((b) => b !== row && b.method === method && b.payRef && String(b.payRef).toLowerCase() === ref.toLowerCase() && String(b.payBank || "").toLowerCase() === bank.toLowerCase() && b.status !== "Voided" && b.status !== "Refunded");
           if (dup) return { error: "This reference was already used on bill " + dup.id + "." };
@@ -4217,6 +4288,21 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         }
         logActivity(`${row.id} marked as paid`, "green", "bill-history");
         return ok(`${row.id} marked as paid.`);
+      case "delete-bill": {
+        if (!isSuperUser()) return { error: "Only the super admin can delete a bill." };
+        const bi = d().bills.indexOf(row);
+        if (bi < 0) return { error: "Bill not found." };
+        /* a bill that still counts (not already voided or refunded) is reversed first: stock, points, credit and gift card go back */
+        if (["Completed", "Pending", "Layaway"].includes(row.status)) reverseBill(row, "Voided");
+        /* a quotation that was converted into this bill opens again, unless another live bill came from it */
+        if (row.quoteId) {
+          const dq = (d().quotations || []).find((x) => x.id === row.quoteId);
+          if (dq && dq.status === "Converted" && !d().bills.some((b) => b !== row && b.quoteId === row.quoteId && b.status !== "Voided" && b.status !== "Refunded")) dq.status = "Open";
+        }
+        d().bills.splice(bi, 1);
+        logActivity(`Deleted bill ${row.id} \xB7 ${money(row.total)}`, "red", "bill-history");
+        return ok(`${row.id} deleted.`);
+      }
       case "refund":
       case "void": {
         const status = actionId === "void" ? "Voided" : "Refunded";
@@ -4440,6 +4526,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
   }
   function cartTotals() {
     const s = state.settings;
+    /* lines loaded from a quotation keep the quoted unit price as the FINAL price: GST is shown on the invoice but is not added on top */
+    const incl = !!s.pricesIncludeTax || (state.cart.length > 0 && state.cart.every((l) => l.quoteFinal));
     const subtotal = round2(state.cart.reduce((sum, l) => sum + l.price * l.quantity, 0));
     const dv = Math.max(0, num(state.cartDiscount));
     let discount = state.cartDiscountType === "percent" ? subtotal * Math.min(dv, 100) / 100 : Math.min(dv * curRate(), subtotal);   /* flat discount is typed in the company currency */
@@ -4460,16 +4548,16 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     state.cart.forEach((l) => {
       const p = l.sku ? productBySku(l.sku) : null, info = p ? pfSellInfo(p, l.unit) : null;
       const taxes = Array.isArray(l.taxes) ? l.taxes : info ? info.taxes : [{ name: `GST @ ${num(s.taxRate)}%`, type: "percent", rate: num(s.taxRate) }];
-      const q = num(l.quantity), price = num(l.price), ex = l.priceEx != null ? num(l.priceEx) : (s.pricesIncludeTax ? pfCalcEx(price, { taxes: taxes.map((t) => ({ ...t, on: true })) }) : price), inc = l.priceInc != null ? num(l.priceInc) : (s.pricesIncludeTax ? price : pfCalcInc(ex, { taxes: taxes.map((t) => ({ ...t, on: true })) }));
-      const lineTax = s.pricesIncludeTax ? (inc - ex) * q * ratio : taxes.reduce((n, t) => n + (t.type === "fixed" ? num(t.rate) * q : ex * q * num(t.rate) / 100), 0) * ratio;
+      const q = num(l.quantity), price = num(l.price), ex = l.priceEx != null ? num(l.priceEx) : (incl ? pfCalcEx(price, { taxes: taxes.map((t) => ({ ...t, on: true })) }) : price), inc = l.priceInc != null ? num(l.priceInc) : (incl ? price : pfCalcInc(ex, { taxes: taxes.map((t) => ({ ...t, on: true })) }));
+      const lineTax = incl ? (inc - ex) * q * ratio : taxes.reduce((n, t) => n + (t.type === "fixed" ? num(t.rate) * q : ex * q * num(t.rate) / 100), 0) * ratio;
       tax += lineTax;
-      taxes.forEach((t) => { const amount = s.pricesIncludeTax ? (inc - ex) * q * ratio * (t.type === "fixed" ? num(t.rate) : ex * num(t.rate) / 100) / Math.max(.000001, taxes.reduce((a, z) => a + (z.type === "fixed" ? num(z.rate) : ex * num(z.rate) / 100), 0)) : (t.type === "fixed" ? num(t.rate) * q : ex * q * num(t.rate) / 100) * ratio; taxBreakdown[t.name] = round2((taxBreakdown[t.name] || 0) + amount); });
+      taxes.forEach((t) => { const amount = incl ? (inc - ex) * q * ratio * (t.type === "fixed" ? num(t.rate) : ex * num(t.rate) / 100) / Math.max(.000001, taxes.reduce((a, z) => a + (z.type === "fixed" ? num(z.rate) : ex * num(z.rate) / 100), 0)) : (t.type === "fixed" ? num(t.rate) * q : ex * q * num(t.rate) / 100) * ratio; taxBreakdown[t.name] = round2((taxBreakdown[t.name] || 0) + amount); });
     });
     tax = round2(tax);
     const taxExempt = state.cartTaxMode === "none" && isSuperUser();
     const taxRemoved = taxExempt ? tax : 0;
     if (taxExempt) { tax = 0; for (const k of Object.keys(taxBreakdown)) delete taxBreakdown[k]; }
-    const total = round2(s.pricesIncludeTax ? net - taxRemoved + service : net + tax + service);
+    const total = round2(incl ? net - taxRemoved + service : net + tax + service);
     const earned = LPR.on && customer && LPR.member(customer) ? LPR.earn(total) : 0;
     return { subtotal, discount, redeem, pointsUsed, net, service, tax, taxBreakdown, taxExempt, taxRemoved, total, earned, units: state.cart.reduce((n, l) => n + l.quantity, 0), customer };
   }
@@ -4477,19 +4565,35 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const s = state.settings;
     return [["Cash", s.cashEnabled], ["Card", s.cardEnabled], ["Transfer", s.transferEnabled], ["Cheque", s.chequeEnabled], ["Credit", s.creditEnabled], ["Gift card", true]].filter(([, on]) => on !== false).map(([m]) => m);
   }
+  /* a sale from a quotation (customized order) may go past the stock: it only warns, and "Continue anyway" lets it through */
+  var stockForce = false, stockWarnFlag = false, coErrField = "";
   function completeSale(values) {
     const session = openSession();
     if (!session) return "The register is closed (it may have been closed from another device). Open the register before completing a sale.";
     if (!state.cart.length) return "The cart is empty.";
-    const typedCust = String(values.customerName || "").trim();
+    /* checking out a quotation: the customer written on the quotation is always the customer of the bill */
+    const qSrc = state.cartQuote ? (d().quotations || []).find((x) => x.id === state.cartQuote) : null;
+    const qLocked = quoteRealCust(qSrc);
+    const typedCust = qLocked || String(values.customerName || "").trim();
     if (typedCust) {
-      const hit = (d().customers || []).find((c) => c && c.name && !c.deleted && String(c.name).toLowerCase() === typedCust.toLowerCase() && outletMatches(c));
+      const lc = typedCust.toLowerCase(), okC = (c) => c && c.name && !c.deleted && String(c.name).trim().toLowerCase() === lc;
+      const hit = (d().customers || []).find((c) => okC(c) && outletMatches(c)) || (d().customers || []).find((c) => okC(c) && (c.outlet || OUTLETS[0] || "") === session.outlet);
       state.cartCustomer = hit ? hit.name : typedCust;   /* a name not in the list is fine: it is kept on the bill only (no profile, points or credit) */
-    } else state.cartCustomer = "Walk-in customer";
+    } else {
+      /* a sale converted from a quotation keeps that quotation's customer even if the field was cleared */
+      const qRow = state.cartQuote ? (d().quotations || []).find((x) => x.id === state.cartQuote) : null;
+      const qCust = quoteRealCust(qRow);
+      if (qCust) state.cartCustomer = qCust;
+      else {
+        /* an online order must name its customer, otherwise the sale is not counted in anyone's Total Spent / visits / points */
+        if (values.saleType === "Online order" && values.layaway !== "1") { coErrField = "customerName"; return "Choose the customer who bought online (type the name and pick from the list) so the sale counts in their Total Spent."; }
+        state.cartCustomer = values.saleType === "Online order" ? ONLINE_CUST : "Walk-in customer";
+      }
+    }
     /* layaway: the items are set aside for a named customer (taken out of stock now, counted in "Layaway count"); the customer pays when collecting */
     const layaway = values.layaway === "1";
     if (layaway) {
-      if (!state.cartCustomer || state.cartCustomer === "Walk-in customer" || state.cartCustomer === ONLINE_CUST) return "Enter the customer name for a layaway.";
+      if (!state.cartCustomer || state.cartCustomer === "Walk-in customer" || state.cartCustomer === ONLINE_CUST) { coErrField = "customerName"; return "Enter the customer name for a layaway."; }
       values = { ...values, method: "Layaway" };
     }
     const t = cartTotals();
@@ -4533,15 +4637,16 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     if (state.settings.trackStock !== false && !state.settings.allowNegativeStock) {
       const wants = new Map();
       for (const l of state.cart) if (l.sku) wants.set(l.sku, (wants.get(l.sku) || 0) + num(l.quantity) * Math.max(1, num(l.unitScale) || 1));
-      for (const [sku, wanted] of wants) { const p = productBySku(sku); if (p && p.tracked !== false && qtyIn(p, session.outlet) < wanted) return `${p.name}: only ${qtyIn(p, session.outlet)} base units in stock at ${session.outlet}; ${wanted} required.`; }
+      for (const [sku, wanted] of wants) { const p = productBySku(sku); if (p && p.tracked !== false && qtyIn(p, session.outlet) < wanted) { if (state.cartQuote && !stockForce) stockWarnFlag = true; if (!(state.cartQuote && stockForce)) return `${p.name}: only ${qtyIn(p, session.outlet)} base units in stock at ${session.outlet}; ${wanted} required.${state.cartQuote ? " This is a quotation, so you can continue anyway (stock will go below zero)." : ""}`; } }
     }
     for (const l of state.cart) { const p = l.sku ? productBySku(l.sku) : null; if (p && p.locations && p.locations[session.outlet] === false) return `${p.name} is not applicable at ${session.outlet}.`; }
     const pv = (k) => String(values[k] || "").trim();
     let pay = {};
-    if (method === "Card") pay = { ref: pv("cardRef") };
-    if (method === "Transfer") { if (!pv("transferRef")) return "Enter the transfer reference number."; pay = { bank: pv("transferBank"), ref: pv("transferRef") }; }
-    if (method === "Online") { if (!pv("onlineRef")) return "Enter the payment reference number."; pay = { bank: pv("onlineApp"), ref: pv("onlineRef") }; }
-    if (method === "Cheque") { if (!pv("chequeNo")) return "Enter the cheque number."; if (!pv("chequeBank")) return "Enter the bank on the cheque."; pay = { bank: pv("chequeBank"), ref: pv("chequeNo"), date: pv("chequeDate") }; }
+    if (method === "Card") { if (!pv("cardRef")) { coErrField = "cardRef"; return "Enter the card approval / slip number."; } pay = { ref: pv("cardRef") }; }
+    if (method === "Transfer") { if (!pv("transferRef")) { coErrField = "transferRef"; return "Enter the transfer reference number."; } pay = { bank: pv("transferBank"), ref: pv("transferRef") }; }
+    if (method === "Online") { if (!pv("onlineRef")) { coErrField = "onlineRef"; return "Enter the payment reference number."; } pay = { bank: pv("onlineApp"), ref: pv("onlineRef") }; }
+    if (method === "Cheque") { if (!pv("chequeNo")) { coErrField = "chequeNo"; return "Enter the cheque number."; } if (!pv("chequeBank")) { coErrField = "chequeBank"; return "Enter the bank on the cheque."; } pay = { bank: pv("chequeBank"), ref: pv("chequeNo"), date: pv("chequeDate") }; }
+    if (["Transfer", "Online", "Cheque"].includes(method) && !(pv("proofHd") || pv("proof"))) { coErrField = "proof"; return "Add the proof of payment photo (slip / screenshot)."; }
     if (pay.ref && method !== "Card") {
       const dup = d().bills.find((b) => b.method === method && b.payRef && String(b.payRef).toLowerCase() === pay.ref.toLowerCase() && String(b.payBank || "").toLowerCase() === String(pay.bank || "").toLowerCase() && b.status !== "Void" && b.status !== "Refunded");
       if (dup) return "This reference was already used on bill " + dup.id + ".";
@@ -4581,7 +4686,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       ...(payCurrency !== "MVR" ? { payCurrency, fxRate, paidAmount, ...(tenderedForeign != null ? { tenderedForeign, changeForeign } : {}) } : {}),
       giftCode: card?.code || null,
       pointsEarned: layaway ? 0 : t.earned,
-      pointsUsed: t.pointsUsed
+      pointsUsed: t.pointsUsed,
+      ...(state.cartQuote ? { quoteId: state.cartQuote } : {})
     };
     d().bills.unshift(bill);
     if (state.settings.trackStock !== false) state.cart.forEach((l, i) => {
@@ -4599,15 +4705,15 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     }
     if (state.cartQuote) {
       const q = d().quotations.find((x) => x.id === state.cartQuote);
-      if (q) q.status = "Converted";
+      if (q) { q.status = "Converted"; delete q.finalizedFromDraft; }
     }
     logActivity(layaway ? `Layaway ${bill.id} \xB7 ${money(bill.total)} set aside for ${customerName}` : `Sale ${bill.id} \xB7 ${money(bill.total)} (${method})`, "green", "bill-history");
     state.cart = [];
     state.cartQuote = null;
     state.cartDiscount = ""; state.cartTaxMode = "gst"; state.cartPayCur = "MVR"; state.cartFxRate = ""; state.coDraft = null;
     state.redeemPoints = false;
-    state.cartCustomer = "Walk-in customer";
-    state.modal = { type: "receipt", billId: bill.id, fresh: true };
+    state.cartCustomer = "Walk-in customer"; state.cartOnline = false;
+    proofSideClose(); state.modal = { type: "receipt", billId: bill.id, fresh: true };
     save();
     return null;
   }
@@ -4634,15 +4740,16 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       if (l.net != null && num(l.qty) > 0) {
         fromEditor = true;
         const ex = num(l.net) / num(l.qty), inc = ex * (1 + taxRate / 100);
-        return { sku: l.sku, name: l.name, price: pricesInc ? inc : ex, priceEx: ex, priceInc: inc, taxes: quoteTax, unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
+        return { sku: l.sku, name: l.name, price: ex, priceEx: ex, priceInc: inc, quoteFinal: true, taxes: quoteTax, unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
       }
       const eff = l.net != null && l.dType && l.dType !== "none" && num(l.qty) > 0 ? qlEff(l) : null;
       return { sku: l.sku, name: l.name, price: eff ?? num(l.price), priceEx: eff ?? l.priceEx ?? info?.ex, priceInc: eff != null ? round2(eff * (1 + num(state.settings.taxRate) / 100)) : l.priceInc ?? info?.inc, taxes: l.taxes || info?.taxes || [], unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
     });
-    state.cartCustomer = customerByName(q.customer) ? q.customer : "Walk-in customer";
+    state.cartCustomer = quoteRealCust(q) || (q.customer === ONLINE_CUST ? ONLINE_CUST : "Walk-in customer");   /* keep the quotation's customer name, even if it has no saved profile */
+    state.cartOnline = q.customer === ONLINE_CUST;
     state.cartQuote = q.id;
     /* a flat discount on a quotation is taken off BEFORE GST; when prices include GST, scale it so the total stays the same */
-    state.cartDiscount = q.discountValue > 0 ? String(fromEditor && pricesInc && q.discountType !== "percent" ? round2(num(q.discountValue) * (1 + taxRate / 100)) : q.discountValue) : "";
+    state.cartDiscount = q.discountValue > 0 ? String(q.discountValue) : "";   /* quoted prices are final, so the discount is taken off as typed */
     state.cartDiscountType = q.discountType === "percent" ? "percent" : "amount";
     save();
     return { message: `${q.id} loaded into the sale. Complete checkout to convert it.`, next: { view: "sell" } };
@@ -5972,9 +6079,9 @@ ${body}`);
   function flMsgHtml(m) { return `<div class="flare-msg ${m.r === "u" ? "me" : "fl"}${m.c ? " " + m.c : ""}">${m.r === "u" ? esc(m.t) : m.t}</div>`; }
   function renderFlare() {
     flLoadChat();
-    const chips = [["Sales", "sales"], ["Low stock", "low stock"], ["Who owes?", "who owes"], ["What can I do?", "what can i do here"]];
+    const chips = [["Sales", "sales"], ["Low stock", "low stock"], ["Who owes?", "who owes"]];
     const msgs = flChat.map(flMsgHtml).join("") + (flGreet ? flMsgHtml({ r: "f", t: flGreet }) : "") || flMsgHtml({ r: "f", t: flareInsight(), c: "ph" });
-    return `<div class="flare-box">${FL_DEFS}<div class="flare-who${flPoke.gone ? " is-away" : ""}"><div class="flare-av${flTalking ? " is-talking" : ""}" data-ex="${flCur.ex}" data-look="${flCur.look}" role="img" aria-label="Flare">${FL_FACE}</div><span class="flare-name"><i></i>Flare · ${flPoke.gone ? "away" : "online"}</span></div><div class="flare-main"><div class="flare-bubble"><div class="flare-head"><span class="flare-tag">FLARE \xB7 LIVE FROM YOUR STORE</span><span class="flare-tools"><a class="flare-help" href="${flWaHref()}" target="_blank" rel="noopener noreferrer" aria-label="Problem or question? Chat with us on WhatsApp" title="Chat with AdFlare on WhatsApp">${ICO_WA}<span>Problem or question?</span></a><button type="button" class="flare-tool" data-flare-voice aria-pressed="${flVoiceOn}" aria-label="Voice ${flVoiceOn ? "on" : "off"}" title="Voice ${flVoiceOn ? "on" : "off"}">${flVoiceOn ? ICO_ON : ICO_OFF}</button><button type="button" class="flare-tool" data-flare-clear aria-label="Clear conversation" title="Clear conversation">${svgIcon("trash", 13)}</button></span></div><div class="flare-log" role="log" aria-live="polite">${msgs}</div><div class="flare-sugg${flSuggOpen ? "" : " is-closed"}" id="flareSugg"><button type="button" class="flare-sugg-btn${flSuggOpen ? "" : " is-closed"}" data-flare-sugg aria-expanded="${flSuggOpen}" aria-controls="flareSugg" aria-label="${flSuggOpen ? "Hide suggestions" : "Show suggestions"}" title="${flSuggOpen ? "Hide suggestions" : "Show suggestions"}">${ICO_CHEV}</button><div class="flare-sugg-in"><div class="flare-chips">${chips.map((c) => `<button type="button" class="flare-chip" data-flare-q="${c[1]}">${c[0]}</button>`).join("")}<button type="button" class="flare-chip flare-chip-tour" data-flare-tour>Take a tour</button></div></div></div></div><div class="flare-ask"><input class="flare-input" type="text" placeholder="${flListening ? "Listening… speak now" : "Ask Flare about your store…"}" aria-label="Ask Flare" autocomplete="off" maxlength="200" />${FL_SR ? `<button type="button" class="flare-mic${flListening ? " is-listening" : ""}" data-flare-mic aria-pressed="${flListening}" aria-label="Voice command" title="${flListening ? "Listening… tap to stop" : "Tap and speak"}">${ICO_MIC}</button>` : ""}<button type="button" class="flare-send" data-flare-send aria-label="Ask">${svgIcon("arrow", 14)}</button></div></div></div>`;
+    return `<div class="flare-box">${FL_DEFS}<div class="flare-who${flPoke.gone ? " is-away" : ""}"><div class="flare-av${flTalking ? " is-talking" : ""}" data-ex="${flCur.ex}" data-look="${flCur.look}" role="img" aria-label="Flare">${FL_FACE}</div><span class="flare-name"><i></i>Flare · ${flPoke.gone ? "away" : "online"}</span></div><div class="flare-main"><div class="flare-bubble"><div class="flare-head"><span class="flare-tools"><a class="flare-help" href="${flWaHref()}" target="_blank" rel="noopener noreferrer" aria-label="Problem or question? Chat with us on WhatsApp" title="Chat with AdFlare on WhatsApp">${ICO_WA}<span>Problem or question?</span></a><button type="button" class="flare-tool" data-flare-voice aria-pressed="${flVoiceOn}" aria-label="Voice ${flVoiceOn ? "on" : "off"}" title="Voice ${flVoiceOn ? "on" : "off"}">${flVoiceOn ? ICO_ON : ICO_OFF}</button><button type="button" class="flare-tool" data-flare-clear aria-label="Clear conversation" title="Clear conversation">${svgIcon("trash", 13)}</button></span></div><div class="flare-log" role="log" aria-live="polite">${msgs}</div><div class="flare-sugg${flSuggOpen ? "" : " is-closed"}" id="flareSugg"><button type="button" class="flare-sugg-btn${flSuggOpen ? "" : " is-closed"}" data-flare-sugg aria-expanded="${flSuggOpen}" aria-controls="flareSugg" aria-label="${flSuggOpen ? "Hide suggestions" : "Show suggestions"}" title="${flSuggOpen ? "Hide suggestions" : "Show suggestions"}">${ICO_CHEV}</button><div class="flare-sugg-in"><div class="flare-chips">${chips.map((c) => `<button type="button" class="flare-chip" data-flare-q="${c[1]}">${c[0]}</button>`).join("")}<button type="button" class="flare-chip flare-chip-tour" data-flare-tour>Take a tour</button></div></div></div></div><div class="flare-ask"><input class="flare-input" type="text" placeholder="${flListening ? "Listening… speak now" : "Ask Flare about your store…"}" aria-label="Ask Flare" autocomplete="off" maxlength="200" />${FL_SR ? `<button type="button" class="flare-mic${flListening ? " is-listening" : ""}" data-flare-mic aria-pressed="${flListening}" aria-label="Voice command" title="${flListening ? "Listening… tap to stop" : "Tap and speak"}">${ICO_MIC}</button>` : ""}<button type="button" class="flare-send" data-flare-send aria-label="Ask">${svgIcon("arrow", 14)}</button></div></div></div>`;
   }
   function flLog() { return document.querySelector(".flare-log"); }
   function flAppend(m) {
@@ -6759,12 +6866,12 @@ ${body}`);
   /* ---- she has a life of her own: random looks, faces and little gestures ---- */
   (function flLife() {
     setTimeout(() => {
-      if (!document.hidden && !flBusy && document.querySelector(".flare-av")) {
+      if (false) {
         const pick = (a) => a[Math.floor(Math.random() * a.length)];
         flSet(pick(["happy", "happy", "wink", "curious", "excited", "think", "happy", "sorry"]), pick(["right", "front", "left", "up", "down", "front", "right", "up", "down"]));
         if (Math.random() < 0.65) flGesture(pick(["g-hop", "g-shake", "g-nod", "g-sway", "g-pop"]));
       }
-      flLife();
+      /* disabled: Flare no longer moves by herself, she only reacts when touched */
     }, 1500 + Math.random() * 2800);
   })();
   /* ---- poke her: quick taps hurt, 10 taps and she sulks off, then comes back after 3 seconds ---- */
@@ -7029,11 +7136,11 @@ ${body}`);
     function closeDemoModal() { if (state.modal) { state.modal = null; rootRender(); } }
     function demoStart() {
       if (demo) return;
-      demo = { cart: JSON.parse(JSON.stringify(state.cart || [])), customer: state.cartCustomer, discount: state.cartDiscount, type: state.cartDiscountType, quote: state.cartQuote, redeem: state.redeemPoints };
-      state.cart = []; state.cartQuote = null; state.cartDiscount = ""; state.cartTaxMode = "gst"; state.cartPayCur = "MVR"; state.cartFxRate = ""; state.coDraft = null; state.redeemPoints = false; state.cartCustomer = "Walk-in customer";
+      demo = { cart: JSON.parse(JSON.stringify(state.cart || [])), customer: state.cartCustomer, online: state.cartOnline, discount: state.cartDiscount, type: state.cartDiscountType, quote: state.cartQuote, redeem: state.redeemPoints };
+      state.cart = []; state.cartQuote = null; state.cartDiscount = ""; state.cartTaxMode = "gst"; state.cartPayCur = "MVR"; state.cartFxRate = ""; state.coDraft = null; state.redeemPoints = false; state.cartCustomer = "Walk-in customer"; state.cartOnline = false;
       later(function () {
         var d0 = demo; demo = null; if (!d0) return;
-        state.cart = d0.cart; state.cartCustomer = d0.customer; state.cartDiscount = d0.discount; state.cartDiscountType = d0.type; state.cartQuote = d0.quote; state.redeemPoints = d0.redeem;
+        state.cart = d0.cart; state.cartCustomer = d0.customer; state.cartOnline = !!d0.online; state.cartDiscount = d0.discount; state.cartDiscountType = d0.type; state.cartQuote = d0.quote; state.redeemPoints = d0.redeem;
         save(); rootRender();
       });
     }
@@ -7101,7 +7208,7 @@ ${body}`);
           act: function () { return demoAdd(); },
           text: "Step 2: tap a product, or its plus button, to add it. See? It lands in the Current sale on the right. Tap the same product again to add one more." }),
         sellStep({ n: "Selling 3/9", t: ".cart-lines .qty-stepper", fx: .5, demo: 1, text: "Change the quantity with plus and minus here. Take it down to zero and the item is removed. The bin icon at the top of the cart clears the whole sale." }),
-        sellStep({ n: "Selling 4/9", t: ".customer-select", fx: .5, demo: 1, text: "Step 3: who is buying? Walk-in customer is for anyone without a profile. Pick a saved customer to earn loyalty points, use credit, and see their history." }),
+        sellStep({ n: "Selling 4/9", t: ".customer-select", fx: .5, demo: 1, text: "Step 3: who is buying? Walk-in customer is for anyone without a profile. Search a saved customer below to earn loyalty points, use credit, and see their history." }),
         sellStep({ n: "Selling 5/9", t: ".cart-discount", fx: .5, demo: 1, text: "Step 4 (optional): give a discount. Type the amount, and choose MVR for a fixed amount or percent for a percentage off the whole sale." }),
         sellStep({ n: "Selling 6/9", t: ".cart-summary", fx: .5, demo: 1, text: "Check the totals: subtotal, discount, tax and the final total the customer pays. If the customer has enough loyalty points, a Redeem points box shows up above this." }),
         sellStep({ n: "Selling 7/9", t: '.cart-panel [data-action="save-quote"]', fx: .5, demo: 1, text: "Customer not ready to pay? Tap Save as quotation. The sale is kept under Quotations, and you can load it back here later and turn it into a real sale." }),
@@ -7278,7 +7385,7 @@ ${body}`);
         merge({ n: "Profile", t: ".topbar .top-avatar", fixed: 1, fx: .5, text: "Your profile menu. Store settings, exporting your data and signing out are here.", fx2: .4, fy2: .45 },
           openStep(".topbar .top-avatar", "profile", ".topbar .pop-profile")),
         { n: "Flare chat", t: ".brand-banner .flare-bubble", fx: .5, fy: .5, mood: "happy", text: "This is our chat. I post store updates here, and my answers show up here too." },
-        { n: "Flare chat", t: ".brand-banner .flare-chips", fx: .5, text: "Tap a chip for a quick answer. Sales, expenses, reports, low stock, who owes you, your top product, or what you can do here." },
+        { n: "Flare chat", t: ".brand-banner .flare-chips", fx: .5, text: "Tap a chip for a quick answer. Sales, expenses, reports, low stock, who owes you, or your top product." },
         { n: "Flare chat", t: ".brand-banner .flare-ask", fx: .5, mood: "listen", text: "Or type your own question, or tap the mic and just say it. I can answer from your store data, and explain how any page works." },
         cardStep(0), cardStep(1), cardStep(2), cardStep(3), cardStep(4), cardStep(5), cardStep(6), cardStep(7),
         { n: "Sales chart", t: ".sales-chart-card", fx: .5, fy: .35, text: "Your sales over time. Tap a point on the line to see that moment in detail. The menu on the right switches it to transactions or average sale.", then: function () { var e = $("[data-chart-metric]"); return e && (e.closest("label") || e); }, fx2: .5, fy2: .5 },
@@ -7732,6 +7839,23 @@ ${body}`);
     </div>`;
   }
   /* tap a product picture: a pop-up with the picture on top and the details below. X, a tap outside, or Esc closes it. Lives on <body>, so a page redraw cannot remove it. */
+  /* Proof of payment opens on the LEFT of the checkout window (not on top of it), so the staff can read the slip and type the reference number at the same time.
+     It stays open while typing in the window and closes only with its X (or when the checkout window itself closes). */
+  function proofSidePanel(src, box) {
+    const card = box.closest(".modal-card"); if (!card) return false;
+    const left = card.getBoundingClientRect().left;
+    if (left < 300) return false;   /* no room beside the window (small screens): use the normal pop-up */
+    proofSideClose();
+    const el = document.createElement("div"); el.className = "pv-side"; el.style.right = (window.innerWidth - left) + "px";
+    el.innerHTML = `<div class="pv-side-head"><b>Proof of payment</b><button type="button" class="pv-side-x" aria-label="Close">\u00d7</button></div><div class="pv-side-body" title="Click to zoom in / out"><img alt="Proof of payment" draggable="false" /></div>`;
+    el.querySelector("img").src = src;
+    el.querySelector(".pv-side-x").addEventListener("click", proofSideClose);
+    const body = el.querySelector(".pv-side-body");
+    body.addEventListener("click", () => body.classList.toggle("is-zoom"));
+    document.body.appendChild(el);
+    return true;
+  }
+  function proofSideClose() { document.querySelectorAll(".pv-side").forEach((n) => n.remove()); }
   function photoViewer(sku, custom) {
     const p = custom || (state.data.products || []).find((x) => x && x.sku === sku); if (!p || !p.image) return;
     const old = document.querySelector(".pv-bd"); if (old) old.remove();
@@ -7766,14 +7890,19 @@ ${body}`);
     }).join("") || '<div class="empty-state">No matching products.</div>';
   }
   function renderCartPanel(session = openSession()) {
-    if (state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST) state.cartCustomer = "Walk-in customer";
+    /* a cart loaded from a quotation keeps that quotation's customer (locked); otherwise only Walk-in / Online order are allowed here */
+    const cqRow = state.cartQuote ? (d().quotations || []).find((x) => x.id === state.cartQuote) : null;
+    const cartQLocked = !!quoteRealCust(cqRow);
+    if (cartQLocked) state.cartCustomer = quoteRealCust(cqRow);
+    else if (state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST && !(customerByName(state.cartCustomer) && !customerByName(state.cartCustomer).deleted)) state.cartCustomer = cartPlaceholder();
+    const cartNamed = state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST ? state.cartCustomer : "", cartOnl = cartIsOnline();
     const t = cartTotals();
     const s = state.settings;
     const cust = t.customer;
     const LPQ = lpRules(), canRedeem = LPQ.on && cust && LPQ.member(cust) && num(cust.loyalty) >= Math.max(LPQ.unit, LPQ.min) && LPQ.val > 0;
     return `<aside class="card cart-panel"><div class="cart-head"><div><h2>Current sale</h2><p>${t.units} ${t.units === 1 ? "item" : "items"} in cart${state.cartQuote ? ` \xB7 from ${esc(state.cartQuote)}` : ""}</p></div><button class="icon-btn" type="button" data-action="clear-cart" aria-label="Clear cart" title="Clear cart">${svgIcon("trash", 17)}</button></div>
     <div class="cart-register"><span class="status-dot ${session ? "green" : "gray"}"></span><span><b>${session ? esc(session.register) : "Register closed"}</b><small>${session ? `Session ${esc(session.id)}` : "Open a register to begin"}</small></span><button type="button" class="text-action" ${session ? 'data-view="register"' : 'data-action="open-register-modal"'}>${session ? "Manage" : "Open"}</button></div>
-    <label class="customer-select"><span>Customer</span><select id="cart-customer" data-cart-customer aria-label="Sale type"><option ${state.cartCustomer === "Walk-in customer" ? "selected" : ""}>Walk-in customer</option><option ${state.cartCustomer === ONLINE_CUST ? "selected" : ""}>${ONLINE_CUST}</option></select></label>
+    <div class="customer-select cart-cust"><span>Customer</span><div class="pf-ta"><input type="text" class="cart-cust-input" data-cart-cust readonly ${cartQLocked ? 'data-locked title="Customer comes from the quotation"' : ""} autocomplete="off" aria-label="Customer" value="${esc(cartNamed || (cartOnl ? ONLINE_CUST : "Walk-in customer"))}" /></div>${cartNamed && cartOnl ? `<small class="cc-sub">${ONLINE_CUST}</small>` : ""}</div>
     <div class="cart-lines">${state.cart.length ? state.cart.map((l) => `<div class="cart-line"><span class="cart-line-thumb">${(() => { const pp = l.sku ? productBySku(l.sku) : null; return pp && pp.image ? `<img src="${esc(pp.image)}" alt="" loading="lazy" decoding="async" />` : svgIcon("box", 16); })()}</span><span class="cart-line-name"><b>${esc(l.name)}${l.unit ? ` · ${esc(l.unit)}` : ""}</b><small>${money(l.price)} each${num(l.unitScale) > 1 ? ` · ${num(l.unitScale)} base units` : ""}</small></span><span class="qty-stepper"><button type="button" data-action="qty-down" data-id="${esc(l.sku ?? "")}" data-name="${esc(l.name)}" data-unit="${esc(l.unit || "")}" aria-label="Decrease quantity">\u2212</button><b>${l.quantity}</b><button type="button" data-action="qty-up" data-id="${esc(l.sku ?? "")}" data-name="${esc(l.name)}" data-unit="${esc(l.unit || "")}" aria-label="Increase quantity">+</button></span><strong>${money(l.price * l.quantity)}</strong></div>`).join("") : `<div class="cart-empty"><span class="cart-empty-icon">${svgIcon("cart", 22)}</span><b>Your cart is empty</b><small>Tap + on a product to start a sale.</small></div>`}</div>
     <div class="cart-discount"><label><span>Discount</span><input type="number" min="0" step="any" data-cart-discount placeholder="0" value="${esc(state.cartDiscount)}" /></label><select data-cart-discount-type aria-label="Discount type"><option value="amount" ${state.cartDiscountType === "amount" ? "selected" : ""}>${curCode()}</option><option value="percent" ${state.cartDiscountType === "percent" ? "selected" : ""}>%</option></select></div>
     <div class="cart-fxrow${isSuperUser() ? "" : " one"}">${isSuperUser() ? `<label><span>Tax</span><select data-cart-tax aria-label="Tax option"><option value="gst" ${state.cartTaxMode !== "none" ? "selected" : ""}>GST (default)</option><option value="none" ${state.cartTaxMode === "none" ? "selected" : ""}>No GST</option></select></label>` : ""}<label><span>Customer pays in</span><select data-cart-paycur aria-label="Pay currency">${payCurSelectHtml(state.cartPayCur)}</select></label></div>${state.cartPayCur === "USD" ? `<div class="cart-fxinfo"><span>Customer pays <b>${state.cartPayCur} ${(t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></span><label><small>1 USD = ${curCode()}</small><input type="number" min="0" step="any" data-cart-fx value="${esc(round2(cartFx() / curRate()))}" aria-label="${state.cartPayCur} rate" /></label></div>` : ""}
@@ -7898,7 +8027,7 @@ ${body}`);
     const sel = (attr, label, allLabel, opts, cur) => `<select ${attr} aria-label="${label}"><option value="all">${allLabel}</option>${opts.map((o) => `<option value="${esc(o)}" ${String(cur).toLowerCase() === String(o).toLowerCase() ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
     const filtered = f.q.trim() || invFilterCount(f) > 0;
     const th = (k, label) => `<th aria-sort="${key === k ? (dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="th-sort" data-inv-sort="${k}">${esc(label)}<i>${key === k ? (dir > 0 ? "↑" : "↓") : ""}</i></button></th>`;
-    const w = { name: 2.1, category: 1.1, qty: 1.1, limit: 1.1, rate: 1.1, days: 1.2, status: 1.5, suggest: 1.1, location: 1.3, cost: 1.1, updated: 1.5, layaway: 1.1, price: 1.1, barcode: 1.4 }, sum = cols.reduce((t, [k]) => t + w[k], 0);
+    const w = { name: 220, category: 120, qty: 90, limit: 90, rate: 90, days: 100, status: 110, suggest: 100, location: 120, cost: 100, updated: 120, layaway: 100, price: 100, barcode: 130 }, actW = canEditCatalog() ? 84 : 56, sum = cols.reduce((t, [k]) => t + (w[k] || 110), actW);
     const dash = '<span class="muted-cell">—</span>';
     const cellFor = (k, r) => {
       switch (k) {
@@ -7927,7 +8056,7 @@ ${body}`);
     <div class="inv-tabs" role="tablist">${[["all", "All", all.length, ""], ["In stock", "In stock", all.filter((r) => r.status === "In stock").length, ""], ["Low stock", "Low stock", all.filter((r) => r.status === "Low stock").length, " is-low"], ["Out of stock", "Out of stock", all.filter((r) => r.status === "Out of stock").length, " is-low"]].map(([v, l, n, c]) => `<button type="button" role="tab" class="inv-tab${c}${f.status === v ? " is-active" : ""}" aria-selected="${f.status === v}" data-action="inv-tab" data-tab="${v}">${l} <span class="inv-count">${n}</span></button>`).join("")}</div>
     ${isSuperUser() ? bulkBarHtml() : ""}<div class="table-toolbar"><label class="table-search">${svgIcon("search", 16)}<input type="search" data-inv-search placeholder="Name, barcode, SKU, brand" value="${esc(f.q)}" /></label>
       <div class="table-filters">${invFilterHtml(f, all)}${invMoreHtml()}${filtered ? `<button class="btn btn-secondary" type="button" data-action="inv-clear">Clear</button>` : ""}</div></div>
-    <div class="table-scroll"><table class="fixed-cols" style="min-width:${cols.length * 92 + 84}px"><colgroup>${cols.map(([k]) => `<col style="width:${(w[k] / sum * 93).toFixed(3)}%">`).join("")}<col style="width:${canEditCatalog() ? 84 : 56}px"></colgroup><thead><tr>${cols.map(([k, l]) => th(k, l)).join("")}<th aria-label="Actions"></th></tr></thead>
+    <div class="table-scroll"><table class="fixed-cols" style="min-width:${sum}px"><colgroup>${cols.map(([k]) => `<col style="width:${w[k] || 110}px">`).join("")}<col style="width:${actW}px"></colgroup><thead><tr>${cols.map(([k, l]) => th(k, l)).join("")}<th aria-label="Actions"></th></tr></thead>
     <tbody>${body || `<tr><td colspan="${cols.length + 1}"><div class="empty-state">${empty}</div></td></tr>`}</tbody></table></div>
     ${shown.length < rows.length ? `<div class="inv-more"><button class="btn btn-secondary" type="button" data-action="inv-more">Show more (${rows.length - shown.length} left)</button></div>` : ""}
     <div class="table-footer"><span>${rows.length ? `Showing ${shown.length} of ${rows.length}` : "Showing 0 results"}</span></div>
@@ -8148,7 +8277,6 @@ ${body}`);
       const s2 = r.data && r.data.session; if (!s2) return;
       try { usersSb().channel("afpos-users").on("postgres_changes", { event: "*", schema: "public", table: "profiles", filter: "parent_id=eq." + s2.user.id }, () => usersPoll()).subscribe(); } catch (e) {}
     });
-    setInterval(usersPoll, 8000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) usersPoll(); });
   }
   function usersWho(id) { const u = (U.list || []).find((x) => x.id === id); return u ? (u.full_name || u.username) : "the account"; }
@@ -8510,6 +8638,11 @@ ${body}`);
   function dtZoomUI() {
     return `<span class="dt-zoom no-print"><button class="btn btn-secondary dt-zb" type="button" data-dt-act="zoom-out" title="Zoom out" aria-label="Zoom out">\u2212</button><button class="btn btn-secondary dt-zv" type="button" data-dt-act="zoom-fit" data-dt-zoomval title="Fit to window" aria-label="Fit to window">100%</button><button class="btn btn-secondary dt-zb" type="button" data-dt-act="zoom-in" title="Zoom in" aria-label="Zoom in">+</button></span>`;
   }
+  /* leaving the template editor with changes that are not saved: ask to Save or Discard (or keep editing) */
+  function dtLeaveAsk(next) {
+    return openModal({ type: "confirm", title: "Unsaved changes", message: "You changed the template but have not saved it. Save it now, or discard the changes?", confirmLabel: "Save template", danger: false, onConfirm: { kind: "dt-save-close", next }, altLabel: "Discard changes", onAlt: { kind: "dt-discard", next }, cancelLabel: "Keep editing" });
+  }
+  function dtLeaveDone(next) { DT.edit = false; if (next) { state.view = "home"; go(next); } else render(); }
   function dtZoomStep(dir) {
     const cur = DT.zoom || 1; let i = DT_ZOOMS.findIndex((z) => z >= cur - 0.001); if (i < 0) i = DT_ZOOMS.length - 1;
     if (dir > 0) i = DT_ZOOMS[i] > cur + 0.001 ? i : Math.min(DT_ZOOMS.length - 1, i + 1); else i = Math.max(0, DT_ZOOMS[i] < cur - 0.001 ? i : i - 1);
@@ -8541,13 +8674,23 @@ ${body}`);
       + ".dtp-terms{margin-top:20px;border-top:1px solid #111;padding-top:9px;white-space:pre-wrap;font-size:10px}.dtp-sig{display:flex;gap:44px;margin-top:70px}.dtp-sig div{flex:1;border-top:1px solid #111;text-align:center;padding-top:6px}"
       + ".dtp.sm{padding:28px 30px;font-size:9.5px}.dtp.sm .dtp-hd{gap:14px;padding-bottom:10px}.dtp.sm .dtp-co{gap:10px}.dtp.sm .dtp-co h3{font-size:15px}.dtp.sm .dtp-ttl h2{font-size:19px;margin-bottom:5px}.dtp.sm .dtp-bill{margin:10px 0 8px}.dtp.sm .dtp-bill b{font-size:12.5px}"
       + ".dtp.sm th,.dtp.sm td{padding:4px 5px}.dtp.sm td small{font-size:8px;margin-top:1px}.dtp.sm .r{white-space:nowrap}.dtp.sm .dtp-tot{width:58%;margin-top:10px}.dtp.sm .dtp-tot .g{font-size:11px}.dtp.sm .dtp-terms{font-size:8.5px}.dtp.sm .dtp-terms{margin-top:14px;padding-top:8px}.dtp.sm .dtp-sig{gap:28px;margin-top:44px}"
-      + ".dt-ctl *:not(.btn):focus,.dt-ctl *:not(.btn):focus-visible,.dt-ctl *:not(.btn):focus-within{outline:0!important;box-shadow:none!important}.dt-ctl select:focus,.dt-ctl textarea:focus,.dt-ctl input:not([type=range]):not([type=radio]):not([type=checkbox]):focus{border-color:var(--line,#e7e9ed)!important}.dt-sticky{position:sticky;top:12px}.dt-full{margin-top:6px}.dt-mode{display:grid;gap:8px}.dt-mode-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line,#e7e9ed);border-radius:10px;cursor:pointer;background:var(--paper,#fff)}.dt-mode-opt.is-on{background:#f1f2f4}.dt-mode-opt.is-off{opacity:.55;cursor:not-allowed}.dt-mode-opt input{margin-top:3px}.dt-mode-opt b{display:block;font-size:9px}.dt-mode-opt small{display:block;color:#8a8f9a;font-size:8.5px;margin-top:1px}"
+      + ".dt-ctl *:not(.btn):focus,.dt-ctl *:not(.btn):focus-visible,.dt-ctl *:not(.btn):focus-within{outline:0!important;box-shadow:none!important}.dt-ctl select:focus,.dt-ctl textarea:focus,.dt-ctl input:not([type=range]):not([type=radio]):not([type=checkbox]):focus{border-color:var(--line,#e7e9ed)!important}.dt-sticky{position:sticky;top:12px}.dt-editpage .dtp-wrap.dt-pan{cursor:grab;overflow-x:auto!important}.dt-editpage .dtp-wrap.dt-panning{cursor:grabbing;user-select:none}.dt-editpage .dt-grid.dt-full{grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:18px 20px}.dt-editpage .dt-grid.dt-full>div:first-child{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-right:8px}@container (max-width:560px){.dt-editpage .dt-grid.dt-full{grid-template-columns:minmax(0,1fr)}.dt-editpage .dt-grid.dt-full>div:first-child{position:static;max-height:none;overflow:visible;padding-right:0}.dt-editpage .dt-sticky{position:static}}.dt-full{margin-top:6px}.dt-mode{display:grid;gap:8px}.dt-mode-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line,#e7e9ed);border-radius:10px;cursor:pointer;background:var(--paper,#fff)}.dt-mode-opt.is-on{background:#f1f2f4}.dt-mode-opt.is-off{opacity:.55;cursor:not-allowed}.dt-mode-opt input{margin-top:3px}.dt-mode-opt b{display:block;font-size:9px}.dt-mode-opt small{display:block;color:#8a8f9a;font-size:8.5px;margin-top:1px}"
       + ".dt-zoom{display:inline-flex;align-items:center;gap:4px}.dt-zoom .dt-zb{width:36px;min-width:36px;padding:0;justify-content:center;font-size:17px;line-height:1}.dt-zoom .dt-zv{min-width:62px;padding:0 8px;justify-content:center;font-size:12.5px}.dt-paper{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-size:12px;color:var(--muted,#737886)}.dt-paper>span{white-space:nowrap}.dt-paper select{min-width:0;max-width:100%;text-overflow:ellipsis;height:36px;border:1px solid var(--line,#e7e9ed);border-radius:9px;background:var(--paper,#fff);padding:0 8px;color:var(--ink,#17191f);font:inherit;font-size:12.5px}"
       + ".dtp{position:relative}.dtp>.dt-guides{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:50;overflow:hidden}.dt-g{position:absolute;background:rgba(0,170,255,.75)}.dt-g.v{width:1px;top:0;bottom:0}.dt-g.h{height:1px;left:0;right:0}.dt-g.m{background:none;border:0 dashed #e5197c}.dt-g.m.v{width:0;border-left-width:1px}.dt-g.m.h{height:0;border-top-width:1px}.dt-g.c{background:none;border:0 dotted #8a8f9a}.dt-g.c.v{width:0;border-left-width:1px}.dt-gl{position:absolute;font:700 9px/1 Arial,sans-serif;color:#fff;background:#e5197c;padding:2px 4px;border-radius:3px;white-space:nowrap}.dt-gtog{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted,#737886);cursor:pointer}"
       + ".dtp.dtx table{border:0}.dtp.dtx th,.dtp.dtx td{border:0;border-bottom:1px solid #eceef1;padding:9px 8px}.dtp.dtx th{background:#f7f8fa;color:#1f2430;font-weight:700;border-bottom:1px solid #e3e6ea;padding:8px}.dtp.dtx td small{color:#9aa0ab}.dtp.dtx .r{white-space:nowrap}.dtp.dtx tfoot td{background:#f7f8fa;border:0;padding:7px 8px;font-weight:600}.dtp.dtx tfoot tr.dtt-g td{background:#eceef1;font-weight:800;font-size:1.08em}.dtp.dtx.sm th,.dtp.dtx.sm td{padding:6px 5px}.dtp.dtx.sm tfoot td{padding:5px}"
       + ".dtp-terms-n{border-top:0;padding-top:0;margin-top:22px;font-size:10px;line-height:1.55}.dtp-paystat{text-align:center;font-size:15px;font-weight:700;margin:0 0 16px;letter-spacing:.01em}.dtp.sm .dtp-paystat{font-size:11px;margin-bottom:10px}.dtp-terms-n b{display:block;margin-bottom:6px;font-size:11px;letter-spacing:.02em}.dtp.sm .dtp-terms-n{font-size:8.5px;margin-top:14px}.dtp>.dt-pgh,.dtp>.dt-pgf{position:absolute;left:0;right:0;text-align:center;color:#2b2f38;line-height:1.3;pointer-events:none;z-index:2}"
       + "@media print{html.dt-printing #dt-printroot,html.dt-printing #dt-printroot *{visibility:visible}html.dt-printing body>*:not(#dt-printroot){display:none!important}#dt-printroot{position:absolute;left:0;top:0}}.dtp{-webkit-print-color-adjust:exact;print-color-adjust:exact}";
     document.head.appendChild(st);
+    /* Edit template preview: zoom with the buttons (or Ctrl + wheel) and drag the page left / right to look around */
+    let pan = null;
+    document.addEventListener("mousedown", (e) => {
+      const w = e.target.closest && e.target.closest(".dt-editpage .dtp-wrap"); if (!w || e.button !== 0 || w.scrollWidth <= w.clientWidth + 1) return;
+      pan = { w, x: e.clientX, left: w.scrollLeft }; w.classList.add("dt-panning"); e.preventDefault();
+    });
+    document.addEventListener("mousemove", (e) => { if (pan) pan.w.scrollLeft = pan.left - (e.clientX - pan.x); });
+    const panEnd = () => { if (pan) { pan.w.classList.remove("dt-panning"); pan = null; } };
+    document.addEventListener("mouseup", panEnd); window.addEventListener("blur", panEnd);
+    document.addEventListener("wheel", (e) => { if ((e.ctrlKey || e.metaKey) && e.target.closest && e.target.closest(".dt-editpage .dtp-wrap")) { e.preventDefault(); dtZoomStep(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
   }
   /* Plain number (no currency prefix) for table cells; the currency is shown in the "Total (MVR)" label instead. */
   function dtAmt(v) { return (Number(v || 0) / (dtFx ? dtFx.rate : curRate())).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -8682,6 +8825,7 @@ ${body}`);
       let sc = Math.min(1, (w.clientWidth || pw) / pw), big = false;
       /* in the receipt / invoice window, shrink so one whole page is visible without scrolling */
       if (w.closest("#doc-print")) { const pgH = inner.querySelector(".dtp[data-dtn]") ? dtStep() : inner.offsetHeight; sc = Math.min(sc, Math.max(0.45, (window.innerHeight - 240) / pgH)); sc *= DT.zoom || 1; big = pw * sc > (w.clientWidth || pw) + 1; document.querySelectorAll("[data-dt-zoomval]").forEach((z) => { z.textContent = Math.round(sc * 100) + "%"; }); }
+      else if (w.closest(".dt-editpage")) { sc *= DT.zoom || 1; big = pw * sc > (w.clientWidth || pw) + 1; document.querySelectorAll("[data-dt-zoomval]").forEach((z) => { z.textContent = Math.round(sc * 100) + "%"; }); w.classList.toggle("dt-pan", big); }
       w.style.overflowX = big ? "auto" : "hidden";
       inner.style.transform = `scale(${sc})`; inner.style.marginLeft = big ? "0px" : Math.max(0, Math.round(((w.clientWidth || pw) - pw * sc) / 2)) + "px"; w.style.height = Math.ceil(inner.offsetHeight * sc) + (big ? 18 : 0) + "px";
     });
@@ -8933,6 +9077,7 @@ ${body}`);
   function dtInit() {
     if (window.__dtInit) return; window.__dtInit = true;
     document.addEventListener("wheel", (e) => { if ((e.ctrlKey || e.metaKey) && e.target.closest && e.target.closest("#doc-print")) { e.preventDefault(); dtZoomStep(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
+    document.addEventListener("input", (e) => { if (e.target && e.target.classList && e.target.classList.contains("is-invalid")) e.target.classList.remove("is-invalid"); });
     document.addEventListener("input", (e) => {
       const t = e.target, k = t && t.dataset && t.dataset.dt;
       if (!k || !DT.draft || !isSuperUser()) return;
@@ -8964,7 +9109,7 @@ ${body}`);
       if (a === "undo") return dtUndo();
       if (a === "redo") return dtRedo();
       if (a === "edit") { DT.edit = true; DT.hist = []; DT.fut = []; return render(); }
-      if (a === "edit-close") { DT.edit = false; return render(); }
+      if (a === "edit-close") { if (DT.dirty) return dtLeaveAsk(null); DT.edit = false; return render(); }
       if (!isSuperUser()) { toast("Only the Super Admin can change the template.", "warn"); return; }
       if (a === "bg-pick") { const f = document.getElementById("dt-bgfile"); if (f) f.click(); return; }
       if (a === "bg-remove") { dtPush(); DT.draft.bgImage = ""; DT.draft.tplMode = "default"; DT.dirty = true; return render(); }
@@ -9373,7 +9518,7 @@ ${body}`);
       <label class="form-field"><span>Conditions</span><textarea data-dt="conditions">${esc(t.conditions != null ? t.conditions : "")}</textarea></label>`}
       <div class="dt-row"><button class="btn btn-primary" type="button" data-dt-act="save">Save template</button><button class="btn btn-secondary" type="button" data-dt-act="reset">Reset to default</button></div>
       `;
-    const preview = `<div><div class="dt-row" style="margin-bottom:10px">${dtPaperSelect()}${DT.edit ? `<button type="button" class="btn btn-secondary" data-dt-act="undo" title="Undo (Ctrl+Z)" ${DT.hist.length ? "" : "disabled"}>Undo</button><button type="button" class="btn btn-secondary" data-dt-act="redo" title="Redo (Ctrl+Shift+Z)" ${DT.fut.length ? "" : "disabled"}>Redo</button><label class="dt-gtog"><input type="checkbox" data-dt-guides ${DT.guides !== false ? "checked" : ""}><span>Show guides</span></label>` : ""}${kinds.map(([id, l]) => `<button type="button" class="btn ${DT.kind === id ? "btn-primary" : "btn-secondary"}" data-dt-act="kind" data-kind="${id}">${l}</button>`).join("")}</div><div class="dtp-wrap"><div class="dtp-scale" id="dt-scale">${docHtml(DT.kind, dtSample(DT.kind), t)}</div></div></div>`;
+    const preview = `<div><div class="dt-row" style="margin-bottom:10px">${dtPaperSelect()}${DT.edit ? `<button type="button" class="btn btn-secondary" data-dt-act="undo" title="Undo (Ctrl+Z)" ${DT.hist.length ? "" : "disabled"}>Undo</button><button type="button" class="btn btn-secondary" data-dt-act="redo" title="Redo (Ctrl+Shift+Z)" ${DT.fut.length ? "" : "disabled"}>Redo</button><label class="dt-gtog"><input type="checkbox" data-dt-guides ${DT.guides !== false ? "checked" : ""}><span>Show guides</span></label>${dtZoomUI()}` : ""}${kinds.map(([id, l]) => `<button type="button" class="btn ${DT.kind === id ? "btn-primary" : "btn-secondary"}" data-dt-act="kind" data-kind="${id}">${l}</button>`).join("")}</div><div class="dtp-wrap"><div class="dtp-scale" id="dt-scale">${docHtml(DT.kind, dtSample(DT.kind), t)}</div></div></div>`;
     if (DT.edit) {
       requestAnimationFrame(dtFit);
       return `${pageHeading({ ...meta, title: "Edit template", subtitle: "Customize how invoices, quotations and receipts look. The preview updates as you edit." }, `<button class="btn btn-secondary" type="button" data-dt-act="edit-close">${svgIcon("arrow", 16)} Back to settings</button>`)}<article class="card settings-form-card dt-editpage">${banner}<div class="dt-grid dt-full"><div>${FS(toolsHtml)}</div><div class="dt-sticky">${preview}</div></div></article>`;
@@ -9637,7 +9782,16 @@ ${body}`);
     return i < 0 ? null : { row: a[i], index: i };
   }
   function cxdCode(row) { return "Customer/" + (String(row._rid || "").replace(/[^0-9a-z]/gi, "").slice(-7).toUpperCase() || "NEW"); }
-  function cxdBills(row) { return (d().bills || []).filter((b) => b && b.customer === row.name).sort((a, b) => num(b.date) - num(a.date)); }
+  function cxdBills(row) {
+    const nk = (v) => String(v || "").replace(/\s+/g, " ").trim().toLowerCase(), me = nk(row.name);
+    const quotes = new Map((d().quotations || []).map((q) => [q.id, q]));
+    return (d().bills || []).filter((b) => {
+      if (!b) return false;
+      let name = b.customer;
+      if ((!name || name === "Walk-in customer" || name === ONLINE_CUST) && b.quoteId && quotes.get(b.quoteId)) name = quotes.get(b.quoteId).customer;
+      return nk(name) === me;
+    }).sort((a, b) => num(b.date) - num(a.date));
+  }
   function cxdDue(b) { return b && b.method === "Credit" && b.status === "Pending" ? Math.max(0, round2(num(b.total) - num(b.paid))) : 0; }
   function cxdLogs(kind, rid) { return (d().customerLog || []).filter((x) => x && x.cust === rid && x.kind === kind).sort((a, b) => num(b.ts) - num(a.ts)); }
   function cxdAdd(row, kind, fields) {
@@ -9812,7 +9966,7 @@ ${body}`);
   function renderCxDetail(m) {
     const f = cxdFind(m);
     if (!f) return shell("Customer", "CUSTOMER", `<div class="empty-state">This customer no longer exists. It may have been deleted on another device.</div><div class="modal-foot"><span class="modal-hint"></span><button class="btn btn-secondary" type="button" data-action="close-modal">Done</button></div>`, { wide: true });
-    const { row, index } = f, out = round2(num(row.outstanding)), spent = cxSpend().get(row.name) || 0;
+    const { row, index } = f, out = round2(num(row.outstanding)), spent = cxSpend().get(String(row.name || "").replace(/\s+/g, " ").trim().toLowerCase()) || 0;
     const limit = cxLimit(row), pts = Math.max(0, num(row.loyalty)), loyaltyOn = state.settings.enabled !== false;
     const tier = pts >= 350 ? "Gold" : pts >= 150 ? "Silver" : "Member";
     const menu = m.menu ? `<div class="pop pop-more cxd-menu" role="menu"><button type="button" role="menuitem" data-action="cx-adj-points" ${loyaltyOn ? "" : "disabled"}>${svgIcon("star", 16)} Adjust Loyalty</button><button type="button" role="menuitem" data-action="cx-adj-credit">${svgIcon("cash", 16)} Adjust Credit</button><button type="button" role="menuitem" class="cxd-del" data-action="delete-record" data-key="customers" data-index="${index}">${svgIcon("trash", 16)} Delete</button></div>` : "";
@@ -9998,13 +10152,21 @@ ${body}`);
   /* total spent = completed + pending bills of that customer (voided and refunded bills do not count) */
   function cxSpend() {
     const m = new Map();
-    (d().bills || []).forEach((b) => { if (b && isSale(b)) m.set(b.customer, round2((m.get(b.customer) || 0) + num(b.total))); });
+    const nk = (v) => String(v || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const quotes = new Map((d().quotations || []).map((q) => [q.id, q]));
+    (d().bills || []).forEach((b) => {
+      if (!b || !isSale(b)) return;
+      let name = b.customer;
+      /* a bill with no customer (Walk-in / Online order) that came from a quotation belongs to that quotation's customer */
+      if ((!name || name === "Walk-in customer" || name === ONLINE_CUST) && b.quoteId && quotes.get(b.quoteId)) name = quotes.get(b.quoteId).customer;
+      const k = nk(name); m.set(k, round2((m.get(k) || 0) + num(b.total)));
+    });
     return m;
   }
   function cxRows() {
     const a = cxS().a, spend = cxSpend(), q = String(a.q || "").trim().toLowerCase(), qd = q.replace(/\D/g, "");
     let rows = [];
-    (d().customers || []).forEach((row, index) => { if (row && typeof row === "object" && outletMatches(row)) rows.push({ row, index, spent: spend.get(row.name) || 0 }); });
+    (d().customers || []).forEach((row, index) => { if (row && typeof row === "object" && outletMatches(row)) rows.push({ row, index, spent: spend.get(String(row.name || "").replace(/\s+/g, " ").trim().toLowerCase()) || 0 }); });
     if (q) rows = rows.filter(({ row }) => String(row.name || "").toLowerCase().includes(q) || String(row.email || "").toLowerCase().includes(q) || String(row.mobile || "").toLowerCase().includes(q) || (qd.length >= 3 && String(row.mobile || "").replace(/\D/g, "").includes(qd)));
     const inRange = (ts, from, to) => { if (!from && !to) return true; if (!ts) return false; const s2 = toInputDate(ts); return (!from || s2 >= from) && (!to || s2 <= to); };
     rows = rows.filter(({ row }) => inRange(row.birthday, a.bf, a.bt) && inRange(row.joinedAt, a.cf, a.ct));
@@ -10125,7 +10287,6 @@ ${body}`);
   }
   function queryRows(dataKey, columns, { report = false } = {}) {
     let rows = getRows(dataKey);
-    if (dataKey === "bills" && !report) rows = rows.filter(({ row }) => !(row && row.channel === "Online"));
     const field = DATE_FIELD[dataKey];
     const range = periodRange(report ? state.period : state.tablePeriod);
     rows = rows.filter(({ row }) => (!field || inRange(row[field], range) || row[field] == null && !report) && (dataKey === "orderProducts" || (dataKey === "products" ? productAt(row) : outletMatches(row))));
@@ -10154,6 +10315,7 @@ ${body}`);
     return rows;
   }
   function formatCell(key, value, dataKey) {
+    if (key === "channel" && (dataKey === "bills" || dataKey === "transferBills")) return `<span class="status-pill ${value === "Online" ? "status-warn" : "status-neutral"}">${value === "Online" ? "Online" : "Walk-in"}</span>`;
     if (value == null || value === "") return '<span class="muted-cell">\u2014</span>';
     if (dataKey === "stockCounts" && key === "variance") return `<span>${value} item${Number(value) === 1 ? "" : "s"}</span>`;
     if (key === "variance") return `<span class="money-cell">${signed(value)}</span>`;
@@ -10279,10 +10441,23 @@ ${body}`);
   function renderBulkUpdateModal(m) {
     return shell("Bulk Update Products", "PRODUCTS", `<form data-form="bulk-update-products"><p class="modal-lead">Update ${m.count} products matching the current Products filters. Blank fields are left unchanged.</p><div class="form-grid"><label class="form-field"><span>Brand</span><input name="brand" /></label><label class="form-field"><span>Category</span><input name="category" /></label><label class="form-field"><span>Type</span><select name="ptype"><option value="">No change</option>${PF_TYPES.map((t) => `<option value="${esc(t[0])}">${esc(t[0])}</option>`).join("")}</select></label><label class="form-field"><span>Status</span><select name="status"><option value="">No change</option><option>In stock</option><option>Low stock</option><option>Out of stock</option><option>Archived</option></select></label></div>${m.error ? errorBox(m) : ""}<div class="modal-foot"><button class="btn btn-secondary" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Review update</button></div></form>`, { wide: true });
   }
+  /* Fixed pixel width per column kind, so spacing is even and nothing gets cut ("..."). The table only scrolls sideways when the screen is narrower than the columns together. */
+  function tableColWidths(columns) {
+    const px = (k) => {
+      k = String(k || "");
+      if (/^(id|bill|quote|invoice|ref|reference|code|sku)$/i.test(k)) return 100;
+      if (/^(date|createdAt|updated|time|due)$/i.test(k)) return 110;
+      if (/^(name|product|customer|supplier)$/i.test(k)) return 170;
+      if (/^(description|title|notes?|address|email)$/i.test(k)) return 190;
+      if (/^(channel|type|qty|items|count)$/i.test(k)) return 80;
+      if (/^(cashier|issuedBy|createdBy|staff|outlet|location|category)$/i.test(k)) return 120;
+      if (/^(method|payment|total|amount|balance|price|cost|status)$/i.test(k)) return 105;
+      return 110;
+    };
+    return columns.map(([k]) => px(k));
+  }
   function tableColgroup(columns) {
-    const wide = /^(name|product|customer|description|title|items|supplier|notes?|address)$/i, mid = /^(sku|id|code|email|reference|ref|status|category)$/i;
-    const w = columns.map(([k]) => (/^(name|product|customer)$/i.test(k) ? 2.6 : wide.test(k) ? 2.2 : mid.test(k) ? 1.3 : 1)), sum = w.reduce((a, b) => a + b, 0);
-    return "<colgroup>" + w.map((x) => `<col style="width:${(x / sum * 93).toFixed(3)}%">`).join("") + '<col style="width:56px"></colgroup>';
+    return "<colgroup>" + tableColWidths(columns).map((x) => `<col style="width:${x}px">`).join("") + '<col style="width:56px"></colgroup>';
   }
   function renderTableCard(meta, { dataKey, report = false }) {
     if (dataKey === "customers" && !report) return renderCustomersCard();
@@ -10307,7 +10482,7 @@ ${body}`);
     return `<section class="card table-card ${report ? "report-table" : ""}" id="table-card">
     <div class="table-toolbar"><label class="table-search">${svgIcon("search", 16)}<input type="search" data-page-search placeholder="Search ${esc(meta.title.toLowerCase())}" value="${esc(state.query)}" /></label>
       <div class="table-filters">${false && !report && (dataKey === "sessions" || dataKey === "cashMoves") && outletChoices().length ? `<select data-inv-outlet aria-label="Filter by outlet">${outletChoices().map((o) => `<option value="${esc(o)}" ${state.outlet === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>` : ""}${dataKey === "products" && !report ? productFilterHtml() : ""}${dataKey === "expenses" ? `<select data-category-filter aria-label="Filter by category"><option value="all">All categories</option>${expenseCategoryNames().map((c) => `<option value="${esc(c)}" ${state.categoryFilter === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>` : ""}${dataKey === "products" ? `<select data-category-filter aria-label="Filter by category"><option value="all">All categories</option>${productCategoryNames().map((c) => `<option value="${esc(c)}" ${state.categoryFilter === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>` : ""}${statuses.length ? `<select data-status-filter aria-label="Filter by status"><option value="all">All status</option>${statuses.map((s) => `<option value="${esc(s)}" ${state.statusFilter === s ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>` : ""}${!report && DATE_FIELD[dataKey] ? `<select data-table-period aria-label="Date range">${TABLE_PERIODS.map((p) => `<option ${state.tablePeriod === p ? "selected" : ""}>${p}</option>`).join("")}</select>` : ""}${!report ? tableMoreHtml(dataKey) : ""}</div></div>
-    <div class="table-scroll${infinite ? " infinite" : ""}"><table class="fixed-cols" style="min-width:${columns.length * 118 + 56}px">${tableColgroup(columns)}<thead><tr>${columns.map(([k, label]) => `<th aria-sort="${state.sort.key === k ? state.sort.dir > 0 ? "ascending" : "descending" : "none"}"><button type="button" class="th-sort" data-sort="${esc(k)}">${esc(label)}<i>${state.sort.key === k ? state.sort.dir > 0 ? "\u2191" : "\u2193" : ""}</i></button></th>`).join("")}<th aria-label="Actions"></th></tr></thead>
+    <div class="table-scroll${infinite ? " infinite" : ""}"><table class="fixed-cols" style="min-width:${tableColWidths(columns).reduce((a, b) => a + b, 56)}px">${tableColgroup(columns)}<thead><tr>${columns.map(([k, label]) => `<th aria-sort="${state.sort.key === k ? state.sort.dir > 0 ? "ascending" : "descending" : "none"}"><button type="button" class="th-sort" data-sort="${esc(k)}">${esc(label)}<i>${state.sort.key === k ? state.sort.dir > 0 ? "\u2191" : "\u2193" : ""}</i></button></th>`).join("")}<th aria-label="Actions"></th></tr></thead>
     <tbody>${body || `<tr><td colspan="${columns.length + 1}"><div class="empty-state">${(() => {
       if (dataKey === "sessions" && !state.query && state.statusFilter === "all") {
         const other = (state.data.sessions || []).filter((x) => !outletMatches(x)).length;
@@ -10788,10 +10963,10 @@ ${body}`);
   }
   var errorBox = (m) => m.error ? `<p class="form-error" role="alert">${svgIcon("info", 15)} ${esc(m.error)}</p>` : "";
   /* ---- product photos: shrunk to a tiny WebP in the browser and saved on the product, so every device of the company gets it live ---- */
-  function photoFieldHtml(name, label, v, hd, proof) {
+  function photoFieldHtml(name, label, v, hd, proof, bad) {
     const has = Boolean(v);
-    return `<div class="form-field span-two photo-field"><span>${esc(label)}</span><div class="photo-box"${proof ? " data-proof" : ""}>
-      <div class="photo-prev" data-photo-prev>${has ? `<img src="${esc(v)}" alt="" />` : svgIcon("box", 26)}</div>
+    return `<div class="form-field span-two photo-field"><span>${esc(String(label).replace(/ \*$/, ""))}${/ \*$/.test(label) ? " <i>*</i>" : ""}</span><div class="photo-box${bad ? " is-invalid" : ""}"${proof ? " data-proof" : ""}>
+      <div class="photo-prev" data-photo-prev>${has ? `<img src="${esc(v)}" alt="" title="Click to view" />` : svgIcon("box", 26)}</div>
       <div class="photo-side"><div class="photo-btns"><button type="button" class="btn btn-secondary" data-photo="pick">${has ? "Change photo" : "Add photo"}</button><button type="button" class="btn btn-secondary" data-photo="remove" ${has ? "" : "hidden"}>Remove</button></div><small data-photo-note>${has ? "Photo added." : proof ? "Take or choose a picture of the payment slip / screenshot." : "Take or choose a picture. It is saved sharp for the pop-up, with a small copy for lists."}</small></div>
       <input type="hidden" name="${esc(name)}" value="${esc(v)}" data-photo-val /><input type="hidden" name="${esc(name)}Hd" value="${esc(hd || "")}" data-photo-hd /><input type="file" accept="image/*" data-photo-file hidden />
     </div></div>`;
@@ -10822,11 +10997,12 @@ ${body}`);
     });
   }
   function photoShow(box, data, hd) {
+    if (data) box.classList.remove("is-invalid");
     const prev = box.querySelector("[data-photo-prev]"), val = box.querySelector("[data-photo-val]"), note = box.querySelector("[data-photo-note]"), hv = box.querySelector("[data-photo-hd]");
     const pick = box.querySelector('[data-photo="pick"]'), rm = box.querySelector('[data-photo="remove"]');
     val.value = data || ""; if (hv) hv.value = data ? (hd || "") : "";
     prev.innerHTML = data ? '<img alt="" />' : svgIcon("box", 26);
-    if (data) prev.querySelector("img").src = hd || data;
+    if (data) { const pi = prev.querySelector("img"); pi.src = hd || data; pi.title = "Click to view"; }
     pick.textContent = data ? "Change photo" : "Add photo"; rm.hidden = !data;
     note.textContent = box.hasAttribute("data-proof") ? (data ? "Proof photo ready (" + Math.max(1, Math.round(((hd || data).length) * 0.75 / 1024)) + " KB). It is saved with the bill." : "Take or choose a picture of the payment slip / screenshot.") : data ? "Photo ready (" + Math.max(1, Math.round(((hd || data).length) * 0.75 / 1024)) + " KB" + (hd ? ", sharp copy" : ", small copy only") + "). Press Save to keep it." : "Take or choose a picture. It is saved sharp for the pop-up, with a small copy for lists.";
     val.dispatchEvent(new Event("input", { bubbles: true }));   /* keeps the form draft up to date */
@@ -10854,7 +11030,7 @@ ${body}`);
     if (key === "products") return productTabs(m, row);
     if (key === "bills") return billDetail(row);
     let entries = Object.entries(display).filter(([k]) => !HIDDEN_KEYS.has(k) && k.charAt(0) !== "_");
-    if (key === "quotations") { entries = entries.filter(([k]) => k !== "issuedBy"); const ci = entries.findIndex(([k]) => k === "createdAt"); entries.splice(ci >= 0 ? ci + 1 : entries.length, 0, ["issuedBy", display.issuedBy || "\u2014"]); }
+    if (key === "quotations") { entries = entries.filter(([k]) => k !== "issuedBy" && k !== "log"); const ci = entries.findIndex(([k]) => k === "createdAt"); entries.splice(ci >= 0 ? ci + 1 : entries.length, 0, ["issuedBy", display.issuedBy || "\u2014"]); }
     let extra = "";
     if (key === "sessions") {
       const st = sessionStats(row);
@@ -10914,12 +11090,21 @@ ${body}`);
         <button type="button" data-action="quote-email" data-index="${i}">Email to customer</button>
         ${closed ? "" : `<button type="button" class="danger" data-action="quote-cancel" data-index="${i}">Cancel quotation</button>`}</div>` : ""}</div></div>`;
   }
+  /* Finalize Quotation goes straight to checkout: the quotation is loaded into the cart (with its customer) and the checkout window opens */
+  function quoteToCheckout(row) {
+    const res = convertQuote(row);
+    state.coDraft = null;
+    closeModal(); go("sell");
+    if (!openSession()) { toast("Quotation finalized. Open the register to complete the sale.", "warn"); return openModal({ type: "open-register" }); }
+    toast(`${row.id} finalized. Complete checkout to convert it.`);
+    return openModal({ type: "checkout" }, '[data-action="checkout"]');
+  }
   function quoteBarAct(a, index) {
     const row = d().quotations[index]; if (!row) return;
     if (state.modal) state.modal.menu = false;
     const logEv = (text) => { row.log = row.log || []; row.log.push({ ts: Date.now(), by: userName(), kind: "event", text }); };
     switch (a) {
-      case "quote-finalize": row.status = "Open"; logEv("Quotation finalized"); save(); rootRender(); return toast("Quotation finalized.");
+      case "quote-finalize": row.finalizedFromDraft = row.status === "Draft"; row.status = "Open"; logEv("Quotation finalized"); save(); return quoteToCheckout(row);
       case "quote-print":
       case "quote-pdf": {
         DT.paper = DT_PAPER_DEFAULT; DT.zoom = 1; state.modal = { type: "doc", kind: "quotation", id: row.id }; rootRender();
@@ -10930,7 +11115,11 @@ ${body}`);
       case "quote-dup": {
         const src = qpInit(row.id), n = qpInit("");
         n.customer = src.customer; n.level = src.level; n.terms = src.terms; n.discType = src.discType; n.discValue = src.discValue; n.lines = src.lines.map((l) => ({ ...l })); n.dirty = true;
-        state.modal = { type: "quote-page", qp: n }; return rootRender();
+        /* the copy is saved right away as its own Draft quotation, so both show in the list; open it from there to edit */
+        state.modal = { type: "quote-page", qp: n };
+        const err = qpSave();
+        if (err) { n.error = err; return rootRender(); }
+        const copyId = n.id; closeModal(); go("quotations"); return toast(`${copyId} created as a copy of ${row.id}. Open it from the list to edit.`);
       }
       case "quote-delivery": rootRender(); return qDeliveryReceipt({ id: row.id });
       case "quote-email": rootRender(); return qEmail({ id: row.id });
@@ -11553,7 +11742,7 @@ ${body}`);
     return shell(m.title, "ACTION", `<form data-form="prompt">${m.hint ? `<p class="modal-lead">${esc(m.hint)}</p>` : ""}<div class="form-grid">${m.fields.map((f2) => fieldHtml(f2, m.error ? m.values : {})).join("")}</div>${errorBox(m)}<div class="modal-foot"><button class="btn btn-secondary" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Confirm</button></div></form>`);
   }
   function renderConfirm(m) {
-    return shell(m.title || "Are you sure?", "CONFIRM", `<p class="modal-lead">${esc(m.message)}</p>${errorBox(m)}<div class="modal-foot"><button class="btn btn-secondary" type="button" data-action="close-modal">Cancel</button><button class="btn ${m.danger === false ? "btn-primary" : "btn-danger"}" type="button" data-action="confirm-yes">${esc(m.confirmLabel || "Confirm")}</button></div>`);
+    return shell(m.title || "Are you sure?", "CONFIRM", `<p class="modal-lead">${esc(m.message)}</p>${errorBox(m)}<div class="modal-foot"><button class="btn btn-secondary" type="button" data-action="close-modal">${esc(m.cancelLabel || "Cancel")}</button>${m.altLabel ? `<button class="btn btn-danger" type="button" data-action="confirm-alt">${esc(m.altLabel)}</button>` : ""}<button class="btn ${m.danger === false ? "btn-primary" : "btn-danger"}" type="button" data-action="confirm-yes">${esc(m.confirmLabel || "Confirm")}</button></div>`);
   }
   function renderCheckout(m) {
     const t = cartTotals();
@@ -11562,20 +11751,22 @@ ${body}`);
     const cards = state.data.giftCards.filter((g) => g.status === "Active" && num(g.balance) > 0);
     const cust = t.customer;
     const avail = cust ? num(cust.creditLimit || 3e3) - num(cust.outstanding) : 0;
+    const coQ = state.cartQuote ? (state.data.quotations || []).find((x) => x.id === state.cartQuote) : null;
+    const coQLocked = !!quoteRealCust(coQ);
     return shell("Checkout", "COMPLETE SALE", `<div class="checkout-total"><span>Total to collect <small>${t.taxExempt ? "No GST" : esc(Object.keys(t.taxBreakdown || {}).join(", ") || `GST @ ${state.settings.taxRate}%`) + " · " + money(t.tax) + " tax"}</small></span><b>${money(t.total)}${state.cartPayCur === "USD" ? `<small style="display:block;font-size:11px;color:#16a34a">USD ${(t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</small>` : ""}</b></div>
     <form data-form="checkout"><div class="fx-box" data-fx-box data-total="${t.total}"><label class="form-field"><span>Customer pays in</span><select name="payCurrency" data-pay-currency>${payCurSelectHtml(m.values?.payCurrency || state.cartPayCur)}</select></label><label class="form-field" data-fx-rate-wrap hidden><span data-fx-rate-label>Exchange rate (${esc(curCode())} per 1 USD)</span><input name="fxRate" type="number" min="0" step="any" data-fx-rate value="${esc(m.values?.fxRate ?? round2((state.cartPayCur !== "MVR" ? cartFx() : usdRate()) / curRate()))}" data-usd="${round2(usdRate() / curRate())}" /></label><div class="preview-callout" data-fx-due hidden></div></div>
     <div class="method-grid" role="radiogroup" aria-label="Payment method">${methods.map((x) => `<label class="method-chip"><input type="radio" name="method" value="${esc(x)}" ${x === sel ? "checked" : ""} /><span>${esc(x)}</span></label>`).join("")}</div>
       <div data-method-section="Cash" ${sel === "Cash" ? "" : "hidden"}><label class="form-field"><span>Cash received</span><input name="tendered" type="number" min="0" step="any" value="${esc(m.values?.tendered ?? (state.cartPayCur !== "MVR" ? round2(t.total / cartFx()) : round2(t.total / curRate())))}" data-tendered data-total="${t.total}" /></label><div class="change-row"><span>Change due</span><b data-change>${money(0)}</b></div></div>
       <div data-method-section="Gift card" ${sel === "Gift card" ? "" : "hidden"}><label class="form-field"><span>Gift card</span><select name="giftCode">${cards.map((g) => `<option value="${esc(g.code)}">${esc(g.code)} \xB7 ${money(g.balance)}</option>`).join("") || '<option value="">No active gift cards</option>'}</select></label></div>
       <div data-method-section="Credit" ${sel === "Credit" ? "" : "hidden"}><div class="preview-callout">${svgIcon("info", 16)} ${cust ? `${esc(cust.name)} has ${money(Math.max(0, avail))} credit available.` : "Select a saved customer on the Sell page to use credit."}</div></div>
-      <div data-method-section="Card" ${sel === "Card" ? "" : "hidden"}><label class="form-field"><span>Approval / slip no. (optional)</span><input name="cardRef" value="${esc(m.values?.cardRef || "")}" /></label></div>
-      <div data-method-section="Transfer" ${sel === "Transfer" ? "" : "hidden"}><label class="form-field"><span>Bank / app</span><input name="transferBank" value="${esc(m.values?.transferBank || "")}" placeholder="e.g. BML, MIB, BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Transfer reference no. <i>*</i></span><input name="transferRef" value="${esc(m.values?.transferRef || "")}" /></label></div>
-      <div data-method-section="Online" ${sel === "Online" ? "" : "hidden"}><label class="form-field"><span>Platform</span><input name="onlineApp" value="${esc(m.values?.onlineApp || "")}" placeholder="e.g. BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Payment reference no. <i>*</i></span><input name="onlineRef" value="${esc(m.values?.onlineRef || "")}" /></label></div>
-      <div data-method-section="Cheque" ${sel === "Cheque" ? "" : "hidden"}><label class="form-field"><span>Cheque number <i>*</i></span><input name="chequeNo" value="${esc(m.values?.chequeNo || "")}" /></label><label class="form-field"><span>Bank <i>*</i></span><input name="chequeBank" value="${esc(m.values?.chequeBank || "")}" /></label><label class="form-field"><span>Cheque date (optional)</span><input name="chequeDate" type="date" value="${esc(m.values?.chequeDate || "")}" /></label></div>
-      <div data-proof-wrap ${["Transfer", "Online", "Cheque"].includes(sel) ? "" : "hidden"}>${photoFieldHtml("proof", "Proof of payment", m.values?.proof || "", m.values?.proofHd || "", true)}</div>
-      <label class="form-field"><span>Sale type</span><select name="saleType"><option value="Walk-in" ${(m.values?.saleType ?? (state.cartCustomer === ONLINE_CUST ? "Online order" : "Walk-in")) === "Walk-in" ? "selected" : ""}>Walk-in</option><option value="Online order" ${(m.values?.saleType ?? (state.cartCustomer === ONLINE_CUST ? "Online order" : "Walk-in")) === "Online order" ? "selected" : ""}>Online order</option></select></label><label class="form-field"><span>Customer name (optional, required for layaway)</span><div class="pf-ta"><input name="customerName" type="text" data-combo="co-cust" autocomplete="off" value="${esc(m.values?.customerName ?? (state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST ? state.cartCustomer : ""))}" placeholder="Enter customer name" /></div></label>
+      <div data-method-section="Card" ${sel === "Card" ? "" : "hidden"}><label class="form-field"><span>Approval / slip no. <i>*</i></span><input name="cardRef" class="${m.errField === "cardRef" ? "is-invalid" : ""}" value="${esc(m.values?.cardRef || "")}" /></label></div>
+      <div data-method-section="Transfer" ${sel === "Transfer" ? "" : "hidden"}><label class="form-field"><span>Bank / app</span><input name="transferBank" value="${esc(m.values?.transferBank || "")}" placeholder="e.g. BML, MIB, BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Transfer reference no. <i>*</i></span><input name="transferRef" class="${m.errField === "transferRef" ? "is-invalid" : ""}" value="${esc(m.values?.transferRef || "")}" /></label></div>
+      <div data-method-section="Online" ${sel === "Online" ? "" : "hidden"}><label class="form-field"><span>Platform</span><input name="onlineApp" value="${esc(m.values?.onlineApp || "")}" placeholder="e.g. BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Payment reference no. <i>*</i></span><input name="onlineRef" class="${m.errField === "onlineRef" ? "is-invalid" : ""}" value="${esc(m.values?.onlineRef || "")}" /></label></div>
+      <div data-method-section="Cheque" ${sel === "Cheque" ? "" : "hidden"}><label class="form-field"><span>Cheque number <i>*</i></span><input name="chequeNo" class="${m.errField === "chequeNo" ? "is-invalid" : ""}" value="${esc(m.values?.chequeNo || "")}" /></label><label class="form-field"><span>Bank <i>*</i></span><input name="chequeBank" class="${m.errField === "chequeBank" ? "is-invalid" : ""}" value="${esc(m.values?.chequeBank || "")}" /></label><label class="form-field"><span>Cheque date (optional)</span><input name="chequeDate" type="date" value="${esc(m.values?.chequeDate || "")}" /></label></div>
+      <div data-proof-wrap ${["Transfer", "Online", "Cheque"].includes(sel) ? "" : "hidden"}>${photoFieldHtml("proof", "Proof of payment *", m.values?.proof || "", m.values?.proofHd || "", true, m.errField === "proof")}</div>
+      <label class="form-field"><span>Sale type</span><select name="saleType"><option value="Walk-in" ${(m.values?.saleType ?? (cartIsOnline() ? "Online order" : "Walk-in")) === "Walk-in" ? "selected" : ""}>Walk-in</option><option value="Online order" ${(m.values?.saleType ?? (cartIsOnline() ? "Online order" : "Walk-in")) === "Online order" ? "selected" : ""}>Online order</option></select></label><label class="form-field"><span>${coQLocked ? "Customer (from quotation " + esc(state.cartQuote) + ")" : "Customer name (required for online orders and layaway)"}</span><div class="pf-ta"><input name="customerName" type="text" class="${m.errField === "customerName" ? "is-invalid" : ""}" data-combo="co-cust" autocomplete="off" ${coQLocked ? "readonly" : ""} value="${esc(m.values?.customerName ?? (state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST ? state.cartCustomer : ""))}" placeholder="Enter customer name" /></div></label>
       <label class="form-field"><span>Note (optional)</span><input name="note" value="${esc(m.values?.note || "")}" placeholder="Add a note to the receipt" /></label>
-      <label class="co-layaway"><input type="checkbox" name="layaway" value="1" data-layaway ${m.values?.layaway === "1" ? "checked" : ""} /><span><b>Hold as layaway</b><small>Set these items aside for the customer named above. Nothing is paid now; collect the payment later from Bill history. Counted in Inventory › Layaway count.</small></span></label>${errorBox(m)}
+      <label class="co-layaway"><input type="checkbox" name="layaway" value="1" data-layaway ${m.values?.layaway === "1" ? "checked" : ""} /><span><b>Hold as layaway</b><small>Set these items aside for the customer named above. Nothing is paid now; collect the payment later from Bill history. Counted in Inventory › Layaway count.</small></span></label>${errorBox(m)}${m.stockWarn && m.stockMsg && m.error !== m.stockMsg ? `<p class="form-error" role="note">${svgIcon("info", 15)} ${esc(m.stockMsg)}</p>` : ""}${m.stockWarn ? `<button type="button" class="btn btn-secondary btn-wide" data-action="stock-continue">Continue anyway</button>` : ""}
       <div class="modal-foot"><button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary"><span class="co-lbl-sale">Complete sale \xB7 ${money(t.total)}</span><span class="co-lbl-lay">Hold as layaway \xB7 ${money(t.total)}</span></button></div></form>`);
   }
   /* POS receipt uses the same template as invoices and quotations (own PDF template or default, as saved in Settings) */
@@ -12080,7 +12271,7 @@ ${body}`);
       case "discard": { const keep = q.id; state.modal.qp = qpInit(keep); return qpPaint(); }
       case "finalize": {
         let e = qpSave(); if (e) { q.error = e; return qpPaint(); }
-        const row = qpRow(q); row.status = "Open"; q.status = "Open"; q.log.push({ ts: Date.now(), by: userName(), kind: "event", text: "Quotation finalized" }); save(); qpPaint(); return toast("Quotation finalized.");
+        const row = qpRow(q); row.finalizedFromDraft = row.status === "Draft"; row.status = "Open"; q.status = "Open"; q.log.push({ ts: Date.now(), by: userName(), kind: "event", text: "Quotation finalized" }); save(); return quoteToCheckout(row);
       }
       case "pdf": {
         if (q.dirty || !q.id) { const e = qpSave(); if (e) { q.error = e; return qpPaint(); } }
@@ -12097,7 +12288,9 @@ ${body}`);
         const row = qpRow(q); if (!row) return; const res = convertQuote(row); closeModal(); go(res.next.view); return toast(res.message);
       }
       case "duplicate": {
-        const row = qpRow(q); if (!row) return; const n = qpInit(""); n.customer = q.customer; n.level = q.level; n.terms = q.terms; n.discType = q.discType; n.discValue = q.discValue; n.lines = q.lines.map((l) => ({ ...l })); n.dirty = true; state.modal.qp = n; return qpPaint();
+        const row = qpRow(q); if (!row) return; const n = qpInit(""); n.customer = q.customer; n.level = q.level; n.terms = q.terms; n.discType = q.discType; n.discValue = q.discValue; n.lines = q.lines.map((l) => ({ ...l })); n.dirty = true; state.modal.qp = n;
+        const derr = qpSave(); if (derr) { n.error = derr; return qpPaint(); }
+        closeModal(); go("quotations"); return toast(`${n.id} created as a copy of ${row.id}. Open it from the list to edit.`);
       }
       case "cancelq": { const row = qpRow(q); if (!row) return; row.status = "Cancelled"; q.status = "Cancelled"; q.menu = false; q.log.push({ ts: Date.now(), by: userName(), kind: "event", text: "Quotation cancelled" }); logActivity(`${row.id} cancelled`, "red", "quotations"); save(); return qpPaint(); }
       case "delivery": q.menu = false; qpPaint(); return qDeliveryReceipt(q);
@@ -12303,6 +12496,16 @@ ${body}`);
     app.addEventListener("click", usersClick);
     app.addEventListener("keydown", usersKey);
     app.addEventListener("click", (e) => {
+      /* the picture chosen inside a photo field (e.g. proof of payment in Checkout) opens in the viewer */
+      const pp = e.target.closest && e.target.closest(".photo-box [data-photo-prev] img");
+      if (pp) {
+        e.stopPropagation(); e.preventDefault();
+        const bx = pp.closest(".photo-box"), v = bx.querySelector("[data-photo-val]"), h = bx.querySelector("[data-photo-hd]");
+        const small = (v && v.value) || pp.getAttribute("src") || "", big = (h && h.value) || small;
+        if (!small) return;
+        if (bx.hasAttribute("data-proof") && proofSidePanel(big || small, bx)) return;
+        return photoViewer(null, { image: small, imageHd: big, name: bx.hasAttribute("data-proof") ? "Proof of payment" : "Photo" });
+      }
       const im = e.target.closest && e.target.closest("[data-photo-view]");
       if (im) { e.stopPropagation(); e.preventDefault(); return photoViewer(im.getAttribute("data-photo-view")); }
       const pf = e.target.closest && e.target.closest("[data-proof-view]");
@@ -12393,6 +12596,47 @@ ${body}`);
     }, true);
     app.addEventListener("change", usersChange);
     app.addEventListener("input", onInput);
+    /* Customer: ONE box. Click it for Walk-in customer / Online order / Search customer; Search turns the box into a type-to-search field */
+    (function () {
+      const closeMenu = () => document.querySelectorAll("[data-cc-menu]").forEach((x) => x.remove());
+      const menu = (inp, mode) => {
+        const wrap = inp.closest(".pf-ta"); wrap.querySelectorAll("[data-cc-menu]").forEach((x) => x.remove());
+        const named = state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST;
+        let html;
+        if (mode === "search") {
+          const toks = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+          const all = (d().customers || []).filter((c) => c && c.name && !c.deleted && c.status !== "Blocked" && outletMatches(c));
+          const list = (toks.length ? all.filter((c) => { const hay = [c.name, c.mobile, c.email].join(" ").toLowerCase(); return toks.every((x) => hay.indexOf(x) >= 0); }) : all).slice(0, 8);
+          html = list.map((c, n) => `<button type="button" class="cc-item${n === 0 ? " is-hi" : ""}" data-cc-pick="${esc(c.name)}">${esc(c.name)}${c.mobile ? ` <small>${esc(c.mobile)}</small>` : ""}</button>`).join("") || '<div class="cc-note">No customer found. Add them first under Customers.</div>';
+        } else {
+          html = [["walk", "Walk-in customer"], ["online", "Online order"], ["search", "Search customer"]].map(([k, l]) => `<button type="button" class="cc-item${!named && ((k === "walk" && !cartIsOnline()) || (k === "online" && cartIsOnline())) ? " is-on" : ""}" data-cc-opt="${k}">${l}</button>`).join("");
+        }
+        const panel = document.createElement("div"); panel.className = "pf-cbx"; panel.setAttribute("data-cc-menu", ""); panel.innerHTML = html; wrap.appendChild(panel);
+      };
+      app.addEventListener("mousedown", (e) => { if (e.target.closest && e.target.closest("[data-cc-menu]")) e.preventDefault(); }, true);
+      app.addEventListener("click", (e) => {
+        const t = e.target; if (!t.closest) return;
+        const pick = t.closest("[data-cc-pick]");
+        if (pick) { e.preventDefault(); setCartCustomer(pick.dataset.ccPick); refreshCart(); return; }
+        const opt = t.closest("[data-cc-opt]");
+        if (opt) {
+          e.preventDefault(); const k = opt.dataset.ccOpt, inp = app.querySelector("[data-cart-cust]");
+          if (k === "search") { inp.readOnly = false; inp.value = ""; inp.placeholder = "Type a name to search"; inp.focus(); menu(inp, "search"); return; }
+          state.cartOnline = k === "online"; setCartCustomer(k === "online" ? ONLINE_CUST : "Walk-in customer"); refreshCart(); return;
+        }
+        const inp = t.closest("[data-cart-cust]");
+        if (inp) { if (inp.readOnly && !inp.hasAttribute("data-locked")) { if (inp.closest(".pf-ta").querySelector("[data-cc-menu]")) closeMenu(); else menu(inp, "main"); } return; }
+        closeMenu();
+      }, true);
+      app.addEventListener("input", (e) => { const t = e.target; if (t.matches && t.matches("[data-cart-cust]") && !t.readOnly) menu(t, "search"); });
+      app.addEventListener("keydown", (e) => {
+        const t = e.target; if (!t.matches || !t.matches("[data-cart-cust]")) return;
+        if (e.key === "Escape" && !t.readOnly) { e.stopPropagation(); refreshCart(); return; }
+        if ((e.key === "Enter" || e.key === " ") && t.readOnly && !t.hasAttribute("data-locked")) { e.preventDefault(); menu(t, "main"); return; }
+        if (e.key === "Enter" && !t.readOnly) { e.preventDefault(); const f = t.closest(".pf-ta").querySelector("[data-cc-pick]"); if (f) { setCartCustomer(f.dataset.ccPick); refreshCart(); } }
+      }, true);
+      app.addEventListener("focusout", (e) => { const t = e.target; if (t.matches && t.matches("[data-cart-cust]") && !t.readOnly) setTimeout(() => { const n = app.querySelector("[data-cart-cust]"); if (n && n === t && document.activeElement !== t) refreshCart(); }, 120); });
+    })();
     app.addEventListener("focusin", (e) => { if (e.target && e.target.matches && e.target.matches("[data-qe-name]")) qeSugShow(e.target); });
     app.addEventListener("keydown", qeSugKey, true);
     app.addEventListener("keydown", custSugKey, true);
@@ -12441,7 +12685,43 @@ ${body}`);
     });
   }
   function adjInit() { const f = app.querySelector('form[data-form="adjust-stock"]'); if (f) adjPreview(f); }
+  /* Forms that are not drawn from saved values (Record a delivery page, bulk product windows) and the small customer windows would lose what was typed whenever the page is redrawn by something else. Keep what is on screen and put it back after the redraw. */
+  var RR_KEEP_FORMS = ["bulk-products", "bulk-update-products", "receive"], rrDropReceive = false;
+  function rrFormValues(f) { const v = {}; new FormData(f).forEach((val, k) => { if (typeof val === "string") v[k] = val; }); f.querySelectorAll('input[type="password"]').forEach((i) => { delete v[i.name]; }); return v; }
   function rootRender() {
+    const keep = {};
+    try {
+      RR_KEEP_FORMS.forEach((n) => { const f = app.querySelector('form[data-form="' + n + '"]'); if (f) keep[n] = rrFormValues(f); });
+      if (rrDropReceive) { delete keep.receive; rrDropReceive = false; }
+      const mm = state.modal;
+      if (mm && mm.sub) { const sf = app.querySelector('form[data-form^="cx-"]:not([data-form="cx-comment"])'); if (sf) mm.sub.values = { ...(mm.sub.values || {}), ...rrFormValues(sf) }; }
+    } catch (e) {}
+    rootRenderCore();
+    try {
+      Object.keys(keep).forEach((n) => {
+        const f = app.querySelector('form[data-form="' + n + '"]'); if (!f) return;
+        Object.keys(keep[n]).forEach((k) => {
+          if (n === "receive" && k === "purchaseOrder") return;   /* the chosen purchase order is kept by the page itself */
+          const el = f.elements[k]; if (!el || el.length) return;   /* skip radio groups / missing fields */
+          if (el.type === "checkbox") el.checked = keep[n][k] === (el.value || "on"); else if (el.value !== keep[n][k]) el.value = keep[n][k];
+        });
+      });
+    } catch (e) {}
+  }
+  function rootRenderCore() {
+    /* a window with a form is redrawn from m.values: if anything redraws the page while it is open (a background sync, a toast, a tick), save what is on screen first so the choices and typed values (payment method, currency, gift card, amounts, notes...) stay exactly where they were instead of going back to the defaults */
+    try {
+      const FORM_MODALS = ["checkout", "prompt", "open-register", "close-register", "edit-register", "cash-move", "count", "adjust-stock", "create", "edit"];
+      if (state.modal && FORM_MODALS.indexOf(state.modal.type) !== -1) {
+        const cf = app.querySelector('form[data-form="' + state.modal.type + '"]');
+        if (cf) {
+          const live = formValues(cf), keep = {};
+          for (const k of Object.keys(live)) if (typeof live[k] === "string") keep[k] = live[k];
+          cf.querySelectorAll('input[type="password"]').forEach((i) => { delete keep[i.name]; });
+          state.modal.values = { ...(state.modal.values || {}), ...keep };
+        }
+      }
+    } catch (e) {}
     deriveAll();
     if (state.sideHidden === undefined) {
       try { const sv = localStorage.getItem("afpos_side_hidden"); state.sideHidden = sv === null ? window.matchMedia("(min-width:761px) and (max-width:1100px)").matches : sv === "1"; } catch (e) { state.sideHidden = false; }
@@ -12641,7 +12921,23 @@ ${body}`);
     const el = app.querySelector("[data-variance]");
     if (el) el.textContent = `${v > 0 ? "+" : ""}${(Math.round(v * 100) / 100).toLocaleString("en-US")}`;
   }
+  /* Finalize Quotation opens checkout. If checkout is dismissed (Cancel, X, outside click, Esc) the quotation goes back to Draft,
+     the cart is emptied, and the Finalize button is available again on the quotation. */
+  function revertFinalizedQuote() {
+    const q = state.cartQuote ? (d().quotations || []).find((x) => x.id === state.cartQuote) : null;
+    if (!q || !q.finalizedFromDraft || q.status !== "Open") return;
+    q.status = "Draft"; delete q.finalizedFromDraft;
+    q.log = q.log || []; q.log.push({ ts: Date.now(), by: userName(), kind: "event", text: "Checkout discarded. Back to Draft" });
+    state.cart = []; state.cartQuote = null;
+    state.cartDiscount = ""; state.cartTaxMode = "gst"; state.cartPayCur = "MVR"; state.cartFxRate = ""; state.coDraft = null;
+    state.redeemPoints = false; state.cartCustomer = "Walk-in customer"; state.cartOnline = false;
+    logActivity(`${q.id} back to Draft (checkout discarded)`, "blue", "quotations");
+    save();
+    toast(`${q.id} is back to Draft. You can finalize it again.`);
+  }
   var closeModal = () => {
+    proofSideClose();
+    if (state.modal && state.modal.type === "checkout") revertFinalizedQuote();
     state.restoreFocusSelector = state.modalReturnSelector;
     state.modalReturnSelector = null;
     state.modal = null;
@@ -13247,9 +13543,21 @@ ${body}`);
         const row = state.data[ds.key][Number(ds.index)];
         return openModal({ type: "confirm", title: "Delete record", message: `Delete ${row?.name || row?.id || row?.code || row?.sku || "this record"}? This can't be undone.`, confirmLabel: "Delete", onConfirm: { kind: "delete", key: ds.key, index: Number(ds.index) } });
       }
+      case "confirm-alt": {
+        const a2 = state.modal?.onAlt;
+        if (a2 && a2.kind === "dt-discard") { closeModal(); DT.dirty = false; DT.draft = null; DT.hist = []; DT.fut = []; return dtLeaveDone(a2.next); }
+        return;
+      }
       case "confirm-yes": {
         const c = state.modal?.onConfirm;
         if (!c) return;
+        if (c.kind === "dt-save-close") {
+          closeModal();
+          if (!isSuperUser()) { toast("Only the Super Admin can change the template.", "warn"); return rootRender(); }
+          DT.draft.tplMode = dtUseOwn(DT.draft) ? "own" : "default"; state.settings = { ...state.settings, docTemplate: clone(DT.draft) }; DT.dirty = false; save();
+          toast("Template saved. New documents use it right away.");
+          return dtLeaveDone(c.next);
+        }
         if (c.kind === "ew") { closeModal(); return ewConfirm(c); }
         if (c.kind === "export-json") {
           closeModal();
@@ -13367,6 +13675,12 @@ ${body}`);
         rootRender();
         return toast(`${r} saved. Find it under Quotations.`);
       }
+      case "stock-continue": {
+        const f = app.querySelector('form[data-form="checkout"]');
+        if (!f) return;
+        stockForce = true;
+        return f.requestSubmit();
+      }
       case "open-register-modal":
         return openModal({ type: "open-register" }, null, true);
       case "close-register-modal": {
@@ -13466,11 +13780,6 @@ ${body}`);
     } else if (t.matches("[data-chart-metric]")) {
       state.chartMetric = t.value;
       rootRender();
-    } else if (t.matches("[data-cart-customer]")) {
-      state.cartCustomer = t.value === ONLINE_CUST ? ONLINE_CUST : "Walk-in customer";
-      state.redeemPoints = false;
-      save();
-      refreshCart();
     } else if (t.matches("[data-cart-paycur]")) {
       state.cartPayCur = normPayCur(t.value);
       state.cartFxRate = "";
@@ -13513,6 +13822,12 @@ ${body}`);
         m.error = err;
         m.values = values;
         rootRender();
+        /* the window re-opens at the top: bring the message (and Continue anyway) into view */
+        setTimeout(() => {
+          const bad = m.errField ? app.querySelector(m.errField === "proof" ? ".photo-box.is-invalid" : `[name="${m.errField}"].is-invalid`) : null;
+          if (bad) { bad.scrollIntoView({ block: "center" }); if (bad.focus) bad.focus({ preventScroll: true }); return; }
+          const e = app.querySelector(".form-error"); if (e) e.scrollIntoView({ block: "center" });
+        }, 30);
         return true;
       }
       return false;
@@ -13612,7 +13927,12 @@ ${body}`);
       }
       case "checkout": {
         return afterSync(() => {
-          if (withErr(completeSale(values))) return;
+          stockWarnFlag = false; coErrField = "";
+          const ce = completeSale(values);
+          stockForce = false; m.errField = ce ? coErrField : "";
+          /* once the stock warning has appeared, "Continue anyway" stays for as long as this checkout window is open (other errors, red fields, the proof panel do not remove it) */
+          if (ce && stockWarnFlag) { m.stockWarn = true; m.stockMsg = ce; }
+          if (withErr(ce)) return;
           rootRender();
           const nb = d().bills && d().bills[0];
           toast(nb && nb.status === "Layaway" ? "Layaway saved. Items are set aside." : "Sale completed.");
@@ -13621,6 +13941,7 @@ ${body}`);
       case "receive": {
         const err = receiveStock(values);
         if (err) return toast(err, "warn");
+        rrDropReceive = true;
         rootRender();
         return toast("Receipt recorded. Stock updated.");
       }
@@ -13763,7 +14084,7 @@ ${body}`);
     </script>
   <script>
 (function(){
-  var KIND = { 'pf-brands':'brand', 'pf-cats':'category', 'pf-sups':'supplier', 'co-cust':'customer' };
+  var KIND = { 'pf-brands':'brand', 'pf-cats':'category', 'pf-sups':'supplier', 'co-cust':'customer', 'cart-cust':'customer' };
   function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
   function closeAll(){ document.querySelectorAll('.pf-cbx').forEach(function(p){ p.remove(); }); }
   function comboInput(t){ return t && t.closest ? t.closest('.pf-ta input[data-combo]') : null; }
@@ -13784,6 +14105,7 @@ ${body}`);
   }
   function openCombo(input, filtering){
     closeAll();
+    if (input.readOnly) return;
     var cur = input.value.trim();
     var q = filtering ? cur.toLowerCase() : '';
     var items = optionsFor(input).filter(function(v){ return !q || String(v).toLowerCase().indexOf(q) !== -1; });
@@ -14439,7 +14761,6 @@ ${body}`);
     /* new, edited and deleted notices (by the master admin) all arrive live */
     try { window.__afSb.channel('afpos-notice-' + uid).on('postgres_changes', { event: '*', schema: 'public', table: 'client_notices', filter: 'owner_id=eq.' + uid }, function () { loadNotices(uid); }).subscribe(); } catch (e) {}
     /* safety net in case realtime is not switched on for this table: check again every 30 seconds and when the tab comes back */
-    setInterval(function () { if (!document.hidden) loadNotices(uid); }, 30000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) loadNotices(uid); });
     try {
       window.__afSb.channel('afpos-plan-live-' + uid).on('postgres_changes', { event: '*', schema: 'public', table: 'profiles', filter: 'id=eq.' + uid }, function () {
