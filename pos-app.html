@@ -3,78 +3,8 @@
   <head>
     <script>window.AFS=(function(){var P="afpos.s:",ls=null,ss=null,mem={},TMP="afpos.tmp";try{ls=window.localStorage;ls.getItem("x")}catch(e){ls=null}try{ss=window.sessionStorage;ss.getItem("x")}catch(e){ss=null}function tmp(){try{return !!(ss&&ss.getItem(TMP))}catch(e){return false}}return{getItem:function(k){try{if(ss){var a=ss.getItem(P+k);if(a!==null&&a!==undefined)return a}}catch(e){}try{if(ls){var v=ls.getItem(P+k);return v===undefined?null:v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){v=String(v);try{if(tmp()&&ss){ss.setItem(P+k,v);return}}catch(e){}try{if(ls){ls.setItem(P+k,v);ss&&ss.removeItem(P+k);return}}catch(e){}mem[k]=v},removeItem:function(k){try{ss&&ss.removeItem(P+k)}catch(e){}try{if(!tmp())ls&&ls.removeItem(P+k)}catch(e){}delete mem[k]},keep:function(on){try{if(on){ss&&ss.removeItem(TMP)}else if(ss)ss.setItem(TMP,"1")}catch(e){}}}})();</script>
     <script>(function(){try{var e=AFS.getItem("afpos-session");if(!e)return;var t=localStorage.getItem("afpos-theme:"+e);if(t)document.documentElement.setAttribute("data-theme",t);var m=localStorage.getItem("afpos-mode:"+e)||"light";if(m==="system")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(m==="dark")document.documentElement.setAttribute("data-mode","dark")}catch(x){}})()</script>
-    <style>html.afgate #app{visibility:hidden}</style>
+    <style>html.afgate #app{visibility:hidden}#afboot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f5f6f8;z-index:9999;font-family:Arial,Helvetica,sans-serif}#afboot .ab-t{font-size:28px;font-weight:800;color:#1d1d1f;text-align:center}#afboot .ab-t span{color:#d9232e}#afboot .ab-s{margin-top:10px;color:#777;font-size:13px;text-align:center}#afboot .ab-bar{margin:16px auto 0;width:160px;height:4px;border-radius:4px;background:#e4e6ea;overflow:hidden}#afboot .ab-bar i{display:block;height:100%;width:40%;background:#d9232e;border-radius:4px;animation:abm 1.1s ease-in-out infinite}@keyframes abm{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}</style>
     <script>document.documentElement.classList.add("afgate")</script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-    <script src="supabase-config.js"></script>
-    <script>
-      /* Only approved accounts can open the dashboard (fails closed). */
-      (function () {
-        var C = window.SUPABASE_CONFIG || {};
-        function out() { try { AFS.removeItem("afpos-session"); } catch (e) {} location.replace("pos.html"); }
-        var t = setTimeout(out, 8000);
-        try {
-          var sb = window.supabase.createClient(C.url, C.anonKey, { auth: { storage: window.AFS, storageKey: "sb-afpos-auth", persistSession: true, autoRefreshToken: true } });
-          window.__afSb = sb;
-          var uid = null, watching = false;
-          function no() { sb.auth.signOut({ scope: "local" }).catch(function () {}); out(); }
-          /* first = the check at page load (fails closed); later checks only act on a clear answer, never on a network hiccup */
-          function check(first) {
-            return sb.from("profiles").select("role,status,full_name").eq("id", uid).maybeSingle().then(function (p) {
-              var d = p.data;
-              if (!first && p.error) return;
-              if (p.error || !d || d.status !== "approved") { no(); return; }
-              if (d.role !== "super_admin" && d.role !== "master_admin" && d.role !== "admin") { no(); return; }
-              try { var nn = String(d.full_name || "").trim(); if (nn && nn !== (AFS.getItem("afpos-name") || "")) { AFS.setItem("afpos-name", nn); if (!first) window.dispatchEvent(new CustomEvent("afpos-name")); } } catch (e0) {}
-              return sb.rpc("afpos_me").then(function (m) {
-                var x = m.data;
-                if (!first && m.error) return;
-                if (d.role === "admin" && (m.error || !x || !x.active)) { no(); return; }
-                var changed = false, brChanged = false, otherChanged = false;
-                try {
-                  /* if the database function does not send an outlet list (old afpos_me), keep the list we already have - never wipe it back to "Outlet 1" */
-                  var br = x && Array.isArray(x.outlets) ? JSON.stringify(x.outlets) : (AFS.getItem("afpos-outlets") || "");
-                  var lock = d.role === "admin" && x ? (x.outlet || "") : "";
-                  var cn = x && x.name ? x.name : "";
-                  changed = (AFS.getItem("afpos-outlets") || "") !== br || (AFS.getItem("afpos-outlet") || "") !== lock || (AFS.getItem("afpos-cname") || "") !== cn;
-                  brChanged = (AFS.getItem("afpos-outlets") || "") !== br;
-                  otherChanged = (AFS.getItem("afpos-outlet") || "") !== lock || (AFS.getItem("afpos-cname") || "") !== cn;
-                  AFS.setItem("afpos-cname", cn);
-                  /* the company used to sign in lives in the database: keep it live (no reload, so nobody loses what they are typing) */
-                  if (x && x.company) {
-                    var prevCo = AFS.getItem("afpos-company") || "";
-                    AFS.setItem("afpos-company", x.company);
-                    if (prevCo !== x.company) { try { window.dispatchEvent(new CustomEvent("afpos-company")); } catch (e2) {} }
-                  }
-                  AFS.setItem("afpos-rk", d.role); AFS.setItem("afpos-outlet", lock); AFS.setItem("afpos-outlets", br);
-                } catch (e) { changed = false; }
-                if (changed) {
-                  /* only the outlet list changed (add / rename / delete elsewhere): update this screen live, no reload */
-                  if (!first && brChanged && !otherChanged) { try { window.dispatchEvent(new CustomEvent("afpos-outlets")); return; } catch (e3) {} }
-                  location.reload(); return;
-                }
-                if (first) { clearTimeout(t); document.documentElement.classList.remove("afgate"); watch(); }
-              });
-            });
-          }
-          /* live: the master disables / deletes this account, or the company outlets / outlet access change -> reacts within seconds */
-          function watch() {
-            if (watching) return; watching = true;
-            var timer = null;
-            function soon() { clearTimeout(timer); timer = setTimeout(function () { check(false); }, 300); }
-            try { sb.channel("afpos-me").on("postgres_changes", { event: "*", schema: "public", table: "profiles", filter: "id=eq." + uid }, soon).subscribe(); } catch (e) {}
-            document.addEventListener("visibilitychange", function () { if (!document.hidden) check(false); });
-          }
-          sb.auth.getSession().then(function (r) {
-            var s = r.data && r.data.session;
-            if (!s) { out(); return; }
-            uid = s.user.id;
-            window.__afRefresh = function () { return check(false); };
-            return check(true);
-          }).catch(out);
-        } catch (e) { out(); }
-      })();
-    </script>
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -82,8 +12,8 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>AFPOS - Dashboard</title>
     <link rel="icon" type="image/png" href="img/af-icon-48.png?v=2">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap" /></noscript>
     <style>
 :root{color-scheme:light;--ink:#17191f;--ink-2:#343741;--muted:#737886;--quiet:#9b9eaa;--line:#e7e9ed;--line-2:#eff0f3;--paper:#fff;--wash:#f4f5f7;--nav:#11141b;--nav-hover:#1a1e27;--nav-muted:#969ba8;--brand:#ef293b;--brand-dark:#c51d31;--brand-soft:#fff0f1;--green:#11845c;--green-soft:#e8f7f0;--amber:#9b650d;--amber-soft:#fff6e6;--blue:#3d6cd2;--blue-soft:#eef3ff;--violet:#7755c8;--violet-soft:#f3efff;--shadow:0 7px 24px rgba(24,29,42,.045);--radius:15px;--ease:cubic-bezier(.2,.72,.28,1)}
 *{box-sizing:border-box}html,body,#app{min-height:100%;margin:0}body{background:var(--wash);color:var(--ink);font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}svg{display:block}.icon{flex:none}[hidden]{display:none!important}a{color:inherit}.app-shell{min-height:calc(100vh / var(--uz,1));display:grid;grid-template-columns:258px minmax(0,1fr)}
@@ -1589,6 +1519,79 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
 </style>
 </head>
   <body>
+    <div id="afboot"><div><div class="ab-t">Ad<span>Flare</span> POS</div><div class="ab-bar"><i></i></div><div class="ab-s">Loading your dashboard...</div></div></div>
+    <script>setTimeout(function(){var b=document.getElementById("afboot");if(b)b.remove();},15000)</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="supabase-config.js"></script>
+    <script>
+      /* Only approved accounts can open the dashboard (fails closed). */
+      (function () {
+        var C = window.SUPABASE_CONFIG || {};
+        function out() { try { AFS.removeItem("afpos-session"); } catch (e) {} location.replace("pos.html"); }
+        var t = setTimeout(out, 8000);
+        try {
+          var sb = window.supabase.createClient(C.url, C.anonKey, { auth: { storage: window.AFS, storageKey: "sb-afpos-auth", persistSession: true, autoRefreshToken: true } });
+          window.__afSb = sb;
+          var uid = null, watching = false;
+          function no() { sb.auth.signOut({ scope: "local" }).catch(function () {}); out(); }
+          /* first = the check at page load (fails closed); later checks only act on a clear answer, never on a network hiccup */
+          function check(first) {
+            return sb.from("profiles").select("role,status,full_name").eq("id", uid).maybeSingle().then(function (p) {
+              var d = p.data;
+              if (!first && p.error) return;
+              if (p.error || !d || d.status !== "approved") { no(); return; }
+              if (d.role !== "super_admin" && d.role !== "master_admin" && d.role !== "admin") { no(); return; }
+              try { var nn = String(d.full_name || "").trim(); if (nn && nn !== (AFS.getItem("afpos-name") || "")) { AFS.setItem("afpos-name", nn); if (!first) window.dispatchEvent(new CustomEvent("afpos-name")); } } catch (e0) {}
+              return sb.rpc("afpos_me").then(function (m) {
+                var x = m.data;
+                if (!first && m.error) return;
+                if (d.role === "admin" && (m.error || !x || !x.active)) { no(); return; }
+                var changed = false, brChanged = false, otherChanged = false;
+                try {
+                  /* if the database function does not send an outlet list (old afpos_me), keep the list we already have - never wipe it back to "Outlet 1" */
+                  var br = x && Array.isArray(x.outlets) ? JSON.stringify(x.outlets) : (AFS.getItem("afpos-outlets") || "");
+                  var lock = d.role === "admin" && x ? (x.outlet || "") : "";
+                  var cn = x && x.name ? x.name : "";
+                  changed = (AFS.getItem("afpos-outlets") || "") !== br || (AFS.getItem("afpos-outlet") || "") !== lock || (AFS.getItem("afpos-cname") || "") !== cn;
+                  brChanged = (AFS.getItem("afpos-outlets") || "") !== br;
+                  otherChanged = (AFS.getItem("afpos-outlet") || "") !== lock || (AFS.getItem("afpos-cname") || "") !== cn;
+                  AFS.setItem("afpos-cname", cn);
+                  /* the company used to sign in lives in the database: keep it live (no reload, so nobody loses what they are typing) */
+                  if (x && x.company) {
+                    var prevCo = AFS.getItem("afpos-company") || "";
+                    AFS.setItem("afpos-company", x.company);
+                    if (prevCo !== x.company) { try { window.dispatchEvent(new CustomEvent("afpos-company")); } catch (e2) {} }
+                  }
+                  AFS.setItem("afpos-rk", d.role); AFS.setItem("afpos-uid", uid); AFS.setItem("afpos-outlet", lock); AFS.setItem("afpos-outlets", br);
+                } catch (e) { changed = false; }
+                if (changed) {
+                  /* only the outlet list changed (add / rename / delete elsewhere): update this screen live, no reload */
+                  if (!first && brChanged && !otherChanged) { try { window.dispatchEvent(new CustomEvent("afpos-outlets")); return; } catch (e3) {} }
+                  location.reload(); return;
+                }
+                if (first) { clearTimeout(t); document.documentElement.classList.remove("afgate"); watch(); }
+              });
+            });
+          }
+          /* live: the master disables / deletes this account, or the company outlets / outlet access change -> reacts within seconds */
+          function watch() {
+            if (watching) return; watching = true;
+            var timer = null;
+            function soon() { clearTimeout(timer); timer = setTimeout(function () { check(false); }, 300); }
+            try { sb.channel("afpos-me").on("postgres_changes", { event: "*", schema: "public", table: "profiles", filter: "id=eq." + uid }, soon).subscribe(); } catch (e) {}
+            document.addEventListener("visibilitychange", function () { if (!document.hidden) check(false); });
+          }
+          sb.auth.getSession().then(function (r) {
+            var s = r.data && r.data.session;
+            if (!s) { out(); return; }
+            uid = s.user.id;
+            window.__afRefresh = function () { return check(false); };
+            if (AFS.getItem("afpos-uid") === uid && AFS.getItem("afpos-rk")) { clearTimeout(t); document.documentElement.classList.remove("afgate"); watch(); return check(false); }
+            return check(true);
+          }).catch(out);
+        } catch (e) { out(); }
+      })();
+    </script>
     <div id="app"></div>
     <script>
       window.addEventListener('error', function (e) {
@@ -1613,7 +1616,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         { id: "bill-history", label: "Bill history", icon: "receipt" }
       ]
     },
-    { label: "Relationships", icon: "users", items: [{ id: "customers", label: "Customers", icon: "users" }, { id: "users", label: "Users & Outlets", icon: "users" }] },
+    { label: "Relationships", icon: "users", items: [{ id: "customers", label: "Customers", icon: "users" }, { id: "raffles", label: "Raffles", icon: "gift" }, { id: "users", label: "Users & Outlets", icon: "users" }] },
     {
       label: "Catalog", icon: "box",
       items: [
@@ -1690,6 +1693,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     analytics: { title: "Analytics", subtitle: "A high-level view of trends across the store.", type: "analytics" },
     "analytics-sales": { title: "Sales analytics", subtitle: "Drill into sales by product, brand, category, supplier and customer.", type: "an-sales" },
     "analytics-inventory": { title: "Inventory analytics", subtitle: "Stock value and health across your outlets.", type: "an-inv" },
+    raffles: { title: "Raffles", subtitle: "Raffle coupons issued automatically on qualifying sales.", type: "raffles" },
     "loyalty-programs": { title: "Loyalty programs", subtitle: "Points customers earn on every purchase and spend at the register.", type: "loyalty" },
     supply: { title: "Supply", subtitle: "Supplier catalogues and quick reorders.", type: "supply" },
     activity: { title: "Activity history", subtitle: "Everything your team adds, changes and deletes, live. Restore anything removed by mistake.", type: "activity" },
@@ -2527,7 +2531,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     state.notifSeen = saved.notifSeen || "";
   }
   // ---- Cloud data: every record lives in Supabase (table pos_rows), private to the company ----
-  var CLOUD_COLLS = ["products", "categories", "brands", "customers", "bills", "sessions", "cashMoves", "giftCards", "quotations", "onlinePayments", "stockCounts", "stockLevels", "stockLog", "transfers", "suppliers", "purchaseOrders", "receipts", "landedCosts", "onlineOrders", "orderProducts", "expenses", "expenseCategories", "activity", "customerLog", "customerNotes", "stockBatches", "serialNos", "loyaltyPrograms", "orderSlots"];
+  var CLOUD_COLLS = ["products", "categories", "brands", "customers", "bills", "sessions", "cashMoves", "giftCards", "quotations", "onlinePayments", "stockCounts", "stockLevels", "stockLog", "transfers", "suppliers", "purchaseOrders", "receipts", "landedCosts", "onlineOrders", "orderProducts", "expenses", "expenseCategories", "activity", "customerLog", "customerNotes", "stockBatches", "serialNos", "loyaltyPrograms", "orderSlots", "raffleEvents", "raffleEntries"];
   var cloud = { ctx: null, uid: null, synced: new Map(), pushing: false, again: false, retry: 0, lastPull: 0, queue: [], kv: {}, started: false };
   var cSb = () => window.__afSb;
   var cKey = (coll, rid) => coll + "\u0001" + rid;
@@ -2551,7 +2555,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
   var AUD_SKIP = ["stockLevels", "stockLog", "stockBatches", "serialNos", "activity", "customerLog", "auditLog"];
   var AUD_IMG = ["image", "imageHd", "proof", "proofHd", "photo", "photos", "logo", "images"];
   var AUD_IGNORE = ["_rid", "_ts", "activity", "lines", "stockReserved", "stockReleased"];
-  var AUD_NAMES = { outlets: "Outlet", products: "Product", categories: "Category", brands: "Brand", customers: "Customer", bills: "Bill", sessions: "Register session", cashMoves: "Cash movement", giftCards: "Gift card", quotations: "Quotation", onlinePayments: "Online payment", stockCounts: "Stock count", transfers: "Stock transfer", suppliers: "Supplier", purchaseOrders: "Purchase order", receipts: "Receipt", landedCosts: "Landed cost", onlineOrders: "Online order", orderProducts: "Order product", expenses: "Expense", expenseCategories: "Expense category", customerNotes: "Customer note", _settings: "Settings" };
+  var AUD_NAMES = { outlets: "Outlet", products: "Product", categories: "Category", brands: "Brand", customers: "Customer", bills: "Bill", sessions: "Register session", cashMoves: "Cash movement", giftCards: "Gift card", quotations: "Quotation", onlinePayments: "Online payment", stockCounts: "Stock count", transfers: "Stock transfer", suppliers: "Supplier", purchaseOrders: "Purchase order", receipts: "Receipt", landedCosts: "Landed cost", onlineOrders: "Online order", orderProducts: "Order product", expenses: "Expense", expenseCategories: "Expense category", customerNotes: "Customer note", raffleEvents: "Raffle", raffleEntries: "Raffle entry", _settings: "Settings" };
   function audVal(v) {
     if (v == null) return null;
     if (typeof v === "string" && (v.length > 1500 || /^data:/.test(v))) return "[image / large data]";
@@ -3236,6 +3240,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
             f("mobile", "Mobile", "tel", true, { value: val("mobile"), placeholder: "Mobile" }),
             f("email", "Email", "email", false, { value: val("email"), placeholder: "Email" }),
             f("birthday", "Date of Birth", "date", false, { value: date("birthday") }),
+            f("idCard", "ID Card No.", "text", false, { value: val("idCard"), placeholder: "National ID / passport (used for raffles)" }),
             f("address", "Address", "textarea", false, { value: val("address"), placeholder: "Address", span: true }),
             f("tin", "Tax Number", "text", false, { value: val("tin"), placeholder: "Customer Tax Number" }),
             ...(edit || canCredit ? [f("creditLimit", "Credit Limit (MVR)", "number", canCredit, { value: val("creditLimit", 3e3), min: 0, step: "any", disabled: !canCredit, hint: canCredit ? "" : "You do not have permission to update this" })] : []),
@@ -4272,6 +4277,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         row.paid = row.total; row.tendered = method === "Cash" ? row.total : null; row.change = 0;
         row.status = "Completed";
         const lc = customerByName(row.customer);
+        rfIssueForBill(row, lc);
         if (lc && num(row.earnOnComplete) > 0) { lc.loyalty = num(lc.loyalty) + num(row.earnOnComplete); row.pointsEarned = num(row.earnOnComplete); }
         logActivity(`${row.id} layaway paid \xB7 ${money(row.total)} (${method})`, "green", "bill-history");
         return ok(`${row.id} paid and completed.`);
@@ -4284,6 +4290,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       }
       case "mark-paid":
         row.status = "Completed";
+        rfIssueForBill(row, customerByName(row.customer));
         if (row.method === "Credit") {
           const c = customerByName(row.customer);
           if (c) c.outstanding = Math.max(0, round2(num(c.outstanding) - row.total));
@@ -4462,6 +4469,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
   }
   function reverseBill(bill, status) {
     const wasPending = bill.status === "Pending";
+    rfVoidForBill(bill);
     if (state.settings.trackStock !== false) (bill.lines || []).forEach((l) => {
       const p = productBySku(l.sku);
       if (p) addQtyIn(p, bill.outlet || OUTLETS[0] || "", l.stockQty != null ? num(l.stockQty) : num(l.qty) * Math.max(1, num(l.unitScale) || 1), { restore: l });
@@ -4692,6 +4700,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       ...(state.cartQuote ? { quoteId: state.cartQuote } : {})
     };
     d().bills.unshift(bill);
+    rfIssueForBill(bill, customer);
     if (state.settings.trackStock !== false) state.cart.forEach((l, i) => {
       const p = l.sku ? productBySku(l.sku) : null;
       if (p && p.tracked !== false) { const cap = {}; addQtyIn(p, session.outlet, -num(l.quantity) * Math.max(1, num(l.unitScale) || 1), cap); ptxTagLine(bill.lines[i], cap, bill.id); }
@@ -5716,6 +5725,7 @@ ${body}`);
     { v: "expenses", n: "Expenses", k: ["expense", "gastos", "operating cost", "petty cash", "spending", "budget"], t: "<b>Expenses</b> records your operating costs with category, payee and payment method, and routes bigger ones for approval. Expense categories can have a monthly budget." },
     { v: "reports", n: "Reports", k: ["report", "export", "download", "excel", "csv"], t: "<b>Reports</b> has sales, product, purchasing, loyalty, gift card, expenses and online orders reports. You can export them." },
     { v: "analytics", n: "Analytics", k: ["analytics", "trend", "chart", "graph", "performance", "insight"], t: "<b>Analytics</b> shows trends across your store: sales over time, busy hours and how you compare with the previous period." },
+    { v: "raffles", n: "Raffles", k: ["raffle", "raffle entry", "coupon", "draw", "prize", "event"], t: "<b>Raffles</b> (under Relationships) is where the Super Admin sets up a raffle: the announcement date and the minimum purchase. Every paid sale that reaches the minimum gets a raffle entry automatically, and the coupon can be printed from the receipt." },
     { v: "settings-loyalty", n: "Loyalty settings", k: ["loyalty", "points", "rewards", "member"], t: "<b>Loyalty</b> rewards repeat customers. Set how many points they earn per MVR 100 and what each 100 points is worth when redeemed." },
     { v: "settings-taxes", n: "Taxes & fees", k: ["tax", "gst", "vat", "service fee", "service charge"], t: "<b>Taxes & fees</b> sets your tax rate, whether prices already include tax, and any service fee." },
     { v: "settings-plans", n: "Plans & billing", k: ["plan", "plans", "subscription", "billing", "pricing", "upgrade", "starter", "professional", "annual", "monthly", "offer"], t: "<b>Plans & billing</b> shows your current plan and the other offers. Only the Super Admin can change the plan." },
@@ -7920,7 +7930,7 @@ ${body}`);
     <div class="cart-summary"><div><span>Subtotal</span><b>${money(t.subtotal)}</b></div>${t.discount ? `<div><span>Discount</span><b>\u2212${money(t.discount)}</b></div>` : ""}${t.redeem ? `<div><span>Points redeemed (${t.pointsUsed})</span><b>\u2212${money(t.redeem)}</b></div>` : ""}${t.service ? `<div><span>Service fee (${s.serviceFee}%)</span><b>${money(t.service)}</b></div>` : ""}<div><span>${s.pricesIncludeTax ? "Tax included" : "Tax"} (${Object.keys(t.taxBreakdown || {}).join(", ") || `GST @ ${s.taxRate}%`})</span><b>${money(t.tax)}</b></div><div class="cart-total"><span>Total</span><strong>${money(t.total)}</strong></div>${state.cartPayCur === "USD" ? `<div class="cart-total"><span>Total in USD</span><strong style="color:#16a34a">USD ${(t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>` : ""}</div>
     <button class="btn btn-primary btn-wide checkout-button" type="button" data-action="checkout" ${!state.cart.length ? "disabled" : ""}>${svgIcon("card", 17)} Checkout <span>${state.cartPayCur === "USD" ? state.cartPayCur + " " + (t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : money(t.total)}</span></button>
     <button class="btn btn-secondary btn-wide" type="button" data-action="save-quote" ${!state.cart.length ? "disabled" : ""}>${svgIcon("sale", 16)} Save as quotation</button>
-    <p class="cart-footnote">${t.earned ? `Earns ${t.earned} loyalty points \xB7 ` : ""}Payments are recorded manually</p></aside>`;
+    ${rfCartHint(t.total)}<p class="cart-footnote">${t.earned ? `Earns ${t.earned} loyalty points \xB7 ` : ""}Payments are recorded manually</p></aside>`;
   }
   function renderRegister(meta) {
     const open = openSession();
@@ -8237,6 +8247,10 @@ ${body}`);
   function planBlocks(id) { return subPlan() === "starter" && STARTER_LOCKED_VIEWS.indexOf(id) !== -1; }
   function viewRestricted(id) { return planBlocks(id) || (!isSuperUser() && (SU_ONLY_VIEWS.indexOf(id) !== -1 || (String(id).indexOf("settings-") === 0 && id !== "settings-appearance" && id !== "settings-plans"))); }
   function visibleSettingsSections() { return settingsSections; }
+  /* raffle setup: the super admin and its admin sub-accounts can edit raffle values; cashiers cannot */
+  function canEditRaffle() {
+    try { const k = AFS.getItem("afpos-rk"); return k === "super_admin" || k === "admin" || k === "master_admin"; } catch (e) { return false; }
+  }
   function isSuperUser() {
     try { const k = AFS.getItem("afpos-rk"); if (k) return k === "super_admin"; return AFS.getItem("afpos-role") === "superadmin"; } catch (e) { return false; }
   }
@@ -9953,7 +9967,7 @@ ${body}`);
     const menu = m.menu ? `<div class="pop pop-more cxd-menu" role="menu"><button type="button" role="menuitem" data-action="cx-adj-points" ${loyaltyOn ? "" : "disabled"}>${svgIcon("star", 16)} Adjust Loyalty</button><button type="button" role="menuitem" data-action="cx-adj-credit">${svgIcon("cash", 16)} Adjust Credit</button><button type="button" role="menuitem" class="cxd-del" data-action="delete-record" data-key="customers" data-index="${index}">${svgIcon("trash", 16)} Delete</button></div>` : "";
     const head = `<div class="cxd-head"><div class="cxd-hbtns"><button type="button" class="btn btn-primary" data-action="cx-settle" ${out > 0 ? "" : "disabled"} title="${out > 0 ? "Receive a payment for the unpaid bills" : "Nothing to settle"}">${svgIcon("cash", 15)} Settle Bills</button><button type="button" class="btn btn-secondary" data-action="edit-record" data-key="customers" data-index="${index}">${svgIcon("edit", 15)} Edit</button><button type="button" class="btn btn-secondary" data-action="cx-statement">${svgIcon("receipt", 15)} Statement</button><div class="pop-anchor"><button type="button" class="icon-btn cxd-more" data-action="cx-dmenu" aria-haspopup="menu" aria-expanded="${Boolean(m.menu)}" aria-label="More actions">${svgIcon("dots", 18)}</button>${menu}</div></div></div>`;
     const details = `<section class="cxd-card"><h3 class="cxd-h">Details</h3><div class="cxd-grid"><div>
-      <h4>Basic Information</h4>${cxdKv("Customer Id", esc(cxdCode(row)))}${cxdKv("Name", esc(row.name || "\u2014"))}${cxdKv("Tax Number", row.tin ? esc(row.tin) : cxdDash)}${cxdKv("Mobile", row.mobile ? esc(row.mobile) : cxdDash)}${cxdKv("Email", row.email ? esc(row.email) : cxdDash)}${cxdKv("Address", row.address ? esc(row.address) : cxdDash)}${cxdKv("Birthday", row.birthday ? esc(fmtDate(row.birthday, false)) : cxdDash)}${cxdKv("Status", `<span class="status-pill ${statusClass(row.status || "Active")}">${esc(row.status || "Active")}</span>`)}${row.note ? cxdKv("Note", esc(row.note)) : ""}
+      <h4>Basic Information</h4>${cxdKv("Customer Id", esc(cxdCode(row)))}${cxdKv("Name", esc(row.name || "\u2014"))}${cxdKv("Tax Number", row.tin ? esc(row.tin) : cxdDash)}${cxdKv("ID Card No.", row.idCard ? esc(row.idCard) : cxdDash)}${cxdKv("Mobile", row.mobile ? esc(row.mobile) : cxdDash)}${cxdKv("Email", row.email ? esc(row.email) : cxdDash)}${cxdKv("Address", row.address ? esc(row.address) : cxdDash)}${cxdKv("Birthday", row.birthday ? esc(fmtDate(row.birthday, false)) : cxdDash)}${cxdKv("Status", `<span class="status-pill ${statusClass(row.status || "Active")}">${esc(row.status || "Active")}</span>`)}${row.note ? cxdKv("Note", esc(row.note)) : ""}
       <h4>Totals</h4>${cxdKv("Total Spent", money(spent))}${cxdKv("Total Outstanding", `<span class="${out > 0 ? "cx-owes" : ""}">${money(out)}</span>`)}${cxdKv("Visits", esc(num(row.visits)))}
     </div><div>
       <h4>Loyalty</h4>${cxdKv("Points", `${pts.toLocaleString()} <small class="cxd-tier">${tier}</small>${loyaltyOn ? ` <button type="button" class="cxd-pen" data-action="cx-adj-points" aria-label="Adjust loyalty points" title="Adjust points">${svgIcon("edit", 14)}</button>` : ""}`)}
@@ -10562,6 +10576,351 @@ ${body}`);
     return null;
   }
 
+  /* ---------- Raffles: each company makes its own raffle. A coupon (entry) is issued automatically when a sale reaches the minimum purchase.
+     Everything lives in the normal synced collections (raffleEvents, raffleEntries in pos_rows), so no new SQL is needed. ---------- */
+  var RF = { open: "", q: "", f: "all" };
+  var RF_STUB = "Keep this stub. Present it together with your valid ID to claim your prize.";
+  var RF_PRIV = "Information will be used for the raffle only.";
+  var RF_MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+  var RF_CSS = ".rfc{width:80mm;margin:0 auto;padding:5mm 5mm 6mm;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:var(--rf-fs,8.5pt);line-height:1.3;box-sizing:border-box;text-align:left}"
+    + ".rfc .rh{text-align:center;margin-bottom:4mm}"
+    + ".rfc .rb{font-size:11pt;font-weight:900;letter-spacing:.3px;text-transform:uppercase}"
+    + ".rfc .rt{font-size:8.5pt;font-weight:700;margin-top:1.5mm}"
+    + ".rfc .rn{font-size:10.5pt;font-weight:900;margin-top:2.5mm}"
+    + ".rfc .rr{margin:3.2mm 0;padding-bottom:1.6mm;border-bottom:.3mm solid #000;line-height:1.3}"
+    + ".rfc .rr span{display:inline-block;min-width:22mm;font-weight:700}"
+    + ".rfc .rp{text-align:center;margin:5mm 0 4mm}"
+    + ".rfc .rp b{display:block;font-size:10.5pt;font-weight:900}"
+    + ".rfc .rp small{display:block;font-size:8pt;font-weight:700;margin-top:2mm}"
+    + ".rfc .rf{text-align:center;font-size:7.5pt;line-height:1.6;margin-top:3mm}"
+    + ".rfc .rc{border-top:.3mm dashed #000;margin:7mm 0 6mm}"
+    + ".rfc .rv{text-align:center;font-size:7.5pt;line-height:1.5;margin-top:4mm}"
+    + ".rfc-logo{max-height:14mm;max-width:60%;object-fit:contain}";
+  var RF_UI_CSS = ".rf-link{background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;text-align:left}.rf-link:hover b{color:var(--brand)}"
+    + ".rf-bn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}.rf-bn>div:nth-child(2){flex:1;min-width:180px}.rf-bn b{display:block;font-size:13.5px}.rf-bn small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.rf-bn .rf-warn{color:var(--amber)}.rf-bn-i{color:var(--brand);display:inline-flex}.rf-bn-b{display:flex;gap:8px;flex-wrap:wrap}"
+    + ".rf-cart{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:9px 11px;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:12.5px;line-height:1.4}.rf-cart svg{flex:none;margin-top:1px}"
+    + ".rf-prev{background:#fff;color:#000;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto}.rf-prev .rfc{width:302px;min-width:0;max-width:100%;margin:0 auto}"
+    + ".rf-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:0 18px 12px}.rf-bar .ew-f{margin:0;min-width:170px}.rf-bar-b{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}"
+    + ".rf-logo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rf-logo-th{width:64px;height:64px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}.rf-logo-th img{max-width:100%;max-height:100%;object-fit:contain}.rf-up{cursor:pointer}"
+    + ".rf-more{padding:10px 18px;color:var(--muted);font-size:12.5px}"
+    + ".rf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;padding:0 18px 14px}.rf-stats article{display:grid;gap:5px;padding:11px 13px;border:1px solid var(--line-2);border-radius:10px;background:var(--wash)}.rf-stats span{color:var(--muted);font-size:11.5px;font-weight:600}.rf-stats b{font-size:16px;font-weight:700;line-height:1.3}.rf-stats .rf-stat-w{grid-column:1/-1}.rf-stats .rf-stat-w b{font-size:13px;font-weight:600}"
+    + ".rf-bar .rf-search{flex:1 1 280px;max-width:420px}.rf-bar .rf-search input{width:100%}"
+    + ".rf-tblw{margin:0 18px 18px;border:1px solid var(--line-2);border-radius:10px;overflow:auto}.rf-tbl{border-collapse:separate;border-spacing:0}.rf-tbl th,.rf-tbl td{white-space:nowrap}.rf-tbl thead th{position:sticky;top:0;background:var(--wash);border-bottom:1px solid var(--line-2)}.rf-tbl tbody tr:last-child td{border-bottom:0}.rf-tbl tbody tr:hover td{background:var(--wash)}"
+    + ".rf-tbl .rf-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;font-weight:700}.rf-tbl .rf-r{text-align:right;font-variant-numeric:tabular-nums}.rf-tbl .rf-mut{color:var(--muted)}.rf-tbl td.rf-act{width:1%;text-align:right}.rf-tbl .ew-acts{min-width:0;justify-content:flex-end}";
+  function rfStyle() {
+    if (document.getElementById("rf-style")) return;
+    const s = document.createElement("style"); s.id = "rf-style"; s.textContent = RF_CSS + RF_UI_CSS; document.head.appendChild(s);
+  }
+  function rfEvents() { return ewList("raffleEvents"); }
+  function rfEntries() { return ewList("raffleEntries"); }
+  function rfPad(n) { return String(Math.max(0, Math.round(num(n)))).padStart(4, "0"); }
+  function rfIso(ts) { const w = wall(ts == null ? Date.now() : ts); return w.getFullYear() + "-" + String(w.getMonth() + 1).padStart(2, "0") + "-" + String(w.getDate()).padStart(2, "0"); }
+  function rfLong(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Number(m[3]) + " " + RF_MONTHS[Number(m[2]) - 1] + " " + m[1] : String(s || "").toUpperCase(); }
+  function rfShort(ts) { if (!ts) return ""; const w = wall(ts); return String(w.getDate()).padStart(2, "0") + "/" + String(w.getMonth() + 1).padStart(2, "0") + "/" + w.getFullYear(); }
+  /* a raffle only issues entries while it is Active: not paused, started, and not past its end date */
+  function rfState(ev) {
+    if (!ev) return "Ended";
+    if (ev.status === "Paused") return "Paused";
+    const t = rfIso();
+    if (ev.endDate && t > ev.endDate) return "Ended";
+    if (ev.startDate && t < ev.startDate) return "Scheduled";
+    return "Active";
+  }
+  function rfCount(ev, total) {
+    const min = num(ev.minSpend); total = num(total);
+    if (!(min > 0) || total < min) return 0;
+    if (ev.rule === "per-amount") { const n = Math.floor(total / min), cap = Math.max(0, Math.round(num(ev.maxPerBill))); return cap ? Math.min(n, cap) : n; }
+    return 1;
+  }
+  function rfNextNo(ev) {
+    let mx = Math.max(0, Math.round(num(ev.startNo) || 1) - 1);
+    rfEntries().forEach((x) => { if (x && x.eventRid === ev._rid && num(x.no) > mx) mx = num(x.no); });
+    return mx + 1;
+  }
+  /* a raffle belongs to one outlet. Its entries come only from that outlet's sales. */
+  function rfOutletOf(ev) { return (ev && ev.outlet) || OUTLETS[0] || ""; }
+  function rfHomeOutlet() { return state.outlet !== "All outlets" ? state.outlet : (OUTLETS[0] || ""); }
+  /* entry code: random, unique per raffle, no sequence anyone can guess. Letters and digits that are easy to read. */
+  function rfMakeCode(ev) {
+    const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    const used = new Set(rfEntries().filter((x) => x && x.eventRid === ev._rid && x.code).map((x) => x.code));
+    for (let tries = 0; tries < 50; tries++) {
+      const b = new Uint32Array(8); crypto.getRandomValues(b);
+      let c = ""; for (let i = 0; i < 8; i++) c += A[b[i] % A.length];
+      if (!used.has(c)) return c;
+    }
+    return String(Date.now()).slice(-8);
+  }
+  var rfMissing = (e) => !String(e.name || "").trim() || !String(e.idCard || "").trim() || !String(e.mobile || "").trim();
+  /* winner: the entry whose No. was drawn from the box (set by hand from the entries list) */
+  function rfWinnerRids(ev) { return ev ? (Array.isArray(ev.winnerRids) ? ev.winnerRids : (ev.winnerRid ? [ev.winnerRid] : [])) : []; }
+  function rfWinners(ev) { return rfWinnerRids(ev).map((r) => ewByRid("raffleEntries", r)).filter(Boolean); }
+  function rfWinnerText(ev) {
+    const ws = rfWinners(ev);
+    if (!ws.length) return "\u2014";
+    return ws.map((w) => "No. " + (w.code || rfPad(w.no)) + (String(w.name || "").trim() ? " \u00b7 " + esc(w.name) : " \u00b7 check the stub")).join("<br>");
+  }
+  var rfEvName = (e) => { const ev = ewByRid("raffleEvents", e.eventRid); return ev ? ev.name : "Raffle"; };
+  /* called when a bill becomes Completed (checkout, layaway paid, credit marked paid). Safe to call twice: one set of entries per bill and raffle. */
+  /* Two tills can print at the same moment and both pick the same next No., or both issue entries for one bill.
+     1) each entry has a fixed id (raffle + bill + slot), so the same entry made on two devices is ONE row after sync;
+     2) if two entries still end up with the same No., the older keeps it and the newer gets the next free number.
+     Every device applies the same rule, so they all end up with the same numbers. Returns true when something changed. */
+  function rfFixDupes() {
+    const by = {};
+    rfEntries().forEach((e) => { if (e && e.eventRid) (by[e.eventRid] = by[e.eventRid] || []).push(e); });
+    let changed = false;
+    Object.keys(by).forEach((r) => {
+      const list = by[r].slice().sort((a, b) => num(a._ts) - num(b._ts) || String(a._rid).localeCompare(String(b._rid)));
+      let mx = 0; list.forEach((e) => { mx = Math.max(mx, Math.round(num(e.no))); });
+      const used = new Set();
+      list.forEach((e) => { const n = Math.round(num(e.no)); if (n > 0 && !used.has(n)) { used.add(n); return; } e.no = ++mx; used.add(mx); changed = true; });
+    });
+    return changed;
+  }
+  function rfIssueForBill(bill, cust) {
+    if (!bill || bill.status !== "Completed") return 0;
+    rfFixDupes();
+    let made = 0;
+    rfEvents().forEach((ev) => {
+      if (!ev || !ev._rid || rfState(ev) !== "Active") return;
+      if (rfOutletOf(ev) !== (bill.outlet || OUTLETS[0] || "")) return;
+      if (rfEntries().some((x) => x && x.eventRid === ev._rid && x.billId === bill.id)) return;
+      const n = rfCount(ev, bill.total); if (!n) return;
+      const c = cust || customerByName(bill.customer);
+      for (let i = 0; i < n; i++) {
+        const rid = "RE~" + ev._rid + "~" + bill.id + "~" + (i + 1);
+        if (ewByRid("raffleEntries", rid)) continue;
+        const e = { _rid: rid, slot: i + 1, eventRid: ev._rid, code: rfMakeCode(ev), no: rfNextNo(ev), billId: bill.id, date: bill.date || Date.now(), amount: num(bill.total), outlet: bill.outlet || "", cashier: bill.cashier || "", name: c ? c.name || "" : "", idCard: c ? c.idCard || "" : "", mobile: c ? c.mobile || "" : "", status: "Valid", issuedBy: userName() };
+        cStamp(e); rfEntries().unshift(e); made++;
+      }
+    });
+    return made;
+  }
+  function rfVoidForBill(bill) {
+    let n = 0;
+    rfEntries().forEach((e) => { if (e && e.billId === bill.id && e.status !== "Void") { e.status = "Void"; e.voidNote = "Bill voided or refunded"; n++; } });
+    return n;
+  }
+  function rfCartHint(total) {
+    total = num(total); if (!(total > 0)) return "";
+    const out = [];
+    rfEvents().forEach((ev) => {
+      if (!ev || rfState(ev) !== "Active" || !(num(ev.minSpend) > 0)) return;
+      if (state.outlet !== "All outlets" && rfOutletOf(ev) !== state.outlet) return;
+      const n = rfCount(ev, total);
+      out.push(n > 0 ? `<b>${n} raffle ${n > 1 ? "entries" : "entry"}</b> once paid \u00b7 ${esc(ev.name)}` : `Spend ${esc(money(round2(num(ev.minSpend) - total)))} more for a raffle entry \u00b7 ${esc(ev.name)}`);
+    });
+    return out.length ? `<div class="rf-cart">${svgIcon("gift", 15)}<span>${out.slice(0, 2).join("<br>")}</span></div>` : "";
+  }
+  function rfReceiptBanner(b) {
+    const es = rfEntries().filter((e) => e && e.billId === b.id && e.status !== "Void");
+    if (!es.length) return "";
+    rfStyle();
+    const miss = es.some(rfMissing);
+    return `<section class="rf-bn no-print"><span class="rf-bn-i">${svgIcon("gift", 22)}</span><div><b>Raffle ${es.length > 1 ? "entries" : "entry"} issued</b><small>${es.slice().sort((x, y) => num(x.no) - num(y.no)).map((e) => esc(rfEvName(e)) + " \u00b7 No. " + rfPad(e.no)).join(" \u00b7 ")}</small></div><div class="rf-bn-b"><button type="button" class="btn btn-primary" data-ew="rf-print-bill" data-id="${esc(b.id)}">${svgIcon("print", 15)} Print coupon${es.length > 1 ? "s" : ""}</button></div></section>`;
+  }
+  /* ---- the coupon (same layout as the paper template: customer stub on the left, entry on the right) ---- */
+  function rfCoupon(ev, e) {
+    const x = (v) => esc(v == null ? "" : v);
+    const co = x((ev && ev.coName) || displayName());
+    const head = ev && ev.logo ? `<img class="rfc-logo" src="${esc(ev.logo)}" alt="" />${ev.logoName ? `<div class="rb">${co}</div>` : ""}` : `<div class="rb">${co}</div>`;
+    const no = e ? (e.code || rfPad(e.no)) : "";
+    const row = (label, val) => `<div class="rr"><span>${label}</span> ${x(val)}</div>`;
+    const note = ev && ev.note != null ? ev.note : RF_STUB;
+    return `<div class="rfc">
+      <div class="rh">${head}<div class="rt">RAFFLE COUPON</div><div class="rn">No. ${no || "&nbsp;"}</div></div>
+      ${row("NAME:", e && e.name)}
+      ${row("ID CARD NO:", e && e.idCard)}
+      ${row("MOBILE NO:", e && e.mobile)}
+      ${row("DATE:", e ? rfShort(e.date) : "")}
+      <div class="rp"><small>${ev && ev.announce ? "ANNOUNCEMENT: " + x(rfLong(ev.announce)) : "ANNOUNCEMENT:"}</small></div>
+      <div class="rf">${ev && ev.contact ? "Further info @ " + x(ev.contact) + "<br>" : ""}${x(note)}</div>
+      <div class="rc"></div>
+      <div class="rh"><div class="rb">${co}</div><div class="rt">RAFFLE COUPON - ENTRY</div><div class="rn">No. ${no || "&nbsp;"}</div></div>
+      ${row("NAME:", e && e.name)}
+      ${row("ID CARD NO:", e && e.idCard)}
+      ${row("MOBILE NO:", e && e.mobile)}
+      <div class="rv">${x(RF_PRIV)}</div>
+    </div>`;
+  }
+  function rfPrintDoc(items, title) {
+    if (!items.length) return toast("Nothing to print.", "warn");
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${RF_CSS}@page{size:80mm auto;margin:0}body{margin:0;background:#fff}.rfc{margin:0;break-inside:avoid}</style></head><body><main>${items.map((it) => rfCoupon(it[0], it[1])).join("")}</main><scr\x69pt>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script><\/body><\/html>`;
+    const w = window.open("", "_blank"); if (!w) return toast("Allow pop-ups to print the coupon.", "warn");
+    w.document.write(html); w.document.close();
+  }
+  /* ---- the raffle form ---- */
+  function rfDraft(ev) {
+    return { rid: ev ? ev._rid : "", name: ev ? ev.name : "", coName: ev ? ev.coName || "" : "", logo: ev ? ev.logo || "" : "", logoName: ev ? !!ev.logoName : false, announce: ev ? ev.announce || "" : "", contact: ev ? ev.contact || "" : "", minSpend: ev ? String(ev.minSpend) : "2000", rule: ev ? ev.rule || "per-bill" : "per-bill", maxPerBill: ev && num(ev.maxPerBill) > 0 ? String(ev.maxPerBill) : "", startNo: ev ? String(ev.startNo || 1) : "1", startDate: ev ? ev.startDate || "" : rfIso(), endDate: ev ? ev.endDate || "" : "", note: ev && ev.note != null ? ev.note : RF_STUB, error: "" };
+  }
+  function rfPreview(v) {
+    const ev = { name: v.name, coName: String(v.coName || "").trim() || "COMPANY NAME", logo: v.logo, logoName: v.logoName, announce: v.announce, contact: v.contact, note: v.note };
+    return `<div class="rf-prev">${rfCoupon(ev, { no: 0, code: "K7P4QX2M", name: "Sample Customer", idCard: "A1234567", mobile: "777 1234", date: Date.now() })}</div>`;
+  }
+  function rfSnap(v) { return JSON.stringify(v, (k, val) => (k === "error" ? undefined : val)); }
+  function rfDirty(m) { return !!(m && m.v && m.orig) && rfSnap(m.v) !== m.orig; }
+  function renderRfEdit(m) {
+    rfStyle();
+    if (!m.orig) m.orig = rfSnap(m.v);
+    const v = m.v, edit = !!v.rid, per = v.rule === "per-amount";
+    const body = `<div class="ew-form" data-ew-form>
+      <section class="ew-sec"><h3>Raffle details</h3><p>This is printed on every coupon.</p>
+        <label class="ew-f"><span>Raffle name</span><input data-rf="name" maxlength="60" placeholder="e.g. Grand Raffle 2027" value="${esc(v.name)}" /></label>
+        <label class="ew-f"><span>Announcement date</span><input data-rf="announce" type="date" value="${esc(v.announce)}" /></label>
+        <label class="ew-f"><span>Phone for further info (optional)</span><input data-rf="contact" type="tel" inputmode="numeric" maxlength="30" value="${esc(v.contact)}" /></label></section>
+      <section class="ew-sec"><h3>Who gets an entry?</h3><p>The entry is created automatically when a sale is paid and the bill total reaches the minimum.</p>
+        <label class="ew-f"><span>Minimum purchase (${esc(curCode())})</span><input data-rf="minSpend" type="number" min="1" step="any" placeholder="2000" value="${esc(v.minSpend)}" /></label>
+        <label class="ew-f"><span>Entries per bill</span><select data-rf="rule"><option value="per-bill" ${per ? "" : "selected"}>One entry for every bill that reaches the minimum</option><option value="per-amount" ${per ? "selected" : ""}>One entry for every full minimum spent (e.g. 6,000 = 3 entries)</option></select></label>
+        ${per ? `<label class="ew-f"><span>Most entries on one bill (optional)</span><input data-rf="maxPerBill" type="number" min="1" step="1" placeholder="No limit" value="${esc(v.maxPerBill)}" /></label>` : ""}
+        <label class="ew-f"><span>Starts</span><input data-rf="startDate" type="date" value="${esc(v.startDate)}" /></label>
+        <label class="ew-f"><span>Ends (optional)</span><input data-rf="endDate" type="date" value="${esc(v.endDate)}" /><small>Sales after this date no longer get an entry.</small></label></section>
+      <section class="ew-sec"><h3>Coupon design</h3><p>The company name is printed at the top. Add a logo if you have one and it takes the place of the name.</p>
+        <label class="ew-f"><span>Name shown at the top</span><input data-rf="coName" maxlength="60" placeholder="Leave blank to use your company name" value="${esc(v.coName)}" /></label>
+        <div class="ew-f"><span>Logo (optional)</span><div class="rf-logo-row"><div class="rf-logo-th">${v.logo ? `<img src="${esc(v.logo)}" alt="" />` : svgIcon("gift", 22)}</div><label class="btn btn-secondary rf-up">${svgIcon("upload", 15)} ${v.logo ? "Change logo" : "Upload logo"}<input type="file" accept="image/*" data-rf-logo hidden /></label>${v.logo ? `<button type="button" class="btn btn-secondary" data-ew="rf-logo-clear">Remove logo</button>` : ""}</div></div>
+        ${v.logo ? `<label class="ew-sw"><span><b>Also show the name under the logo</b><small>Turn this off if your logo already has the name in it.</small></span><input type="checkbox" data-rf="logoName" ${v.logoName ? "checked" : ""} /></label>` : ""}
+        <label class="ew-f"><span>Note on the stub</span><input data-rf="note" maxlength="120" value="${esc(v.note)}" /></label>
+        <div data-rf-prev>${rfPreview(v)}</div></section>
+      ${v.error ? `<p class="form-error" role="alert">${svgIcon("info", 15)} ${esc(v.error)}</p>` : ""}
+    </div>
+    ${m.askClose ? `<div class="modal-foot ew-foot"><span class="modal-hint">You have unsaved changes.</span><div class="ew-foot-b">${ewBtn("rf-save", edit ? "Save" : "Create raffle", "btn-primary")}${ewBtn("rf-discard", "Discard", "btn-secondary")}${ewBtn("rf-keep", "Keep editing", "btn-secondary")}</div></div>` : `<div class="modal-foot ew-foot"><div class="ew-foot-b">${v.error ? `<span class="form-error" role="alert">${esc(v.error)}</span>` : ""}${ewBtn("rf-save", edit ? "Save raffle" : "Create raffle", "btn-primary")}${ewBtn("rf-cancel", "Cancel", "btn-secondary")}</div></div>`}`;
+    return shell(edit ? "Edit raffle" : "New raffle", "RAFFLE", body, { wide: true });
+  }
+  function rfSave(m) {
+    if (!canEditRaffle()) return "Only the Super Admin or an admin account can change raffles.";
+    const v = m.v, name = String(v.name || "").trim();
+    if (!name) return "Give the raffle a name.";
+    if (!(num(v.minSpend) > 0)) return "Enter the minimum purchase (more than 0).";
+    if (v.startDate && v.endDate && v.endDate < v.startDate) return "The end date cannot be before the start date.";
+    if (rfEvents().some((x) => x && x._rid !== v.rid && String(x.name).toLowerCase() === name.toLowerCase())) return "A raffle with this name already exists.";
+    const data = { name, coName: String(v.coName || "").trim(), logo: v.logo || "", logoName: !!v.logo && !!v.logoName, announce: v.announce || "", contact: String(v.contact || "").trim(), minSpend: round2(num(v.minSpend)), rule: v.rule === "per-amount" ? "per-amount" : "per-bill", maxPerBill: v.rule === "per-amount" ? Math.max(0, Math.round(num(v.maxPerBill))) : 0, startNo: Math.max(1, Math.round(num(v.startNo)) || 1), startDate: v.startDate || "", endDate: v.endDate || "", note: String(v.note == null ? "" : v.note).trim() };
+    if (v.rid) {
+      const ev = ewByRid("raffleEvents", v.rid); if (!ev) return "This raffle was deleted on another device.";
+      Object.assign(ev, data); logActivity(`Raffle ${name} updated`, "blue", "raffles");
+    } else {
+      const ev = { ...data, outlet: rfHomeOutlet(), status: "Active", createdBy: userName(), createdAt: Date.now() }; cStamp(ev); rfEvents().unshift(ev);
+      logActivity(`Raffle ${name} created`, "blue", "raffles");
+    }
+    save();
+    return null;
+  }
+  function rfLoadLogo(file) {
+    const m = state.modal; if (!file || !m || m.type !== "rf-edit") return;
+    if (file.size > 3 * 1024 * 1024) return toast("Logo is too large. Use an image under 3 MB.", "warn");
+    const fr = new FileReader();
+    fr.onload = () => {
+      const src = String(fr.result), done = (u) => { if (state.modal === m) { m.v.logo = u; rootRender(); } };
+      if (file.type === "image/svg+xml") { if (src.length > 300000) return toast("This SVG is too large. Use one under 200 KB.", "warn"); return done(src); }
+      const img = new Image();
+      img.onload = () => { const k = Math.min(1, 480 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); done(c.toDataURL("image/png")); };
+      img.onerror = () => toast("That image could not be read.", "warn");
+      img.src = src;
+    };
+    fr.readAsDataURL(file);
+  }
+  /* ---- details of one entry (or all entries of one bill) ---- */
+  function rfFillOpen(rids, back) {
+    const es = rids.map((r) => ewByRid("raffleEntries", r)).filter(Boolean); if (!es.length) return;
+    const f = es[0];
+    state.modal = { type: "rf-fill", rids, back: back || null, name: f.name || "", idCard: f.idCard || "", mobile: f.mobile || "", error: "" };
+    rootRender();
+  }
+  function renderRfFill(m) {
+    rfStyle();
+    const es = m.rids.map((r) => ewByRid("raffleEntries", r)).filter(Boolean);
+    if (!es.length) return shell("Raffle entry", "RAFFLE", `<div class="empty-state">This entry no longer exists.</div>`);
+    const nos = es.slice().sort((a, b) => num(a.no) - num(b.no)).map((e) => "No. " + rfPad(e.no)).join(", ");
+    const body = `<div class="ew-form"><p class="ew-note">${esc(rfEvName(es[0]))} \u00b7 ${esc(nos)} \u00b7 Bill ${esc(es[0].billId || "")} \u00b7 ${esc(money(es[0].amount))}</p>
+      <label class="ew-f"><span>Name</span><input data-rfd="name" maxlength="80" value="${esc(m.name)}" autocomplete="off" /></label>
+      <label class="ew-f"><span>ID card no.</span><input data-rfd="idCard" maxlength="30" value="${esc(m.idCard)}" autocomplete="off" /></label>
+      <label class="ew-f"><span>Mobile no.</span><input data-rfd="mobile" type="tel" maxlength="30" value="${esc(m.mobile)}" autocomplete="off" /></label>
+      ${m.error ? `<p class="form-error" role="alert">${svgIcon("info", 15)} ${esc(m.error)}</p>` : ""}</div>
+      <div class="modal-foot ew-foot"><div class="ew-foot-b">${ewBtn("rf-fill-save", "Save details", "btn-primary")}${ewBtn("rf-fill-cancel", "Cancel", "btn-secondary")}</div></div>`;
+    return shell("Raffle entry details", "RAFFLE", body);
+  }
+  function rfFillSave(m) {
+    const name = String(m.name || "").trim(), idCard = String(m.idCard || "").trim(), mobile = String(m.mobile || "").trim();
+    const es = m.rids.map((r) => ewByRid("raffleEntries", r)).filter(Boolean);
+    es.forEach((e) => { e.name = name; e.idCard = idCard; e.mobile = mobile; });
+    /* a saved customer keeps the ID card / phone for next time */
+    const c = name ? customerByName(name) : null;
+    if (c) { let ch = false; if (idCard && !String(c.idCard || "").trim()) { c.idCard = idCard; ch = true; } if (mobile && !String(c.mobile || "").trim()) { c.mobile = mobile; ch = true; } if (ch) c.updatedAt = Date.now(); }
+    logActivity(`Raffle entry ${es.map((e) => rfPad(e.no)).join(", ")} details saved`, "blue", "raffles");
+    save();
+    state.modal = m.back || null; rootRender();
+    toast("Details saved.");
+  }
+  /* ---- pages ---- */
+  /* every entry shows a random code. Entries made before that get one once, unique within their raffle. */
+  function rfBackfillCodes() {
+    const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    const all = rfEntries(), usedBy = {};
+    all.forEach((x) => { if (x && x.code) (usedBy[x.eventRid] = usedBy[x.eventRid] || new Set()).add(x.code); });
+    let changed = false;
+    all.forEach((e) => {
+      if (!e || e.code || !e.eventRid) return;
+      const set = usedBy[e.eventRid] = usedBy[e.eventRid] || new Set();
+      let c = "";
+      do { const b = new Uint32Array(8); crypto.getRandomValues(b); c = ""; for (let i = 0; i < 8; i++) c += A[b[i] % A.length]; } while (set.has(c));
+      set.add(c); e.code = c; changed = true;
+    });
+    if (rfFixDupes()) changed = true;
+    if (changed) save();
+  }
+  function renderRaffles(meta) {
+    rfStyle();
+    rfBackfillCodes();
+    const ev0 = RF.open ? ewByRid("raffleEvents", RF.open) : null;
+    if (RF.open && !ev0) RF.open = "";
+    if (ev0) return renderRfEntries(meta, ev0);
+    const su = canEditRaffle();
+    const rows = rfEvents().filter(Boolean).filter((ev) => state.outlet === "All outlets" || rfOutletOf(ev) === state.outlet).slice().sort((a, b) => (b._ts || 0) - (a._ts || 0));
+    const head = su ? `<button type="button" class="btn btn-primary" data-ew="rf-new">${svgIcon("plus", 16)} New raffle</button>` : "";
+    const body = rows.length ? `<div class="table-scroll"><table class="ew-tbl ew-tbl-nocaps"><thead><tr><th>Raffle</th><th>Entry rule</th><th>Announcement</th><th>Entries</th><th>Winner</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((ev) => {
+      const n = rfEntries().filter((x) => x && x.eventRid === ev._rid && x.status !== "Void").length, st = rfState(ev);
+      const rule = ev.rule === "per-amount" ? `1 entry per ${esc(money(ev.minSpend))}${num(ev.maxPerBill) > 0 ? " (max " + Math.round(num(ev.maxPerBill)) + ")" : ""}` : `1 entry per bill of ${esc(money(ev.minSpend))}+`;
+      const items = [["rf-open", "Entries", "users"], ["rf-print-blank", "Print blank coupons", "print"]].concat(su ? [["rf-edit", "Edit", "edit"], ["rf-toggle", ev.status === "Paused" ? "Activate" : "Pause", ev.status === "Paused" ? "check" : "close"], ["rf-del", "Delete", "trash", "ew-danger"]] : []);
+      return `<tr><td><button type="button" class="rf-link" data-ew="rf-open" data-id="${esc(ev._rid)}"><b>${esc(ev.name)}</b></button></td><td>${rule}</td><td>${ev.announce ? esc(rfLong(ev.announce)) : "\u2014"}</td><td>${ewNum(n)}</td><td>${rfWinnerText(ev)}</td><td>${ewPill(st)}</td><td class="ew-acts">${ewMenu(ev._rid, items)}</td></tr>`;
+    }).join("")}</tbody></table></div>` : `<div class="ew-empty"><span class="ew-empty-i">${svgIcon("gift", 30)}</span><h3>No raffle yet</h3><p>${su ? "Create one and every sale that reaches the minimum gets a raffle entry automatically." : "Ask your Super Admin to create a raffle."}</p></div>`;
+    return `${pageHeading(meta, head)}<section class="card table-card ew-card"><div class="ew-card-h"><h2>Raffles</h2><p>An entry is issued automatically when a paid sale reaches the minimum purchase.</p></div>${body}</section>`;
+  }
+  function renderRfEntries(meta, ev) {
+    const su = canEditRaffle(), q = String(RF.q || "").toLowerCase().trim();
+    const all = rfEntries().filter((x) => x && x.eventRid === ev._rid).sort((a, b) => num(b.no) - num(a.no));
+    const valid = all.filter((e) => e.status !== "Void"), miss = valid.filter(rfMissing).length, voided = all.length - valid.length;
+    const rows = all.filter((e) => {
+      if (RF.f === "valid" && e.status === "Void") return false;
+      if (RF.f === "missing" && (e.status === "Void" || !rfMissing(e))) return false;
+      if (RF.f === "void" && e.status !== "Void") return false;
+      return !q || [e.code, rfPad(e.no), e.no, e.name, e.idCard, e.mobile, e.billId].some((x) => String(x == null ? "" : x).toLowerCase().includes(q));
+    });
+    const shown = rows.slice(0, 200);
+    const head = `<button type="button" class="btn btn-secondary" data-ew="rf-back">\u2190 All raffles</button>`;
+    const bar = `<div class="rf-bar"><label class="ew-f rf-search"><span>Search</span><input data-rf-q placeholder="Name, ID card, mobile, bill or No." value="${esc(RF.q)}" /></label><label class="ew-f"><span>Show</span><select data-rf-f><option value="all" ${RF.f === "all" ? "selected" : ""}>All entries</option><option value="valid" ${RF.f === "valid" ? "selected" : ""}>Valid only</option><option value="missing" ${RF.f === "missing" ? "selected" : ""}>Missing details</option><option value="void" ${RF.f === "void" ? "selected" : ""}>Voided</option></select></label><div class="rf-bar-b">${ewBtn("rf-export", svgIcon("download", 15) + " Export Excel", "btn-secondary", `data-id="${esc(ev._rid)}"`)}${ewBtn("rf-print-blank", svgIcon("print", 15) + " Blank coupons", "btn-secondary", `data-id="${esc(ev._rid)}"`)}</div></div>`;
+    const table = shown.length ? `<div class="rf-tblw table-scroll"><table class="ew-tbl ew-tbl-nocaps rf-tbl"><thead><tr><th>Coupon No.</th><th>Name</th><th>ID card no.</th><th>Mobile</th><th>Bill</th><th class="rf-r">Amount</th><th>Date</th><th>Outlet</th><th>Status</th><th></th></tr></thead><tbody>${shown.map((e) => {
+      const void_ = e.status === "Void", st = void_ ? "Void" : rfMissing(e) ? "Missing details" : "Valid";
+      const items = [["rf-fill", "Edit details", "edit"], ["rf-print", "Print coupon", "print"]].concat(su && !void_ ? [["rf-win", "Mark or unmark winner", "gift"]] : []).concat(su ? [["rf-void", void_ ? "Restore" : "Void entry", void_ ? "check" : "close", void_ ? "" : "ew-danger"]] : []);
+      const nm = (v) => String(v || "").trim() ? esc(v) : `<span class="rf-mut">\u2014</span>`;
+      return `<tr><td><span class="rf-code">${esc(e.code || rfPad(e.no))}</span></td><td>${nm(e.name)}</td><td>${nm(e.idCard)}</td><td>${nm(e.mobile)}</td><td>${esc(e.billId || "")}</td><td class="rf-r">${esc(money(e.amount))}</td><td>${esc(rfShort(e.date))}</td><td>${esc(e.outlet || "")}</td><td>${ewPill(st)}</td><td class="rf-act"><div class="ew-acts">${ewMenu(e._rid, items)}</div></td></tr>`;
+    }).join("")}</tbody></table></div>${rows.length > shown.length ? `<div class="rf-more">Showing the latest ${shown.length} of ${rows.length}. Use the search to find a specific entry.</div>` : ""}` : `<div class="ew-empty"><span class="ew-empty-i">${svgIcon("gift", 30)}</span><h3>${all.length ? "No entries match" : "No entries yet"}</h3><p>${all.length ? "Try a different search or filter." : "Entries appear here as soon as a paid sale reaches " + esc(money(ev.minSpend)) + "."}</p></div>`;
+    const stats = `<div class="rf-stats"><article><span>Valid entries</span><b>${ewNum(valid.length)}</b></article><article><span>Missing details</span><b>${ewNum(miss)}</b></article><article><span>Voided</span><b>${ewNum(voided)}</b></article><article><span>Status</span><b>${esc(rfState(ev))}</b></article>${rfWinners(ev).length ? `<article class="rf-stat-w"><span>Winners</span><b>${rfWinnerText(ev)}</b></article>` : ""}</div>`;
+    return `${pageHeading({ ...meta, title: ev.name, subtitle: ev.announce ? "Announcement " + rfLong(ev.announce) : "Raffle entries" }, head)}<section class="card table-card ew-card"><div class="ew-card-h"><h2>Entries</h2><p>Issued automatically from paid sales of ${esc(money(ev.minSpend))} or more${ev.rule === "per-amount" ? " (one entry per " + esc(money(ev.minSpend)) + ")" : ""}.</p></div>${stats}${bar}${table}</section>`;
+  }
+  function rfExport(ev) {
+    const all = rfEntries().filter((x) => x && x.eventRid === ev._rid).sort((a, b) => num(a.no) - num(b.no));
+    const sheet = {
+      name: "Entries",
+      columns: [["Coupon No", "text"], ["Name", "text"], ["ID Card No", "text"], ["Mobile", "text"], ["Bill", "text"], ["Amount", "money"], ["Date", "date"], ["Outlet", "text"], ["Cashier", "text"], ["Status", "text"]].map(([label, type]) => ({ label, type })),
+      rows: all.map((e) => [e.code || rfPad(e.no), e.name || "", e.idCard || "", e.mobile || "", e.billId || "", num(e.amount), e.date || null, e.outlet || "", e.cashier || "", e.status || "Valid"])
+    };
+    try { exportXlsx("raffle-" + String(ev.name).replace(/[^a-z0-9]+/gi, "-").toLowerCase() + "-entries", [sheet]); }
+    catch (err) {
+      const cell = (v) => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      const lines = [sheet.columns.map((c) => c.label).join(",")].concat(sheet.rows.map((r) => r.map((v, i) => cell(i === 6 && v ? rfShort(v) : v)).join(",")));
+      download("raffle-" + String(ev.name).replace(/[^a-z0-9]+/gi, "-").toLowerCase() + "-entries.csv", "text/csv;charset=utf-8", "\ufeff" + lines.join("\r\n"));
+    }
+  }
+
   /* ---------- Online orders ---------- */
   var OO_SUBS = ["Pending", "In Progress", "Finished"];
   function ooRows() {
@@ -10755,6 +11114,7 @@ ${body}`);
   /* ---------- events ---------- */
   function ewConfirm(c) {
     if (c.what === "lp-del") { const a = lpList(), i = a.findIndex((x) => x._rid === c.id); if (i >= 0) { logActivity(`Loyalty program ${a[i].name} deleted`, "red", "loyalty-programs"); a.splice(i, 1); save(); } }
+    if (c.what === "rf-del") { const ev = ewByRid("raffleEvents", c.id); if (ev) { const a = rfEntries(); for (let i = a.length - 1; i >= 0; i--) if (a[i] && a[i].eventRid === c.id) a.splice(i, 1); const b = rfEvents(), i2 = b.findIndex((x) => x._rid === c.id); if (i2 >= 0) { logActivity(`Raffle ${b[i2].name} deleted`, "red", "raffles"); b.splice(i2, 1); } if (RF.open === c.id) RF.open = ""; save(); } }
     if (c.what === "slot-del") { const a = ewList("orderSlots"), i = a.findIndex((x) => x._rid === c.id); if (i >= 0) { a.splice(i, 1); save(); } }
     rootRender();
   }
@@ -10776,6 +11136,26 @@ ${body}`);
       case "lp-toggle": { const p = ewByRid("loyaltyPrograms", id); if (!p) return; p.status = p.status === "Paused" ? "Active" : "Paused"; save(); rootRender(); return toast(p.status === "Paused" ? "Program paused. Customers stop earning points." : "Program active."); }
       case "lp-del": return openModal({ type: "confirm", title: "Delete this program?", message: "Customers keep the points they already have, but stop earning new ones.", confirmLabel: "Delete program", onConfirm: { kind: "ew", what: "lp-del", id } });
       case "lp-members": state.modal = { type: "lp-members", rid: id, q: "" }; return rootRender();
+      case "rf-new": if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can create a raffle.", "warn"); state.modal = { type: "rf-edit", v: rfDraft(null) }; return rootRender();
+      case "rf-edit": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can change raffles.", "warn"); const ev = ewByRid("raffleEvents", id); if (!ev) return; state.modal = { type: "rf-edit", v: rfDraft(ev) }; return rootRender(); }
+      case "rf-cancel": closeModal(); return rootRender();
+      case "rf-discard": closeModal(true); return rootRender();
+      case "rf-keep": if (m && m.type === "rf-edit") m.askClose = false; return rootRender();
+      case "rf-save": { if (!m || !m.v) return; const err = rfSave(m); if (err) { m.v.error = err; return rootRender(); } closeModal(true); rootRender(); return toast("Raffle saved."); }
+      case "rf-logo-clear": if (m && m.v) { m.v.logo = ""; m.v.logoName = false; rootRender(); } return;
+      case "rf-toggle": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can change raffles.", "warn"); const ev = ewByRid("raffleEvents", id); if (!ev) return; ev.status = ev.status === "Paused" ? "Active" : "Paused"; logActivity(`Raffle ${ev.name} ${ev.status === "Paused" ? "paused" : "activated"}`, "blue", "raffles"); save(); rootRender(); return toast(ev.status === "Paused" ? "Raffle paused. New sales will not get entries." : "Raffle active."); }
+      case "rf-del": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can delete a raffle.", "warn"); const ev = ewByRid("raffleEvents", id); if (!ev) return; const n = rfEntries().filter((x) => x && x.eventRid === id).length; return openModal({ type: "confirm", title: "Delete this raffle?", message: n ? `Its ${n} ${n === 1 ? "entry" : "entries"} will be deleted too. This cannot be undone.` : "This raffle will be removed.", confirmLabel: "Delete raffle", onConfirm: { kind: "ew", what: "rf-del", id } }); }
+      case "rf-open": RF.open = id; RF.q = ""; RF.f = "all"; return rootRender();
+      case "rf-back": RF.open = ""; return rootRender();
+      case "rf-fill": { if (el.dataset.bill) { const rids = rfEntries().filter((x) => x && x.billId === id && x.status !== "Void").map((x) => x._rid); return rfFillOpen(rids, m && m.type === "receipt" ? m : null); } return rfFillOpen([id], null); }
+      case "rf-fill-save": if (m && m.type === "rf-fill") rfFillSave(m); return;
+      case "rf-fill-cancel": if (m && m.type === "rf-fill") { state.modal = m.back || null; rootRender(); } return;
+      case "rf-print": { const e2 = ewByRid("raffleEntries", id); if (!e2) return; return rfPrintDoc([[ewByRid("raffleEvents", e2.eventRid), e2]], "Raffle coupon " + rfPad(e2.no)); }
+      case "rf-print-bill": { const es = rfEntries().filter((x) => x && x.billId === id && x.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((x) => [ewByRid("raffleEvents", x.eventRid), x]), "Raffle coupons " + id); }
+      case "rf-print-blank": { const ev = ewByRid("raffleEvents", id); if (!ev) return; return rfPrintDoc([[ev, null], [ev, null], [ev, null], [ev, null], [ev, null]], "Raffle coupons (blank)"); }
+      case "rf-win": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can set the winner.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2 || e2.status === "Void") return toast("Pick a valid entry.", "warn"); const ev = ewByRid("raffleEvents", e2.eventRid); if (!ev) return; const list = rfWinnerRids(ev).slice(); const at = list.indexOf(e2._rid); if (at >= 0) { list.splice(at, 1); ev.winnerRids = list; delete ev.winnerRid; save(); rootRender(); return toast("Winner removed."); } list.push(e2._rid); ev.winnerRids = list; delete ev.winnerRid; logActivity(`Raffle winner set: ${rfPad(e2.no)} · ${ev.name}`, "green", "raffles"); save(); rootRender(); return toast("Winner set: " + (e2.code || rfPad(e2.no)) + " (" + list.length + " of " + cap + ")"); }
+      case "rf-void": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can void an entry.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2) return; e2.status = e2.status === "Void" ? "Valid" : "Void"; e2.voidNote = e2.status === "Void" ? "Voided by " + userName() : ""; logActivity(`Raffle entry ${rfPad(e2.no)} ${e2.status === "Void" ? "voided" : "restored"}`, e2.status === "Void" ? "red" : "green", "raffles"); save(); rootRender(); return toast(e2.status === "Void" ? "Entry voided." : "Entry restored."); }
+      case "rf-export": { const ev = ewByRid("raffleEvents", id); if (ev) rfExport(ev); return; }
       case "oo-tab": EW.ooTab = id; return rootRender();
       case "oo-sub": EW.ooSub = id; return rootRender();
       case "oo-go": case "oo-back": { const x = (window.__ewOO || [])[Number(el.dataset.i)]; if (!x) return; const st = ooStage(x); ooSet(x, a === "oo-back" ? "In Progress" : st === "Pending" ? "In Progress" : "Finished"); rootRender(); return toast("Order " + x.id + " updated."); }
@@ -10807,6 +11187,16 @@ ${body}`);
       const h = app.querySelector("[data-lp-hint]"); if (h) h.textContent = lpHint(v);
       return;
     }
+    if (t.matches("[data-rf]") && state.modal && state.modal.type === "rf-edit") {
+      const v = state.modal.v, k = t.dataset.rf;
+      if (k === "contact") t.value = t.value.replace(/[^0-9+ -]/g, "");
+      v[k] = t.type === "checkbox" ? t.checked : t.value; v.error = "";
+      if (k === "rule") return rootRender();
+      const pv = app.querySelector("[data-rf-prev]"); if (pv) pv.innerHTML = rfPreview(v);
+      return;
+    }
+    if (t.matches("[data-rfd]") && state.modal && state.modal.type === "rf-fill") { state.modal[t.dataset.rfd] = t.value; return; }
+    if (t.matches("[data-rf-q]")) { RF.q = t.value; clearTimeout(ewInput.tm2); ewInput.tm2 = setTimeout(() => { const pos = t.selectionStart; rootRender(); const n = app.querySelector("[data-rf-q]"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }, 250); return; }
     if (t.matches("[data-an]")) { EW.an[t.dataset.an] = t.value; if (t.tagName === "SELECT" || t.type === "date") rootRender(); else { clearTimeout(ewInput.tm); ewInput.tm = setTimeout(() => { const pos = t.selectionStart; rootRender(); const n = app.querySelector('[data-an="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }, 350); } return; }
     if (t.matches("[data-ew-pw]") && state.modal && state.modal.type === "ew-pw") { state.modal[t.dataset.ewPw] = t.value; return; }
     if (t.matches("[data-ew-rn]") && state.modal && state.modal.type === "ew-rename") { state.modal.name = t.value; return; }
@@ -10817,6 +11207,8 @@ ${body}`);
   }
   function ewChange(e) {
     const t = e.target; if (!t || !t.matches) return;
+    if (t.matches("[data-rf-logo]") && state.modal && state.modal.type === "rf-edit") { const lf = t.files && t.files[0]; t.value = ""; rfLoadLogo(lf); return; }
+    if (t.matches("[data-rf-f]")) { RF.f = t.value; rootRender(); return; }
     if (t.matches("[data-ew-mem]") && state.modal && state.modal.type === "lp-members") {
       const p = ewByRid("loyaltyPrograms", state.modal.rid); if (!p) return; const c = (d().customers || []).find((x) => x && (x._rid === t.dataset.ewMem)); if (!c) return;
       p.members = (p.members || []).filter((x) => x !== c._rid); if (t.checked) p.members.push(c._rid); save(); return;
@@ -10925,6 +11317,8 @@ ${body}`);
         return renderInventoryAnalytics(meta);
       case "loyalty":
         return renderLoyalty(meta);
+      case "raffles":
+        return renderRaffles(meta);
       case "supply":
         return renderSupply(meta);
       case "soon":
@@ -11770,7 +12164,7 @@ ${body}`);
     const t = getTpl();
     if (b.note) t.terms = `Note: ${b.note}` + (t.terms ? "\n" + t.terms : "");
     requestAnimationFrame(dtFit);
-    const body = `<div id="doc-print" data-no="${esc(doc.no)}"><div class="dtp-wrap"><div class="dtp-scale">${docHtml("invoice", doc, t)}</div></div></div><div class="modal-foot no-print">${dtZoomUI()}${dtPaperSelect()}<button class="btn btn-secondary" type="button" data-dt-act="print">${svgIcon("print", 15)} Print</button><button class="btn btn-secondary" type="button" data-dt-act="download">${svgIcon("download", 15)} Download PDF</button><button class="btn btn-primary" type="button" data-action="close-modal">${m.fresh ? "New sale" : "Done"}</button></div>`;
+    const body = `${rfReceiptBanner(b)}<div id="doc-print" data-no="${esc(doc.no)}"><div class="dtp-wrap"><div class="dtp-scale">${docHtml("invoice", doc, t)}</div></div></div><div class="modal-foot no-print">${dtZoomUI()}${dtPaperSelect()}<button class="btn btn-secondary" type="button" data-dt-act="print">${svgIcon("print", 15)} Print</button><button class="btn btn-secondary" type="button" data-dt-act="download">${svgIcon("download", 15)} Download PDF</button><button class="btn btn-primary" type="button" data-action="close-modal">${m.fresh ? "New sale" : "Done"}</button></div>`;
     return shell(m.fresh ? "Sale complete" : "Receipt", m.fresh ? "SUCCESS" : "RECEIPT", body, { wide: true });
   }
   function renderOpenRegister(m) {
@@ -12409,6 +12803,10 @@ ${body}`);
         return renderEwRename(m);
       case "ew-pw":
         return renderEwPw(m);
+      case "rf-edit":
+        return renderRfEdit(m);
+      case "rf-fill":
+        return renderRfFill(m);
       case "lp-edit":
         return renderLpEdit(m);
       case "lp-members":
@@ -12676,6 +13074,7 @@ ${body}`);
   var RR_KEEP_FORMS = ["bulk-products", "bulk-update-products", "receive"], rrDropReceive = false;
   function rrFormValues(f) { const v = {}; new FormData(f).forEach((val, k) => { if (typeof val === "string") v[k] = val; }); f.querySelectorAll('input[type="password"]').forEach((i) => { delete v[i.name]; }); return v; }
   function rootRender() {
+    { const ab = document.getElementById("afboot"); if (ab) ab.remove(); }
     const keep = {};
     try {
       RR_KEEP_FORMS.forEach((n) => { const f = app.querySelector('form[data-form="' + n + '"]'); if (f) keep[n] = rrFormValues(f); });
@@ -12922,12 +13321,17 @@ ${body}`);
     save();
     toast(`${q.id} is back to Draft. You can finalize it again.`);
   }
-  var closeModal = () => {
+  var closeModalNow = () => {
     proofSideClose();
     if (state.modal && state.modal.type === "checkout") revertFinalizedQuote();
     state.restoreFocusSelector = state.modalReturnSelector;
     state.modalReturnSelector = null;
     state.modal = null;
+  };
+  var closeModal = (force) => {
+    const cm = state.modal;
+    if (!force && cm && cm.type === "rf-edit" && rfDirty(cm)) { cm.askClose = true; rootRender(); return; }
+    closeModalNow();
   };
   /* opening a drawer from a button on the page: add only the drawer, do not rebuild the whole page behind it.
      Rebuilding the page first froze the screen for a moment and the slide-in started late and looked like a jump. */
