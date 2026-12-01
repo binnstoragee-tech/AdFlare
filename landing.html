@@ -520,11 +520,13 @@
     var idx=n%6; var k=idx>=4?'4':String(idx);
     lines.push({el:p,k:k,sx:+m[1],sy:+m[2],cx:+m[3],cy:+m[4],px:0,py:0,vx:0,vy:0,tx:0,ty:0,px2:0,py2:0});
   });
-  var ptr=null,raf=0,over=null;
+  var ptr=null,raf=0,over=null,spinT=0,spin=0,touching=false,lastT=null;
   function frame(){
     raf=0;
     var r=box.getBoundingClientRect(), W=r.width, H=r.height; if(!W) return;
     var R=W*.3, MAX=W*.13, ux=600/W, uy=520/H, busy=false;
+    if(!touching) spinT*=.9; spin+=(spinT-spin)*.18; if(Math.abs(spin)<.0008&&!touching&&Math.abs(spinT)<.0008){spin=0;spinT=0} else busy=true;
+    var sc=Math.cos(spin), sn=Math.sin(spin), mx=r.left+W/2, my=r.top+H/2;
     // chips
     items.forEach(function(it){
       if(it.el.offsetParent===null) return;
@@ -536,6 +538,7 @@
         if(t<1){ var n=Math.min(1,t/.25); n=n*n*(3-2*n); var s=n*Math.pow(1-t,2)*2.2; if(s>1)s=1;
           tx=dx/d*MAX*s; ty=dy/d*MAX*s*.9; }
       }
+      if(spin){ var vx0=cx-mx, vy0=cy-my; tx+=vx0*sc-vy0*sn-vx0; ty+=vx0*sn+vy0*sc-vy0; }
       it.tx=tx; it.ty=ty;
       it.vx=(it.vx+(tx-it.x)*.11)*.78; it.vy=(it.vy+(ty-it.y)*.11)*.78;
       it.x+=it.vx; it.y+=it.vy;
@@ -565,6 +568,22 @@
     ptr={x:e.clientX,y:e.clientY}; var c=e.target.closest&&e.target.closest('.ai-c'); over=c||null; kick();
   });
   scene.addEventListener('pointerleave',function(e){ if(e.pointerType!=='mouse') return; ptr=null; over=null; kick() });
+  // phone: dragging a finger over the scene parts the chips, and swiping spins them around the orb (springs back on release). Page scrolling still works.
+  function tp(e){ var t=e.touches&&e.touches[0]; return t?{x:t.clientX,y:t.clientY}:null }
+  scene.addEventListener('touchstart',function(e){ var p=tp(e); if(!p) return; touching=true; ptr=p; lastT=p; over=null; kick() },{passive:true});
+  scene.addEventListener('touchmove',function(e){
+    var p=tp(e); if(!p) return;
+    if(lastT){
+      var r=box.getBoundingClientRect(), rx=p.x-(r.left+r.width/2), ry=p.y-(r.top+r.height/2), dx=p.x-lastT.x, dy=p.y-lastT.y;
+      var den=Math.max(rx*rx+ry*ry,Math.pow(r.width*.18,2));
+      spinT+=(rx*dy-ry*dx)/den*1.25;
+      if(spinT>.5)spinT=.5; else if(spinT<-.5)spinT=-.5;
+    }
+    ptr=p; lastT=p; kick();
+  },{passive:true});
+  function tEnd(){ touching=false; ptr=null; lastT=null; over=null; kick() }
+  scene.addEventListener('touchend',tEnd,{passive:true});
+  scene.addEventListener('touchcancel',tEnd,{passive:true});
 })();
 </script>
 <script>
