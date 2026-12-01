@@ -1517,7 +1517,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
 .heading-actions .btn svg{width:13px;height:13px;flex:0 0 auto}
 
 </style>
-<style id="row-edge-fix">.table-scroll th:last-child,.table-scroll td:last-child{padding-right:30px}.table-scroll td.row-actions,.table-scroll th.row-actions{width:72px;padding-right:30px}.ew-tbl th:last-child,.ew-tbl td:last-child{padding-right:34px}.rf-tbl td.rf-act{padding-right:34px}.ew-card-h{padding-left:20px;padding-right:20px}.table-scroll{scrollbar-width:thin}.table-card .table-toolbar{padding-left:16px;padding-right:16px}</style>
+<style id="row-edge-fix">.table-scroll th:last-child,.table-scroll td:last-child{padding-right:30px}.table-scroll td.row-actions,.table-scroll th.row-actions{width:72px;padding-right:30px}.ew-tbl th:last-child,.ew-tbl td:last-child{padding-right:34px}.rf-tbl td.rf-act{padding-right:34px}.ew-card-h{padding-left:20px;padding-right:20px}.table-scroll{scrollbar-width:thin}.table-card .table-toolbar{padding-left:16px;padding-right:16px}.rf-cart small.rf-cs{display:block;margin-top:2px;font-size:10.5px;font-weight:500;opacity:.85}.rf-cart>span b{font-size:1.08em}</style>
 </head>
   <body>
     <div id="afboot"><div><div class="ab-t">Ad<span>Flare</span> POS</div><div class="ab-bar"><i></i></div><div class="ab-s">Loading your dashboard...</div></div></div>
@@ -4116,7 +4116,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
           const custOpts = [row.customer, ...(d().customers || []).filter((c) => c && c.name && !c.deleted && c.status !== "Blocked" && (c.outlet || OUTLETS[0] || "") === (row.outlet || OUTLETS[0] || "")).map((c) => c.name)].filter((v, i, a) => v && a.indexOf(v) === i);
           list.push(A("edit-bill", "Edit bill", "edit", { prompt: [
             ...(placeholder && row.method !== "Credit" ? [{ name: "customer", label: "Customer", type: "select", options: custOpts, value: row.customer }] : []),
-            { name: "saleType", label: "Sale type", type: "select", options: ["Walk-in", "Online order"], value: row.channel === "Online" ? "Online order" : "Walk-in" },
+            { name: "saleType", label: "Sale type", type: "select", options: row.method === "Transfer" ? ["Online order"] : ["Walk-in", "Online order"], value: row.channel === "Online" || row.method === "Transfer" ? "Online order" : "Walk-in" },
             ...(fixed ? [] : [{ name: "method", label: "Payment method", type: "select", options: mopts, value: mopts.includes(row.method) ? row.method : "Cash" }]),
             { name: "payBank", label: "Bank / app (optional)", type: "text", value: row.payBank || "" },
             { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Transfer, Cheque)", type: "text", value: row.payRef || "" },
@@ -4234,8 +4234,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         return ok(img ? "Proof of payment saved." : "Proof of payment removed.");
       }
       case "edit-bill": {
-        const online = values.saleType === "Online order";
         const method = row.method === "Credit" || row.method === "Gift card" ? row.method : String(values.method || row.method);
+        const online = values.saleType === "Online order" || method === "Transfer";
         const bank = String(values.payBank || "").trim(), ref = String(values.payRef || "").trim();
         if (["Card", "Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
         if (ref && method !== "Card") {
@@ -4583,6 +4583,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const session = openSession();
     if (!session) return "The register is closed (it may have been closed from another device). Open the register before completing a sale.";
     if (!state.cart.length) return "The cart is empty.";
+    /* paying by Transfer is always an online order (no Walk-in) */
+    if (values.method === "Transfer") values.saleType = "Online order";
     /* checking out a quotation: the customer written on the quotation is always the customer of the bill */
     const qSrc = state.cartQuote ? (d().quotations || []).find((x) => x.id === state.cartQuote) : null;
     const qLocked = quoteRealCust(qSrc);
@@ -10716,8 +10718,15 @@ ${body}`);
       if (!ev || rfState(ev) !== "Active" || !(num(ev.minSpend) > 0)) return;
       if (state.outlet !== "All outlets" && rfOutletOf(ev) !== state.outlet) return;
       const n = rfCount(ev, total);
-      out.push(n > 0 ? `<b>${n} raffle ${n > 1 ? "entries" : "entry"}</b> once paid \u00b7 ${esc(ev.name)}` : `Spend ${esc(money(round2(num(ev.minSpend) - total)))} more for a raffle entry \u00b7 ${esc(ev.name)}`);
+      const min = num(ev.minSpend), per = ev.rule === "per-amount", cap = Math.max(0, Math.round(num(ev.maxPerBill)));
+      let sub = "";
+      if (n > 0 && per) {
+        if (cap && n >= cap) sub = `1 entry for every ${esc(money(min))} \u00b7 highest is ${cap} entries per bill`;
+        else sub = `1 entry for every ${esc(money(min))} \u00b7 spend ${esc(money(round2((n + 1) * min - total)))} more for ${n + 1} entries`;
+      } else if (n > 0) sub = `1 entry per bill of ${esc(money(min))} or more`;
+      out.push(n > 0 ? `<b>${n} raffle ${n > 1 ? "entries" : "entry"}</b> once paid \u00b7 ${esc(ev.name)}${sub ? `<small class="rf-cs">${sub}</small>` : ""}` : `Spend ${esc(money(round2(min - total)))} more for a raffle entry \u00b7 ${esc(ev.name)}`);
     });
+    if (out.length) rfStyle();
     return out.length ? `<div class="rf-cart">${svgIcon("gift", 15)}<span>${out.slice(0, 2).join("<br>")}</span></div>` : "";
   }
   function rfReceiptBanner(b) {
@@ -10729,7 +10738,7 @@ ${body}`);
   }
   /* ---- the coupon (same layout as the paper template: customer stub on the left, entry on the right) ---- */
   /* part: "cust" = the customer's copy, "drop" = the copy for the raffle box. When printing they are two separate slips (no cutting by hand). No part = both on one coupon (form preview). */
-  function rfCoupon(ev, e, part) {
+  function rfCoupon(ev, e, part, noLogo) {
     const x = (v) => esc(v == null ? "" : v);
     const co = x((ev && ev.coName) || displayName());
     const head = ev && ev.logo ? `<img class="rfc-logo" ${num(ev.logoSize) > 0 ? `style="width:${Math.min(100, Math.max(10, num(ev.logoSize)))}%;max-width:100%;max-height:none"` : ""} src="${esc(ev.logo)}" alt="" />${ev.logoName ? `<div class="rb">${co}</div>` : ""}` : `<div class="rb">${co}</div>`;
@@ -10748,8 +10757,10 @@ ${body}`);
       ${row("ID CARD NO:", e && e.idCard)}
       ${row("MOBILE NO:", e && e.mobile)}
       <div class="rv">${x(RF_PRIV)}</div>`;
+    /* printed with the receipt: the logo sits at the top of the receipt, so the customer copy shows only the company name */
+    if (part === "cust" && noLogo) return `<div class="rfc">${cust("RAFFLE COUPON - CUSTOMER COPY").replace(head, () => `<div class="rb">${co}</div>`)}</div>`;
     if (part === "cust") return `<div class="rfc">${cust("RAFFLE COUPON - CUSTOMER COPY")}</div>`;
-    if (part === "drop") return `<div class="rfc">${drop(head, "RAFFLE COUPON - ENTRY")}</div>`;
+    if (part === "drop") return `<div class="rfc">${drop(head, "RAFFLE COUPON - ENTRY")}<div style="margin-top:2.5mm;text-align:center;font-size:6.5pt;letter-spacing:.4px;color:#444"><div style="width:12mm;border-top:.25mm solid #999;margin:0 auto 1.2mm"></div>AFPOS by AdFlare</div></div>`;
     return `<div class="rfc">${cust("RAFFLE COUPON")}
       <div class="rc"></div>
       ${drop(`<div class="rb">${co}</div>`, "RAFFLE COUPON - ENTRY")}
@@ -10757,11 +10768,12 @@ ${body}`);
   }
   /* 80mm shop receipt (the till slip): printed first, the raffle coupon(s) come right after it on the next slip */
   var SLIP_CSS = ".slip{box-sizing:border-box;width:80mm;margin:0 auto;padding:5mm 5mm 6mm;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:9pt;line-height:1.35;break-after:page;break-inside:avoid}.slip .c{text-align:center}.slip h1{font-size:12pt;margin:0 0 1mm;text-align:center;letter-spacing:.3px}.slip .m{display:flex;justify-content:space-between;gap:6px}.slip hr{border:0;border-top:1px dashed #000;margin:2mm 0}.slip .it{margin:1mm 0}.slip .it b{font-weight:600}.slip .tot{font-size:11pt;font-weight:700}.slip .f{margin-top:3mm;text-align:center;font-size:8pt}.slip .pw{margin-top:2.5mm;text-align:center;font-size:6.5pt;letter-spacing:.4px;color:#444}.slip .pw::before{content:\"\";display:block;width:12mm;border-top:.25mm solid #999;margin:0 auto 1.2mm}";
-  function slipHtml(b) {
+  function slipHtml(b, ev) {
+    const logo = ev && ev.logo ? `<div class="c" style="margin-bottom:2mm"><img src="${esc(ev.logo)}" alt="" style="width:${num(ev.logoSize) > 0 ? Math.min(100, Math.max(10, num(ev.logoSize))) : 40}%;max-width:100%;height:auto" /></div>` : "";
     const x = (v) => esc(v == null ? "" : v), mm = (a, c) => `<div class="m"><span>${a}</span><span>${c}</span></div>`;
     const lines = (b.lines || []).map((l) => { const q = num(l.qty), pr = num(l.price); return `<div class="it"><b>${x(l.name)}</b><div class="m"><span>${q} x ${x(money(pr))}</span><span>${x(money(round2(q * pr)))}</span></div></div>`; }).join("");
     const disc = num(b.discount), fee = num(b.serviceFee), tax = num(b.tax);
-    return `<div class="slip"><h1>${x(displayName())}</h1>${(b.outlet || OUTLETS[0]) ? `<div class="c">${x(b.outlet || OUTLETS[0])}</div>` : ""}<hr>
+    return `<div class="slip">${logo}<h1>${x(displayName())}</h1>${(b.outlet || OUTLETS[0]) ? `<div class="c">${x(b.outlet || OUTLETS[0])}</div>` : ""}<hr>
       ${mm("Receipt no.", x(b.id))}${mm("Date", x(dtDate(b.date)))}${b.cashier ? mm("Issued by", x(b.cashier)) : ""}${b.customer ? mm("Customer", x(b.customer)) : ""}<hr>
       ${lines}<hr>
       ${mm("Subtotal", x(money(b.subtotal ?? b.total)))}${disc > 0 ? mm("Discount", "-" + x(money(disc))) : ""}${fee > 0 ? mm("Service fee", x(money(fee))) : ""}${tax > 0 ? mm(x(b.taxLabel || "Tax"), x(money(tax))) : ""}
@@ -10775,10 +10787,10 @@ ${body}`);
     const cap = (t) => `<div class="cap">${t}</div>`;
     const codeOf = (e) => (e ? (e.code || rfPad(e.no)) : "");
     const slips = pre
-      ? cap("Slip 1 \u00b7 Receipt + customer copy") + `<div class="combo">${pre}${items.map((it) => `<div class="tear"></div>` + rfCoupon(it[0], it[1], "cust")).join("")}</div>`
+      ? cap("Slip 1 \u00b7 Receipt + customer copy") + `<div class="combo">${pre}${items.map((it) => rfCoupon(it[0], it[1], "cust", true)).join("")}<div class="tear"></div></div>`
         + items.map((it, n) => cap(`Slip ${n + 2} \u00b7 Drop in box ${codeOf(it[1])}`) + rfCoupon(it[0], it[1], "drop")).join("")
       : items.map((it) => cap("Customer copy " + codeOf(it[1])) + rfCoupon(it[0], it[1], "cust") + cap("Drop in box " + codeOf(it[1])) + rfCoupon(it[0], it[1], "drop")).join("");
-    const css = "@page{size:80mm auto;margin:0}body{margin:0;background:#fff}.rfc{margin:0;break-inside:avoid;break-after:page}.combo{break-after:page}.combo .slip,.combo .rfc{break-after:auto}.combo .slip{padding-bottom:2mm}.combo .tear{width:80mm;margin:0 auto;border-top:.3mm dashed #000;height:0}.combo .rfc{padding-top:3mm}.cap,.bar{display:none}main>:last-child{break-after:auto}"
+    const css = "@page{size:80mm auto;margin:0}body{margin:0;background:#fff}.rfc{margin:0;break-inside:avoid;break-after:page}.combo{break-after:page}.combo .slip,.combo .rfc{break-after:auto}.combo .slip{padding-bottom:2mm}.combo .tear{width:80mm;margin:3mm auto 0;border-top:.3mm dashed #000;height:0}.combo .slip + .rfc{padding-top:9mm}.combo .rfc{padding-top:3mm}.cap,.bar{display:none}main>:last-child{break-after:auto}"
       + "@media screen{body{background:#e6e8ec;padding:0 12px 28px;font-family:Arial,Helvetica,sans-serif}.bar{display:flex;position:sticky;top:0;z-index:5;align-items:center;justify-content:center;gap:10px;padding:10px;margin:0 -12px 14px;background:#fff;border-bottom:1px solid #d5d8de}.bar button{height:34px;padding:0 16px;border:1px solid #cfd3da;border-radius:8px;background:#fff;font:600 13px Arial,sans-serif;cursor:pointer}.bar button.p{background:#e8213c;border-color:#e8213c;color:#fff}"
       + "main{display:flex;flex-direction:column;align-items:center;gap:6px}.cap{display:block;width:80mm;max-width:100%;margin-top:14px;font:700 10px Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#6b7280}.combo,.rfc,.slip{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.16)}.combo .slip,.combo .rfc{box-shadow:none}.rfc,.combo{margin:0 auto}}";
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${RF_CSS}${SLIP_CSS}${css}</style></head><body><div class="bar"><button class="p" onclick="window.print()">Print</button><button onclick="window.close()">Close</button></div><main>${slips}</main><scr\x69pt>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script><\/body><\/html>`;
@@ -11189,7 +11201,7 @@ ${body}`);
       case "rf-fill-save": if (m && m.type === "rf-fill") rfFillSave(m); return;
       case "rf-fill-cancel": if (m && m.type === "rf-fill") { state.modal = m.back || null; rootRender(); } return;
       case "rf-print": { const e2 = ewByRid("raffleEntries", id); if (!e2) return; return rfPrintDoc([[ewByRid("raffleEvents", e2.eventRid), e2]], "Raffle coupon " + rfPad(e2.no)); }
-      case "slip-print": { const bl = state.data.bills.find((y) => y.id === id); if (!bl) return; const es = rfEntries().filter((y) => y && y.billId === id && y.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((y) => [ewByRid("raffleEvents", y.eventRid), y]), "Receipt " + id, slipHtml(bl)); }
+      case "slip-print": { const bl = state.data.bills.find((y) => y.id === id); if (!bl) return; const es = rfEntries().filter((y) => y && y.billId === id && y.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((y) => [ewByRid("raffleEvents", y.eventRid), y]), "Receipt " + id, slipHtml(bl, es.length ? ewByRid("raffleEvents", es[0].eventRid) : null)); }
       case "rf-print-bill": { const es = rfEntries().filter((x) => x && x.billId === id && x.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((x) => [ewByRid("raffleEvents", x.eventRid), x]), "Raffle coupons " + id); }
       case "rf-print-blank": { const ev = ewByRid("raffleEvents", id); if (!ev) return; return rfPrintDoc([[ev, null], [ev, null], [ev, null], [ev, null], [ev, null]], "Raffle coupons (blank)"); }
       case "rf-win": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can set the winner.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2 || e2.status === "Void") return toast("Pick a valid entry.", "warn"); const ev = ewByRid("raffleEvents", e2.eventRid); if (!ev) return; const list = rfWinnerRids(ev).slice(); const at = list.indexOf(e2._rid); if (at >= 0) { list.splice(at, 1); ev.winnerRids = list; delete ev.winnerRid; save(); rootRender(); return toast("Winner removed."); } list.push(e2._rid); ev.winnerRids = list; delete ev.winnerRid; logActivity(`Raffle winner set: ${rfPad(e2.no)} · ${ev.name}`, "green", "raffles"); save(); rootRender(); return toast("Winner set: " + (e2.code || rfPad(e2.no)) + " (" + list.length + " of " + cap + ")"); }
@@ -12187,7 +12199,7 @@ ${body}`);
       <div data-method-section="Online" ${sel === "Online" ? "" : "hidden"}><label class="form-field"><span>Platform</span><input name="onlineApp" value="${esc(m.values?.onlineApp || "")}" placeholder="e.g. BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Payment reference no. <i>*</i></span><input name="onlineRef" class="${m.errField === "onlineRef" ? "is-invalid" : ""}" value="${esc(m.values?.onlineRef || "")}" /></label></div>
       <div data-method-section="Cheque" ${sel === "Cheque" ? "" : "hidden"}><label class="form-field"><span>Cheque number <i>*</i></span><input name="chequeNo" class="${m.errField === "chequeNo" ? "is-invalid" : ""}" value="${esc(m.values?.chequeNo || "")}" /></label><label class="form-field"><span>Bank <i>*</i></span><input name="chequeBank" class="${m.errField === "chequeBank" ? "is-invalid" : ""}" value="${esc(m.values?.chequeBank || "")}" /></label><label class="form-field"><span>Cheque date (optional)</span><input name="chequeDate" type="date" value="${esc(m.values?.chequeDate || "")}" /></label></div>
       <div data-proof-wrap ${["Transfer", "Online", "Cheque"].includes(sel) ? "" : "hidden"}>${photoFieldHtml("proof", "Proof of payment *", m.values?.proof || "", m.values?.proofHd || "", true, m.errField === "proof")}</div>
-      <label class="form-field"><span>Sale type</span><select name="saleType"><option value="Walk-in" ${(m.values?.saleType ?? (cartIsOnline() ? "Online order" : "Walk-in")) === "Walk-in" ? "selected" : ""}>Walk-in</option><option value="Online order" ${(m.values?.saleType ?? (cartIsOnline() ? "Online order" : "Walk-in")) === "Online order" ? "selected" : ""}>Online order</option></select></label><label class="form-field"><span>${coQLocked ? "Customer (from quotation " + esc(state.cartQuote) + ")" : "Customer name (required for online orders and layaway)"}</span><div class="pf-ta"><input name="customerName" type="text" class="${m.errField === "customerName" ? "is-invalid" : ""}" data-combo="co-cust" autocomplete="off" ${coQLocked ? "readonly" : ""} value="${esc(m.values?.customerName ?? (state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST ? state.cartCustomer : ""))}" placeholder="Enter customer name" /></div></label>
+      <label class="form-field" data-st-wrap><span>Sale type</span><select name="saleType" ${sel === "Transfer" ? "disabled" : ""}>${(() => { const stCur = sel === "Transfer" ? "Online order" : (m.values?.saleType ?? (cartIsOnline() ? "Online order" : "Walk-in")); return ['Walk-in', 'Online order'].map((o) => `<option value="${o}" ${stCur === o ? "selected" : ""}>${o}</option>`).join(""); })()}</select></label><label class="form-field"><span>${coQLocked ? "Customer (from quotation " + esc(state.cartQuote) + ")" : "Customer name (required for online orders and layaway)"}</span><div class="pf-ta"><input name="customerName" type="text" class="${m.errField === "customerName" ? "is-invalid" : ""}" data-combo="co-cust" autocomplete="off" ${coQLocked ? "readonly" : ""} value="${esc(m.values?.customerName ?? (state.cartCustomer !== "Walk-in customer" && state.cartCustomer !== ONLINE_CUST ? state.cartCustomer : ""))}" placeholder="Enter customer name" /></div></label>
       <label class="form-field"><span>Note (optional)</span><input name="note" value="${esc(m.values?.note || "")}" placeholder="Add a note to the receipt" /></label>
       <label class="co-layaway"><input type="checkbox" name="layaway" value="1" data-layaway ${m.values?.layaway === "1" ? "checked" : ""} /><span><b>Hold as layaway</b><small>Set these items aside for the customer named above. Nothing is paid now; collect the payment later from Bill history. Counted in Inventory › Layaway count.</small></span></label>${errorBox(m)}${m.stockWarn && m.stockMsg && m.error !== m.stockMsg ? `<p class="form-error" role="note">${svgIcon("info", 15)} ${esc(m.stockMsg)}</p>` : ""}${m.stockWarn ? `<button type="button" class="btn btn-secondary btn-wide" data-action="stock-continue">Continue anyway</button>` : ""}
       <div class="modal-foot"><button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary"><span class="co-lbl-sale">Complete sale \xB7 ${money(t.total)}</span><span class="co-lbl-lay">Hold as layaway \xB7 ${money(t.total)}</span></button></div></form>`);
@@ -14203,6 +14215,12 @@ ${body}`);
         el.hidden = el.dataset.methodSection !== t.value;
       });
       app.querySelectorAll("[data-proof-wrap]").forEach((el) => { el.hidden = !["Transfer", "Online", "Cheque"].includes(t.value); });
+      /* Transfer = online order automatically: the Sale type field is shown but locked on Online order */
+      const stSel = app.querySelector('.modal-card select[name="saleType"]');
+      if (stSel) {
+        stSel.disabled = t.value === "Transfer";
+        if (t.value === "Transfer") stSel.value = "Online order";
+      }
       if (state.modal) state.modal.error = null;
       app.querySelector(".form-error")?.remove();
     }
