@@ -1416,6 +1416,34 @@ html[data-mode="dark"] .inv-days.d-warn{color:#e8b25a}html[data-mode="dark"] .in
 .ew-forbid{display:grid;justify-items:center;text-align:center;gap:10px;padding:56px 24px}.ew-forbid h2{margin:4px 0 0;font-size:22px}.ew-forbid p{margin:0;max-width:440px;color:var(--muted)}.ew-forbid small{color:var(--quiet);margin-top:6px;letter-spacing:.03em}
 .ew-forbid-i{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 10%,var(--paper));color:var(--brand)}.ew-forbid-b{display:flex;gap:8px;margin-top:8px}
 </style>
+<style id="rf-bar-css">
+/* raffle entries toolbar: one tidy compact line */
+@media(min-width:861px){
+  .card .rf-bar{flex-wrap:nowrap;gap:8px;align-items:flex-end}
+  .card .rf-bar .ew-f{min-width:0;gap:4px;font-size:11px}
+  .card .rf-bar .ew-f input,.card .rf-bar .ew-f select{height:34px;font-size:12.5px;padding:0 10px;border-radius:8px}
+  .card .rf-bar .rf-search{flex:1 1 200px;max-width:360px;min-width:140px}
+  .card .rf-bar label:not(.rf-search){flex:0 0 150px}
+  .card .rf-bar .rf-bar-b{flex:none;flex-wrap:nowrap;gap:6px;margin-left:auto}
+  .card .rf-bar .rf-bar-b .btn{height:34px;min-height:0;padding:0 11px;font-size:12px;gap:6px;white-space:nowrap}
+}
+</style>
+<style id="fit-tables-css">
+/* tables fit the screen: columns size to their content, no forced min-width; wrap only if it still does not fit */
+@media(min-width:641px){
+  .table-scroll table.fixed-cols,.table-scroll table.cx-table{min-width:0!important;width:100%;table-layout:auto}
+  .table-scroll table.fixed-cols col,.table-scroll table.cx-table col{width:auto!important}
+  .table-scroll table.fixed-cols th,.table-scroll table.fixed-cols td,.table-scroll table.cx-table th,.table-scroll table.cx-table td{white-space:nowrap;overflow:visible;text-overflow:clip;padding-left:8px;padding-right:8px}
+  table.ew-tbl{width:100%;table-layout:auto}
+  table.ew-tbl th,table.ew-tbl td{padding-left:8px;padding-right:8px}
+  .table-scroll table.fit-wrap td,table.ew-tbl.fit-wrap td{white-space:normal;overflow-wrap:break-word}
+  .table-scroll table.fit-wrap td.row-actions,.table-scroll table.fit-wrap td:last-child,table.ew-tbl.fit-wrap td:last-child{white-space:nowrap}
+  table.ew-tbl.fit-wrap th{white-space:normal}
+}
+</style>
+
+
+
 <style id="cx-detail-css">
 /* ===== Customer detail page (Batch 2) ===== */
 .modal-backdrop.drawer .modal-card.modal-wide:has(.cxd){width:min(960px,calc(100vw / var(--uz,1)))}
@@ -10292,7 +10320,7 @@ ${body}`);
         <td class="cx-num" data-label="Outstanding"><span class="cx-stack"><b class="${owes ? "cx-owes" : ""}">${money(row.outstanding)}</b><small>Limit ${money(cxLimit(row))}</small></span></td>
         <td class="cx-num" data-label="Total Spent">${money(spent)}</td>
         <td class="cx-num" data-label="Loyalty">${num(row.loyalty)}</td>
-        <td class="row-actions cx-actions"><div class="cx-act"><button class="btn btn-secondary cx-detail" type="button" data-action="detail" data-key="customers" data-index="${index}">Details</button></div></td></tr>`;
+        <td class="row-actions cx-actions"><div class="cx-act"><button class="icon-btn row-menu cx-detail" type="button" data-action="detail" data-key="customers" data-index="${index}" aria-label="Open ${esc(row.name || 'customer')}" title="Details">${svgIcon("dots", 18)}</button></div></td></tr>`;
     }).join("");
     const empty = total ? "No customers match these filters." : "No customers yet. Tap New to add your first customer.";
     return `<section class="card table-card cx-card${menuOn ? " cx-menu-open" : ""}" id="table-card">
@@ -10787,6 +10815,7 @@ ${body}`);
       for (let i = 0; i < n; i++) {
         const rid = "RE~" + ev._rid + "~" + bill.id + "~" + (i + 1);
         if (ewByRid("raffleEntries", rid)) continue;
+        if (Array.isArray(ev.skipRids) && ev.skipRids.indexOf(rid) >= 0) continue;
         const e = { _rid: rid, slot: i + 1, eventRid: ev._rid, code: rfMakeCode(ev), no: rfNextNo(ev), billId: bill.id, date: bill.date || Date.now(), amount: num(bill.total), outlet: bill.outlet || "", cashier: bill.cashier || "", name: c ? c.name || "" : "", idCard: c ? c.idCard || "" : "", mobile: c ? c.mobile || "" : "", status: "Valid", issuedBy: userName() };
         cStamp(e); rfEntries().unshift(e); made++;
       }
@@ -11041,7 +11070,7 @@ ${body}`);
     const bar = `<div class="rf-bar"><label class="ew-f rf-search"><span>Search</span><input data-rf-q placeholder="Name, ID card, mobile, bill or No." value="${esc(RF.q)}" /></label><label class="ew-f"><span>Show</span><select data-rf-f><option value="all" ${RF.f === "all" ? "selected" : ""}>All entries</option><option value="valid" ${RF.f === "valid" ? "selected" : ""}>Valid only</option><option value="missing" ${RF.f === "missing" ? "selected" : ""}>Missing details</option><option value="void" ${RF.f === "void" ? "selected" : ""}>Voided</option></select></label><div class="rf-bar-b">${ewBtn("rf-export", svgIcon("download", 15) + " Export Excel", "btn-secondary", `data-id="${esc(ev._rid)}"`)}${ewBtn("rf-print-blank", svgIcon("print", 15) + " Blank coupons", "btn-secondary", `data-id="${esc(ev._rid)}"`)}</div></div>`;
     const table = shown.length ? `<div class="rf-tblw table-scroll"><table class="ew-tbl ew-tbl-nocaps rf-tbl"><thead><tr><th>Coupon No.</th><th>Name</th><th>ID card no.</th><th>Mobile</th><th>Bill</th><th class="rf-r">Amount</th><th>Date</th><th>Outlet</th><th>Status</th><th></th></tr></thead><tbody>${shown.map((e) => {
       const void_ = e.status === "Void", st = void_ ? "Void" : rfMissing(e) ? "Missing details" : "Valid";
-      const items = [["rf-fill", "Edit details", "edit"], ["rf-print", "Print coupon", "print"]].concat(su && !void_ ? [["rf-win", "Mark or unmark winner", "gift"]] : []).concat(su ? [["rf-void", void_ ? "Restore" : "Void entry", void_ ? "check" : "close", void_ ? "" : "ew-danger"]] : []);
+      const items = [["rf-fill", "Edit details", "edit"], ["rf-print", "Print coupon", "print"]].concat(su && !void_ ? [["rf-win", "Mark or unmark winner", "gift"]] : []).concat(su ? [["rf-void", void_ ? "Restore" : "Void entry", void_ ? "check" : "close", void_ ? "" : "ew-danger"], ["rf-entry-del", "Delete entry", "trash", "ew-danger"]] : []);
       const nm = (v) => String(v || "").trim() ? esc(v) : `<span class="rf-mut">\u2014</span>`;
       return `<tr><td><span class="rf-code">${esc(e.code || rfPad(e.no))}</span></td><td>${nm(e.name)}</td><td>${nm(e.idCard)}</td><td>${nm(e.mobile)}</td><td>${esc(e.billId || "")}</td><td class="rf-r">${esc(money(e.amount))}</td><td>${esc(rfShort(e.date))}</td><td>${esc(e.outlet || "")}</td><td>${ewPill(st)}</td><td class="rf-act"><div class="ew-acts">${ewMenu(e._rid, items)}</div></td></tr>`;
     }).join("")}</tbody></table></div>${rows.length > shown.length ? `<div class="rf-more">Showing the latest ${shown.length} of ${rows.length}. Use the search to find a specific entry.</div>` : ""}` : `<div class="ew-empty"><span class="ew-empty-i">${svgIcon("gift", 30)}</span><h3>${all.length ? "No entries match" : "No entries yet"}</h3><p>${all.length ? "Try a different search or filter." : "Entries appear here as soon as a paid sale reaches " + esc(money(ev.minSpend)) + "."}</p></div>`;
@@ -11257,6 +11286,7 @@ ${body}`);
   function ewConfirm(c) {
     if (c.what === "lp-del") { const a = lpList(), i = a.findIndex((x) => x._rid === c.id); if (i >= 0) { logActivity(`Loyalty program ${a[i].name} deleted`, "red", "loyalty-programs"); a.splice(i, 1); save(); } }
     if (c.what === "rf-del") { const ev = ewByRid("raffleEvents", c.id); if (ev) { const a = rfEntries(); for (let i = a.length - 1; i >= 0; i--) if (a[i] && a[i].eventRid === c.id) a.splice(i, 1); const b = rfEvents(), i2 = b.findIndex((x) => x._rid === c.id); if (i2 >= 0) { logActivity(`Raffle ${b[i2].name} deleted`, "red", "raffles"); b.splice(i2, 1); } if (RF.open === c.id) RF.open = ""; save(); } }
+    if (c.what === "rf-entry-del") { const a = rfEntries(), i = a.findIndex((x) => x && x._rid === c.id); if (i >= 0) { const e = a[i], ev = ewByRid("raffleEvents", e.eventRid); if (ev) { ev.skipRids = (Array.isArray(ev.skipRids) ? ev.skipRids : []).concat(e._rid); const w = rfWinnerRids(ev).filter((r) => r !== e._rid); if (w.length !== rfWinnerRids(ev).length) { ev.winnerRids = w; delete ev.winnerRid; } } logActivity(`Raffle entry ${e.code || rfPad(e.no)} deleted`, "red", "raffles"); a.splice(i, 1); save(); toast("Entry deleted."); } }
     if (c.what === "slot-del") { const a = ewList("orderSlots"), i = a.findIndex((x) => x._rid === c.id); if (i >= 0) { a.splice(i, 1); save(); } }
     rootRender();
   }
@@ -11307,6 +11337,7 @@ ${body}`);
       case "rf-print-bill": { const bl0 = state.data.bills.find((y) => y.id === id); if (bl0 && bl0.status === "Completed" && rfIssueForBill(bl0, customerByName(bl0.customer))) { try { save(); } catch (e) {} } const es = rfEntries().filter((x) => x && x.billId === id && x.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((x) => [ewByRid("raffleEvents", x.eventRid), x]), "Raffle coupons " + id); }
       case "rf-print-blank": { const ev = ewByRid("raffleEvents", id); if (!ev) return; return rfPrintDoc([[ev, null], [ev, null], [ev, null], [ev, null], [ev, null]], "Raffle coupons (blank)"); }
       case "rf-win": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can set the winner.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2 || e2.status === "Void") return toast("Pick a valid entry.", "warn"); const ev = ewByRid("raffleEvents", e2.eventRid); if (!ev) return; const list = rfWinnerRids(ev).slice(); const at = list.indexOf(e2._rid); if (at >= 0) { list.splice(at, 1); ev.winnerRids = list; delete ev.winnerRid; save(); rootRender(); return toast("Winner removed."); } list.push(e2._rid); ev.winnerRids = list; delete ev.winnerRid; logActivity(`Raffle winner set: ${rfPad(e2.no)} · ${ev.name}`, "green", "raffles"); save(); rootRender(); return toast("Winner set: " + (e2.code || rfPad(e2.no)) + " (" + list.length + " of " + cap + ")"); }
+      case "rf-entry-del": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can delete an entry.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2) return; return openModal({ type: "confirm", title: "Delete this entry?", message: `Coupon ${e2.code || rfPad(e2.no)} (bill ${e2.billId || "-"}) will be deleted for good and will not be issued again for this bill. This cannot be undone.`, confirmLabel: "Delete entry", onConfirm: { kind: "ew", what: "rf-entry-del", id } }); }
       case "rf-void": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can void an entry.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2) return; e2.status = e2.status === "Void" ? "Valid" : "Void"; e2.voidNote = e2.status === "Void" ? "Voided by " + userName() : ""; logActivity(`Raffle entry ${rfPad(e2.no)} ${e2.status === "Void" ? "voided" : "restored"}`, e2.status === "Void" ? "red" : "green", "raffles"); save(); rootRender(); return toast(e2.status === "Void" ? "Entry voided." : "Entry restored."); }
       case "rf-export": { const ev = ewByRid("raffleEvents", id); if (ev) rfExport(ev); return; }
       case "oo-tab": EW.ooTab = id; return rootRender();
@@ -15374,6 +15405,21 @@ ${body}`);
   var t=null;
   new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;scan()},30)}).observe(document.body,{childList:true,subtree:true});
   scan();
+})();
+</script>
+<script id="fit-tables-js">
+(function(){
+  function fit(){
+    if(innerWidth<=640)return;
+    document.querySelectorAll('table.fixed-cols,table.cx-table,table.ew-tbl').forEach(function(t){
+      var w=t.parentElement;if(!w)return;
+      t.classList.remove('fit-wrap');
+      if(t.offsetWidth>w.clientWidth+1)t.classList.add('fit-wrap');
+    });
+  }
+  var q;function sched(){clearTimeout(q);q=setTimeout(fit,60);}
+  new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+  addEventListener('resize',sched);sched();
 })();
 </script>
 </body>
