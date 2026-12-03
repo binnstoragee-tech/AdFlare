@@ -12,6 +12,11 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>AFPOS - Dashboard</title>
     <link rel="icon" type="image/png" href="img/af-icon-48.png?v=2">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="img/af-icon-180.png?v=2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AFPOS">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://gcvokgpzeaszbkiyidzr.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap" /></noscript>
     <style>
@@ -180,7 +185,8 @@ tr.row-click{cursor:pointer}tr.row-click:hover td{background:var(--dm-bg-fafbfc,
 
 .cart-discount{display:flex;align-items:flex-end;gap:7px;margin:10px 15px 0}.cart-discount label{flex:1;display:grid;gap:4px;font-size:8px;font-weight:650;color:var(--dm-fg-656a75,#656a75)}
 .cart-discount input,.cart-discount select{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper,#fff);font-size:9px;width:100%}.cart-discount select{width:64px}
-.aud-card{padding:14px}.aud-card .aud-empty{text-align:center;padding:26px 0 18px}.aud-bar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.aud-bar input{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:10px;min-width:200px}.aud-live{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:9px;font-weight:650;color:#16a34a}.aud-live i{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:audPulse 1.6s infinite}@keyframes audPulse{50%{opacity:.35}}.aud-scroll{overflow:auto}.aud-table{width:100%;border-collapse:collapse;font-size:10px}.aud-table th{text-align:left;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#8a8f9a;padding:8px;border-bottom:1px solid var(--line)}.aud-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.aud-table small{color:#737886}.aud-det{max-width:320px;color:#4b5060;font-size:9.5px}.aud-det s{color:#a0a3ac}.aud-menu{justify-content:flex-end}.aud-scroll.menu-open{overflow:visible}.aud-menu .pop-more{width:200px}.aud-menu .pop-more button{white-space:nowrap}.aud-full{padding:4px 0 8px}.aud-full h3{margin:16px 0 6px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#737886)}.aud-kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}.aud-kv>span{color:var(--muted,#737886);font-weight:650;word-break:break-word}.aud-kv>div{word-break:break-word;white-space:pre-wrap;color:var(--ink)}.aud-kv s{color:#a0a3ac}
+.aud-card{padding:14px}.aud-card .aud-empty{text-align:center;padding:26px 0 18px}.aud-bar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}@media(min-width:760px){.aud-bar{flex-wrap:nowrap}.aud-bar input[data-aud-search]{flex:1 1 140px;min-width:100px}.aud-bar .aud-keep{flex:0 0 auto}}.aud-bar input{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:10px;min-width:200px}.aud-live{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:9px;font-weight:650;color:#16a34a}.aud-live i{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:audPulse 1.6s infinite}@keyframes audPulse{50%{opacity:.35}}.aud-scroll{overflow:auto}.aud-table{width:100%;border-collapse:collapse;font-size:10px}.aud-table th{text-align:left;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#8a8f9a;padding:8px;border-bottom:1px solid var(--line)}.aud-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.aud-table small{color:#737886}.aud-det{max-width:320px;min-width:0;overflow-wrap:anywhere;color:#4b5060;font-size:9.5px}.aud-table td.aud-dc{white-space:nowrap;width:1%}.aud-det s{color:#a0a3ac}.aud-menu{justify-content:flex-end}.aud-scroll.menu-open{overflow:visible}.aud-menu .pop-more{width:200px}.aud-menu .pop-more button{white-space:nowrap}.aud-full{padding:4px 0 8px}.aud-full h3{margin:16px 0 6px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#737886)}.aud-kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}.aud-kv>span{color:var(--muted,#737886);font-weight:650;word-break:break-word}.aud-kv>div{word-break:break-word;white-space:pre-wrap;color:var(--ink)}.aud-kv s{color:#a0a3ac}
+.aud-keep{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff6e0;color:#8a5a00;border:1px solid #f3d48a;font-size:12px;font-weight:600;white-space:nowrap}.aud-del{display:inline-flex;flex-direction:row;align-items:baseline;gap:5px;padding:2px 8px;border-radius:999px;background:#fff6e0;color:#8a5a00;border:1px solid #f3d48a;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.4}.aud-del small{font-weight:600;color:inherit;opacity:.8;font-size:11px}.aud-del small:before{content:"·";margin-right:5px}.aud-del.soon{background:#fdecec;color:#b42318;border-color:#f5b8b3}.aud-table td.aud-dc{text-align:right;vertical-align:top}.aud-table th.aud-dc{text-align:right}
 .cart-fxrow.one{grid-template-columns:1fr}.cart-fxrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 15px 0}.cart-fxrow label{display:grid;gap:4px;font-size:8px;font-weight:650;color:var(--dm-fg-656a75,#656a75)}.cart-fxrow select{height:32px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper,#fff);font-size:9px;width:100%}.cart-fxinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 15px 0;padding:7px 9px;border-radius:7px;background:#f6f7f9;font-size:9px}.cart-fxinfo label{display:flex;align-items:center;gap:5px}.cart-fxinfo input{width:64px;height:26px;padding:0 6px;border:1px solid var(--line);border-radius:6px;font-size:9px}
 .cart-redeem{display:flex;align-items:center;gap:7px;margin:9px 15px 0;font-size:9px;color:var(--dm-fg-464a54,#464a54)}
 .modal-wide{width:min(620px,100%)}
@@ -693,7 +699,24 @@ html:has(.pt-tour.is-on) .flare-sugg.is-closed .flare-sugg-btn{position:static;w
 @media(prefers-reduced-motion:reduce){.detail-tab-panel.slide-next>*,.detail-tab-panel.slide-prev>*{animation:none}}
     
 .outlet-menu .outlet-opt{display:grid;gap:1px;text-align:left}.outlet-menu .outlet-opt b{font-weight:700}.outlet-menu .outlet-opt small{color:#9a9ea7;font-size:.82em;font-weight:500}
-    </style>
+    
+/* ---- profile menu: Settings / Upgrade / Get help / Learn more ---- */
+.pop-profile{width:264px;padding:6px}.pop-profile .pop-user{padding:10px 8px}.pop-profile .pop-user small{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-profile>.pp-item{width:100%;display:flex;align-items:center;gap:11px;padding:9px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pop-profile>.pp-item:hover,.pop-profile>.pp-item:focus-visible{background:var(--wash);outline:0}
+.pp-item svg{flex:none;color:var(--muted)}.pp-item span{display:grid;min-width:0}.pp-item b{font-size:11px;font-weight:650}.pp-item small{margin-top:1px;color:var(--muted);font-size:9.5px;font-weight:500}.pp-item small.pp-warn{color:#c2410c;font-weight:650}
+.pp-sep{height:1px;margin:5px 4px;background:var(--line-2)}
+.mh{gap:16px}.mh-sec{display:grid;gap:8px}.mh-sec h3{margin:0;font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mh-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.mh-row:hover{border-color:var(--brand);background:var(--wash)}.mh-row>svg:first-child{flex:none;color:var(--brand)}.mh-row>svg:last-child{flex:none;margin-left:auto;color:var(--quiet)}
+.mh-row span{display:grid;gap:2px;min-width:0}.mh-row b{font-size:12px;font-weight:700}.mh-row small{color:var(--muted);font-size:10.5px;line-height:1.35}
+.mh-lab{margin:4px 0 0;font-size:10.5px;color:var(--muted);font-weight:650}.mh-chips{display:flex;flex-wrap:wrap;gap:7px}
+.mh-chip{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-2);font:inherit;font-size:11px;font-weight:600;cursor:pointer}button.mh-chip:hover{border-color:var(--brand);color:var(--brand)}.mh-chip.ml-lock{cursor:default;background:var(--wash);color:var(--muted)}
+.ml-card{display:grid;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}.ml-kv{display:flex;justify-content:space-between;gap:14px;padding:10px 12px;border-bottom:1px solid var(--line-2);font-size:11.5px}.ml-kv:last-child{border-bottom:0}.ml-kv span{color:var(--muted)}.ml-kv b{text-align:right;font-weight:650}
+.ml-use{display:grid;gap:6px}.ml-use>div{display:flex;justify-content:space-between;font-size:11.5px}.ml-use span{color:var(--muted)}.ml-use b{font-weight:700}.ml-use em{font-style:normal;color:var(--muted);font-weight:500}
+.ml-use i{display:block;height:7px;border-radius:99px;background:var(--line-2);overflow:hidden}.ml-use u{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .4s}.ml-use i.full u{background:#c2410c}
+.ml-line{margin:0;color:var(--ink-2);font-size:12px;line-height:1.55}.ml-up{justify-self:start;margin-top:4px}
+</style>
   <style>
 .u-card{padding:18px;margin-bottom:14px}.u-card h2{margin:0 0 10px;font-size:15px}.u-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.u-card-head h2{margin:0}.u-card-head .btn{min-width:112px;justify-content:center}.u-hint{margin:0 0 12px;color:var(--muted);font-size:13px}
 .u-drawer.u-grid{grid-template-columns:1fr}.u-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.u-pw{display:flex;gap:8px}.u-pw input{flex:1;min-width:0}
@@ -1378,7 +1401,9 @@ html[data-mode="dark"] .inv-days.d-warn{color:#e8b25a}html[data-mode="dark"] .in
 .ew-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px}.ew-kpi{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;gap:4px}.ew-kpi span{color:var(--muted);font-size:12px}.ew-kpi b{font-size:18px}
 .ew-h{margin:18px 0 8px;font-size:14px}.ew-h2{margin:18px 0 10px;font-size:19px}.ew-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(12px,1fr);align-items:end;gap:6px;height:200px;border-bottom:1px solid var(--line);padding:8px 4px 0;overflow-x:auto;background:linear-gradient(to bottom,transparent calc(25% - 1px),var(--line) calc(25% - 1px) 25%,transparent 25%,transparent calc(50% - 1px),var(--line) calc(50% - 1px) 50%,transparent 50%,transparent calc(75% - 1px),var(--line) calc(75% - 1px) 75%,transparent 75%) 0 0/100% calc(100% - 18px) no-repeat}.ew-bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}.ew-bars i{width:min(100%,26px);background:var(--brand);border-radius:4px 4px 0 0;display:block;min-height:2px}.ew-bars i.zero{background:var(--line);height:2px!important}.ew-bars em{font-style:normal;font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}.ew-bars span{font-size:9.5px;color:var(--muted);height:14px;line-height:14px;white-space:nowrap}
 .ew-health{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0 10px}.ew-health i{display:block;height:100%}.ew-health-k{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted)}.ew-health-k span{display:inline-flex;align-items:center;gap:6px}.ew-health-k b{color:var(--ink)}.ew-health-k u{width:8px;height:8px;border-radius:50%;display:inline-block;text-decoration:none}
-.ew-bar{position:relative;height:18px;background:var(--wash);border-radius:5px;min-width:90px}.ew-bar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--brand) 55%,var(--paper));border-radius:5px}.ew-bar span{position:relative;font-size:11px;padding-left:7px;line-height:18px}
+.ew-bar{position:relative;height:18px;background:var(--wash);border-radius:5px;min-width:90px}.ew-bar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--brand) 55%,var(--paper));border-radius:5px}.ew-green .ew-bar i,.ew-bar-stock i{background:color-mix(in srgb,#16a34a 62%,var(--paper))}
+.ew-green .ew-bars i:not(.zero){background:#16a34a}.ew-green .ew-bars em{color:#15803d}
+.ew-bar span{position:relative;font-size:11px;padding-left:7px;line-height:18px}
 .ew-hero{position:relative;overflow:hidden;border-radius:16px;padding:28px 30px;background:linear-gradient(120deg,var(--brand-dark,var(--brand)),var(--brand));color:#fff;margin-bottom:6px}.ew-hero h2{margin:12px 0 6px;font-size:30px}.ew-hero p{margin:0;max-width:540px;opacity:.92}.ew-hero-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:4px 12px}.ew-hero-i{position:absolute;right:34px;top:50%;transform:translateY(-50%);opacity:.18}
 .ew-supgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.ew-sup{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}.ew-sup-h{display:flex;gap:12px;align-items:center}.ew-sup-h h3{margin:0;font-size:16px}.ew-sup-h small{color:var(--muted)}
 .ew-sup-av{width:52px;height:52px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}.ew-sup-d{margin:0;color:var(--ink-2);font-size:12.5px}.ew-sup-l{margin:0;color:var(--muted);font-size:12.5px;display:flex;gap:7px;align-items:center}.ew-wide{width:100%;justify-content:center;margin-top:4px}
@@ -1518,6 +1543,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
 
 </style>
 <style id="row-edge-fix">.table-scroll th:last-child,.table-scroll td:last-child{padding-right:30px}.table-scroll td.row-actions,.table-scroll th.row-actions{width:72px;padding-right:30px}.ew-tbl th:last-child,.ew-tbl td:last-child{padding-right:34px}.rf-tbl td.rf-act{padding-right:34px}.ew-card-h{padding-left:20px;padding-right:20px}.table-scroll{scrollbar-width:thin}.table-card .table-toolbar{padding-left:16px;padding-right:16px}.rf-cart small.rf-cs{display:block;margin-top:2px;font-size:10.5px;font-weight:500;opacity:.85}.rf-cart>span b{font-size:1.08em}</style>
+  <script src="pwa.js" defer></script>
 </head>
   <body>
     <div id="afboot"><div><div class="ab-t">Ad<span>Flare</span> POS</div><div class="ab-bar"><i></i></div><div class="ab-s">Loading your dashboard...</div></div></div>
@@ -1680,7 +1706,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     suppliers: { title: "Suppliers", subtitle: "Supplier directory and purchasing contacts.", dataKey: "suppliers", action: "Add supplier", columns: [["name", "Supplier"], ["contact", "Contact"], ["email", "Email"], ["openOrders", "Open POs"], ["leadTime", "Lead time"], ["status", "Status"]], fields: [["name", "Supplier name", "text", true], ["contact", "Contact name", "text", false], ["email", "Email", "email", false], ["phone", "Phone", "tel", false], ["leadTime", "Lead time (days)", "number", false]] },
     "purchase-orders": { title: "Purchase orders", subtitle: "Create purchase requests and receive inventory.", dataKey: "purchaseOrders", action: "Create purchase order", columns: [["id", "PO number"], ["supplier", "Supplier"], ["createdAt", "Created"], ["expectedAt", "Expected"], ["items", "Items"], ["total", "Total"], ["status", "Status"]], fields: [["supplier", "Supplier", "text", true], ["expectedAt", "Expected date", "date", false], ["items", "Line items", "number", true], ["total", "Estimated total", "number", true]] },
     "landed-costs": { title: "Landed costs", subtitle: "Review freight and duty costs for received goods.", dataKey: "landedCosts", action: "Add landed cost", columns: [["purchaseOrder", "Purchase order"], ["supplier", "Supplier"], ["freight", "Freight"], ["duties", "Duties"], ["other", "Other"], ["total", "Total"], ["date", "Date"]], fields: [["purchaseOrder", "Purchase order", "text", true], ["freight", "Freight", "number", true], ["duties", "Duties", "number", false], ["other", "Other costs", "number", false]] },
-    "online-orders": { title: "Online orders", subtitle: "Orders from your online store: pending, in progress and finished.", type: "onlineorders" },
+    "online-orders": { title: "Online orders", subtitle: "Coming soon", type: "soon", soonText: "Orders from your online store (pending, in progress and finished) will show up here once your store is connected." },
     "order-products": { title: "Order products", subtitle: "Coming soon", type: "soon", soonText: "See which products sell best online once your store is connected." },
     expenses: { title: "Expenses", subtitle: "Record operating costs and review spend.", dataKey: "expenses", action: "New expense", columns: [["date", "Date"], ["category", "Category"], ["description", "Description"], ["payee", "Payee"], ["method", "Payment"], ["amount", "Amount"], ["status", "Status"]], fields: [["date", "Date", "date", true], ["category", "Category", "text", true], ["description", "Description", "text", true], ["payee", "Payee", "text", false], ["amount", "Amount (MVR)", "number", true], ["method", "Payment method", "text", false]] },
     "expense-categories": { title: "Expense categories", subtitle: "Group and review operating expenses.", dataKey: "expenseCategories", action: "Add category", columns: [["name", "Category"], ["budget", "Monthly budget"], ["monthToDate", "Month to date"], ["variance", "Variance"], ["status", "Status"]], fields: [["name", "Category name", "text", true], ["budget", "Monthly budget (MVR)", "number", false]] },
@@ -1698,7 +1724,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     raffles: { title: "Raffles", subtitle: "Raffle coupons issued automatically on qualifying sales.", type: "raffles" },
     "loyalty-programs": { title: "Loyalty programs", subtitle: "Points customers earn on every purchase and spend at the register.", type: "loyalty" },
     supply: { title: "Supply", subtitle: "Supplier catalogues and quick reorders.", type: "supply" },
-    activity: { title: "Activity history", subtitle: "Everything your team adds, changes and deletes, live. Restore anything removed by mistake.", type: "activity" },
+    activity: { title: "Activity history", subtitle: "Everything your team adds, changes and deletes, live. Restore anything removed by mistake. History is kept for 30 days.", type: "activity" },
     users: { title: "Users & Outlets", subtitle: "Create admin accounts for your outlets and choose the outlet each one can access.", type: "users" },
     admin: { title: "Admin settings", subtitle: "Choose a settings area to configure in the future live phase.", type: "admin" },
     "settings-general": { title: "General settings", subtitle: "Store details and operating defaults.", type: "settings", key: "general" },
@@ -2612,14 +2638,24 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     if (AUD.list.length > 600) AUD.list.length = 600;
     return !quiet && state.view === "activity";
   }
+  /* Activity history is kept for 30 days. Older entries are cleared automatically (the records themselves are never touched). */
+  var AUD_KEEP_DAYS = 30;
+  async function audPurgeOld() {
+    try {
+      if (!isSuperUser() || !cloud.ctx) return;
+      const cut = new Date(Date.now() - AUD_KEEP_DAYS * 86400000).toISOString();
+      await cSb().from("pos_rows").update({ deleted: true }).eq("company_id", cloud.ctx.company_id).eq("coll", "auditLog").eq("deleted", false).lt("updated_at", cut);
+    } catch (e) {}
+  }
   async function audLoad() {
     if (AUD.loading || !cloud.ctx) return;
     AUD.loading = true; AUD.err = "";
     try {
       const r = await cSb().from("pos_rows").select("rid,data,updated_at").eq("company_id", cloud.ctx.company_id).eq("coll", "auditLog").eq("deleted", false).order("updated_at", { ascending: false }).limit(400);
       if (r.error) throw r.error;
-      AUD.list = (r.data || []).map((x) => Object.assign({}, x.data, { rid: x.rid })).sort((a, b) => b.ts - a.ts);
+      AUD.list = (r.data || []).map((x) => Object.assign({}, x.data, { rid: x.rid })).filter((x) => num(x.ts) >= Date.now() - AUD_KEEP_DAYS * 86400000).sort((a, b) => b.ts - a.ts);
       AUD.loaded = true;
+      audPurgeOld();
     } catch (e) { AUD.err = "Could not load the history. Check your connection."; AUD.loaded = true; }
     AUD.loading = false;
     if (state.view === "activity") rootRender();
@@ -2707,18 +2743,24 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       rootRender();
     } catch (x) { toast("Could not restore. Try again.", "warn"); }
   }
+  /* per entry: when it will be deleted (30 days after it was made); amber, and red in the last 2 days */
+  function audDelChip(e) {
+    const del = num(e.ts) + AUD_KEEP_DAYS * 86400000, left = Math.ceil((del - Date.now()) / 86400000);
+    const dd = typeof dtDate === "function" ? dtDate(del) : new Date(del).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    return `<span class="aud-del${left <= 2 ? " soon" : ""}" title="This entry is deleted automatically on ${esc(dd)}">${left <= 0 ? "Today" : left === 1 ? "1 day" : left + " days"}</span>`;
+  }
   function renderActivity(meta) {
     if (!isSuperUser()) return `${pageHeading(meta, "")}<section class="card u-card"><p class="u-empty">Only the Super Admin can see the activity history.</p></section>`;
     if (!AUD.loaded && !AUD.loading) setTimeout(audLoad, 0);
     const q = AUD.q.toLowerCase();
     const rows = AUD.list.filter((e) => (AUD.filter === "all" || e.action === AUD.filter) && (AUD.feat === "all" || e.coll === AUD.feat) && (!q || [e.by, e.label, e.coll, AUD_NAMES[e.coll]].some((x) => String(x || "").toLowerCase().indexOf(q) >= 0)));
     const pill = (a) => `<span class="status-pill ${a === "deleted" ? "status-bad" : a === "created" ? "status-good" : a === "restored" ? "status-neutral" : "status-warn"}">${esc(a)}</span>`;
-    const body = !AUD.loaded ? '<p class="u-empty aud-empty">Loading…</p>' : rows.length ? `<div class="aud-scroll${String(state.popover || "").indexOf("aud:") === 0 ? " menu-open" : ""}"><table class="aud-table"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Details</th><th></th></tr></thead><tbody>${rows.map((e) => `<tr><td>${esc(fmtDate(e.ts))}</td><td><b>${esc(e.by || "")}</b></td><td>${pill(e.restored ? "restored" : e.action)}</td><td><b>${esc(AUD_NAMES[e.coll] || e.coll)}</b><br><small>${esc(e.label || "")}</small></td><td class="aud-det">${audDetail(e)}</td><td>${audMenu(e)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="u-empty aud-empty">No activity yet.</p>';
+    const body = !AUD.loaded ? '<p class="u-empty aud-empty">Loading…</p>' : rows.length ? `<div class="aud-scroll${String(state.popover || "").indexOf("aud:") === 0 ? " menu-open" : ""}"><table class="aud-table"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Details</th><th class="aud-dc">Deletes</th><th></th></tr></thead><tbody>${rows.map((e) => `<tr><td>${esc(fmtDate(e.ts))}</td><td><b>${esc(e.by || "")}</b></td><td>${pill(e.restored ? "restored" : e.action)}</td><td><b>${esc(AUD_NAMES[e.coll] || e.coll)}</b><br><small>${esc(e.label || "")}</small></td><td class="aud-det">${audDetail(e)}</td><td class="aud-dc">${audDelChip(e)}</td><td>${audMenu(e)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="u-empty aud-empty">No activity yet.</p>';
     const featName = (c) => AUD_NAMES[c] || (c === "bulk" ? "Bulk import" : c);
     const feats = Array.from(new Set(Object.keys(AUD_NAMES).filter((c) => c !== "_settings").concat(["_settings", "bulk"], AUD.list.map((e) => e.coll), AUD.feat !== "all" ? [AUD.feat] : []))).sort((a, b) => featName(a).localeCompare(featName(b)));
     const featSel = `<label class="select-wrap"><select data-aud-feat aria-label="Filter by feature"><option value="all" ${AUD.feat === "all" ? "selected" : ""}>All features</option>${feats.map((c) => `<option value="${esc(c)}" ${AUD.feat === c ? "selected" : ""}>${esc(featName(c))}</option>`).join("")}</select></label>`;
     const delAll = AUD.list.length ? `<button class="btn btn-danger" type="button" data-action="aud-delete-all">Delete all</button>` : "";
-    return `${pageHeading(meta, delAll)}<section class="card aud-card"><div class="aud-bar"><label class="select-wrap"><select data-aud-filter aria-label="Filter"><option value="all" ${AUD.filter === "all" ? "selected" : ""}>All actions</option><option value="created" ${AUD.filter === "created" ? "selected" : ""}>Added</option><option value="updated" ${AUD.filter === "updated" ? "selected" : ""}>Changed</option><option value="deleted" ${AUD.filter === "deleted" ? "selected" : ""}>Deleted</option></select></label>${featSel}<input type="search" data-aud-search placeholder="Search user or item" value="${esc(AUD.q)}" /></div>${AUD.err ? `<p class="u-empty">${esc(AUD.err)}</p>` : ""}${body}</section>`;
+    return `${pageHeading(meta, delAll)}<section class="card aud-card"><div class="aud-bar"><label class="select-wrap"><select data-aud-filter aria-label="Filter"><option value="all" ${AUD.filter === "all" ? "selected" : ""}>All actions</option><option value="created" ${AUD.filter === "created" ? "selected" : ""}>Added</option><option value="updated" ${AUD.filter === "updated" ? "selected" : ""}>Changed</option><option value="deleted" ${AUD.filter === "deleted" ? "selected" : ""}>Deleted</option></select></label>${featSel}<input type="search" data-aud-search placeholder="Search user or item" value="${esc(AUD.q)}" /><span class="aud-keep">${svgIcon("info", 15)} Auto-deleted after 30 days</span></div>${AUD.err ? `<p class="u-empty">${esc(AUD.err)}</p>` : ""}${body}</section>`;
   }
   /* save: only what changed since the last save goes to the database (new / edited rows, and deleted ones) */
   async function cPush() {
@@ -2954,6 +2996,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     if (!sb) throw new Error("The database is not connected.");
     const ses = await sb.auth.getSession();
     cloud.uid = ses.data && ses.data.session ? ses.data.session.user.id : null;
+    /* start the user-settings query now, in parallel with pos_ctx and the rows (it only needs the user id) */
+    const kvP = sb.from("pos_user_kv").select("key,data").eq("user_id", cloud.uid || "").then((x) => x, () => ({ error: true }));
     const c = await sb.rpc("pos_ctx");
     if (c.error) throw c.error;
     if (!c.data || !c.data.company_id) throw new Error("This account has no access.");
@@ -2987,7 +3031,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       } catch (e) {}
     }
     { const base = buildSeed(); Object.keys(base).forEach((k) => { if (state.data[k] === undefined || state.data[k] === null) state.data[k] = base[k]; }); }
-    const kv = await sb.from("pos_user_kv").select("key,data").eq("user_id", cloud.uid || "");
+    const kv = await kvP;
     if (!kv.error) (kv.data || []).forEach((x) => { cloud.kv[x.key] = x.data; });
     deriveAll();
     migrateLegacyStock();
@@ -3595,7 +3639,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const rev = d2.onlinePayments.filter((p) => p.status === "Review").length;
     if (rev) list.push({ id: "pay", tone: "blue", title: `${rev} online payment${rev > 1 ? "s" : ""} to review`, detail: "Approve or reject the transfer", view: "online-payments" });
     const ship = d2.onlineOrders.filter((o) => o.status === "Ready to ship").length;
-    if (ship) list.push({ id: "ship", tone: "green", title: `${ship} online order${ship > 1 ? "s" : ""} ready to ship`, detail: "Mark as completed once sent", view: "online-orders" });
+    if (false && ship) list.push({ id: "ship", tone: "green", title: `${ship} online order${ship > 1 ? "s" : ""} ready to ship`, detail: "Mark as completed once sent", view: "online-orders" });
     const soon = d2.quotations.filter((q) => q.status === "Open" && q.expires && q.expires - Date.now() < 3 * DAY).length;
     if (soon) list.push({ id: "quote", tone: "amber", title: `${soon} quotation${soon > 1 ? "s" : ""} expiring soon`, detail: "Follow up or convert to a sale", view: "quotations" });
     const exp = d2.expenses.filter((e) => e.status === "Review").length;
@@ -3625,7 +3669,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     d2.bills.forEach((b, i) => {
       if (hits.length < 30 && test(b.id, b.customer)) hits.push({ label: b.id, sub: `Bill \xB7 ${b.customer}`, view: "bill-history", key: "bills", index: i });
     });
-    d2.onlineOrders.forEach((o, i) => {
+    if (false) d2.onlineOrders.forEach((o, i) => {
       if (test(o.id, o.customer)) hits.push({ label: o.id, sub: `Online order \xB7 ${o.customer}`, view: "online-orders", key: "onlineOrders", index: i });
     });
     d2.suppliers.forEach((s, i) => {
@@ -5496,10 +5540,42 @@ ${body}`);
     const empty = f === "read" ? "No read notifications yet." : f === "unread" ? "You&rsquo;re all caught up." : "You&rsquo;re all caught up.";
     return `<div class="pop pop-notif" role="dialog" aria-label="Notifications"><div class="pop-head"><b>Notifications</b><button type="button" class="text-action" data-action="mark-seen">Mark all read</button></div><div class="pop-tabs">${tab("all", "All", "")}${tab("unread", "Unread", unreadN)}${tab("read", "Read", readN)}</div><div class="pop-list">${list.length ? list.map(item).join("") : `<div class="pop-empty">${empty}</div>`}</div></div>`;
   }
+  /* ---------- profile menu: live plan + company info (re-renders whenever the subscription changes in realtime) ---------- */
+  iconPaths.help = '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 015 1c0 1.7-2.5 2.2-2.5 3.8M12 17.2h.01"/>';
+  iconPaths.book = '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20v-5"/>';
+  iconPaths.upgrade = '<circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/>';
+  var PLAN_NAME = { starter: "Starter", business: "Business" }, CYCLE_NAME = { monthly: "Monthly", biannual: "Every 6 months", annual: "Yearly" };
+  function mySub() {
+    const d = window.__afSub || null;
+    if (!d) return { d: null, has: false, name: "", left: null, locked: false, owner: isSuperUser() };
+    const has = !!d.plan && d.status !== "noplan";
+    let left = null;
+    if (d.period_end) { const t = new Date(d.period_end).getTime(); if (!isNaN(t)) left = Math.ceil((t - Date.now()) / 86400000); }
+    return { d, has, name: PLAN_NAME[d.plan] || "", left, locked: d.status === "noplan" || d.status === "expired", owner: d.is_owner != null ? !!d.is_owner : isSuperUser() };
+  }
+  function fmtLong(v) { try { return new Date(v).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } }
+  function planLine(p) {
+    if (!p.d) return "";
+    if (!p.has) return "No active plan";
+    if (p.d.status === "expired" || (p.left != null && p.left <= 0)) return p.name + " · ended " + fmtLong(p.d.period_end);
+    if (p.left != null) return p.name + " · " + (p.left === 1 ? "1 day left" : p.left + " days left");
+    return p.name;
+  }
   function renderProfilePop() {
-    return `<div class="pop pop-profile" role="menu"><div class="pop-user"><span class="avatar">${esc(initials(userName()))}</span><span><b>${esc(userName())}</b><small>${esc(displayName())}</small></span></div>
-    <button type="button" role="menuitem" data-ew="me-pw">${svgIcon("lock", 16)} Change Password</button>
-    <button type="button" role="menuitem" data-action="logout">${svgIcon("logout", 16)} Logout</button></div>`;
+    const p = mySub(), canUpgrade = p.owner && (!p.has || p.d.plan === "starter" || p.locked);
+    const warn = p.d && (p.locked || (p.left != null && p.left <= 7));
+    const planBtn = p.owner
+      ? `<button type="button" role="menuitem" class="pp-item" data-action="plan-billing">${svgIcon(canUpgrade ? "upgrade" : "wallet", 17)}<span><b>${!p.has ? "Choose a plan" : p.locked ? "Renew plan" : p.d.plan === "starter" ? "Upgrade plan" : "Plan &amp; billing"}</b>${planLine(p) ? `<small class="${warn ? "pp-warn" : ""}">${esc(planLine(p))}</small>` : ""}</span></button>`
+      : `<button type="button" role="menuitem" class="pp-item" data-ew="me-plans">${svgIcon("wallet", 17)}<span><b>Plan &amp; billing</b>${planLine(p) ? `<small class="${warn ? "pp-warn" : ""}">${esc(planLine(p))}</small>` : ""}</span></button>`;
+    return `<div class="pop pop-profile" role="menu"><div class="pop-user"><span class="avatar">${esc(initials(userName()))}</span><span><b>${esc(userName())}</b><small>${esc(displayName())} · ${esc(userRole())}</small></span></div>
+    <button type="button" role="menuitem" class="pp-item" data-ew="me-settings">${svgIcon("settings", 17)}<span><b>Settings</b></span></button>
+    ${planBtn}
+    <div class="pp-sep"></div>
+    <button type="button" role="menuitem" class="pp-item" data-ew="me-help">${svgIcon("help", 17)}<span><b>Get help</b></span></button>
+    <button type="button" role="menuitem" class="pp-item" data-ew="me-learn">${svgIcon("book", 17)}<span><b>Learn more</b></span></button>
+    <div class="pp-sep"></div>
+    <button type="button" role="menuitem" class="pp-item" data-ew="me-pw">${svgIcon("lock", 17)}<span><b>Change password</b></span></button>
+    <button type="button" role="menuitem" class="pp-item" data-action="logout">${svgIcon("logout", 17)}<span><b>Log out</b></span></button></div>`;
   }
   function renderNotice() {
     return "";
@@ -8163,7 +8239,7 @@ ${body}`);
   function renderSoon(meta) {
     const url = String((state.settings || {}).storeUrl || "").trim();
     return `${pageHeading(meta, "")}<section class="card" style="display:grid;place-items:center;text-align:center;gap:10px;padding:56px 22px">
-      <span class="detail-avatar">${svgIcon("globe", 26)}</span>
+      <style>.gr-svg{display:block;overflow:visible}.gr-svg path,.gr-svg circle{fill:none;stroke-width:3;stroke-linejoin:round}.gr-a path,.gr-a circle{stroke:var(--ink,#17191f)}.gr-b path,.gr-b circle{stroke:var(--muted,#9aa0ab)}.gr-a{animation:gr-a 16s linear infinite}.gr-b{animation:gr-b 16s linear infinite}@keyframes gr-a{from{transform:rotate(32deg)}to{transform:rotate(1472deg)}}@keyframes gr-b{from{transform:rotate(27.5deg)}to{transform:rotate(-1772.5deg)}}@media(prefers-reduced-motion:reduce){.gr-a,.gr-b{animation-duration:80s}}</style><svg class="gr-svg" viewBox="-46 -70 124 114" width="124" height="114" role="img" aria-label="Loading"><g transform="translate(44.6 -37.4)"><g class="gr-b"><path d="M19.0 -4.6L25.8 -3.5L25.8 3.5L19.0 4.6A19.5 19.5 0 0 1 16.6 10.2L20.7 15.8L15.8 20.7L10.2 16.6A19.5 19.5 0 0 1 4.6 19.0L3.5 25.8L-3.5 25.8L-4.6 19.0A19.5 19.5 0 0 1 -10.2 16.6L-15.8 20.7L-20.7 15.8L-16.6 10.2A19.5 19.5 0 0 1 -19.0 4.6L-25.8 3.5L-25.8 -3.5L-19.0 -4.6A19.5 19.5 0 0 1 -16.6 -10.2L-20.7 -15.8L-15.8 -20.7L-10.2 -16.6A19.5 19.5 0 0 1 -4.6 -19.0L-3.5 -25.8L3.5 -25.8L4.6 -19.0A19.5 19.5 0 0 1 10.2 -16.6L15.8 -20.7L20.7 -15.8L16.6 -10.2A19.5 19.5 0 0 1 19.0 -4.6Z"/><circle r="8"/><circle r="2.5"/></g></g><g class="gr-a"><path d="M30.5 -5.8L39.8 -4.3L39.8 4.3L30.5 5.8A31 31 0 0 1 28.0 13.2L34.7 19.9L29.7 26.8L21.2 22.6A31 31 0 0 1 14.9 27.2L16.3 36.5L8.2 39.1L3.9 30.8A31 31 0 0 1 -3.9 30.8L-8.2 39.1L-16.3 36.5L-14.9 27.2A31 31 0 0 1 -21.2 22.6L-29.7 26.8L-34.7 19.9L-28.0 13.2A31 31 0 0 1 -30.5 5.8L-39.8 4.3L-39.8 -4.3L-30.5 -5.8A31 31 0 0 1 -28.0 -13.2L-34.7 -19.9L-29.7 -26.8L-21.2 -22.6A31 31 0 0 1 -14.9 -27.2L-16.3 -36.5L-8.2 -39.1L-3.9 -30.8A31 31 0 0 1 3.9 -30.8L8.2 -39.1L16.3 -36.5L14.9 -27.2A31 31 0 0 1 21.2 -22.6L29.7 -26.8L34.7 -19.9L28.0 -13.2A31 31 0 0 1 30.5 -5.8Z"/><circle r="17"/><circle r="5"/></g></svg>
       <h2 style="margin:0">Coming soon</h2>
       <p style="max-width:460px;margin:0;color:var(--muted,#737886)">${esc(meta.soonText || "")} This page switches on when your online store is connected.</p>
       ${url ? `<p style="margin:0"><small>Store URL on file: <b>${esc(url)}</b></small></p>` : ""}
@@ -8242,7 +8318,7 @@ ${body}`);
   var SU_ONLY_VIEWS = ["products", "categories", "inventory", "stock-counts", "stock-transfers", "suppliers", "purchase-orders", "receive-stock", "landed-costs", "users", "activity", "loyalty-programs", "supply"];
   /* an outlet admin may open Admin settings, but only the Appearance section */
   /* what the availed plan allows. Read from my_subscription (window.__afSub) so it is known on every page and for staff accounts too. */
-  var STARTER_LOCKED_VIEWS = ["gift-cards", "quotations", "online-payments", "stock-transfers", "suppliers", "purchase-orders", "receive-stock", "landed-costs", "online-orders", "supply", "settings-transfers", "settings-gift-cards", "settings-online-orders"];
+  var STARTER_LOCKED_VIEWS = [];   /* Starter and Business have the same features. They differ only in the limits: products, outlets and staff accounts. */
   function subPlan() { const d = window.__afSub; return d && d.plan ? d.plan : ""; }
   function planOutletLimit() { const d = window.__afSub; if (!d || !d.plan) return 0; return d.plan === "business" ? 5 : 1; }
   function planAccountLimit() { const d = window.__afSub; if (!d || !d.plan) return 0; return d.plan === "business" ? 8 : 3; }
@@ -8707,6 +8783,8 @@ ${body}`);
       + ".dtp{position:relative}.dtp>.dt-guides{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:50;overflow:hidden}.dt-g{position:absolute;background:rgba(0,170,255,.75)}.dt-g.v{width:1px;top:0;bottom:0}.dt-g.h{height:1px;left:0;right:0}.dt-g.m{background:none;border:0 dashed #e5197c}.dt-g.m.v{width:0;border-left-width:1px}.dt-g.m.h{height:0;border-top-width:1px}.dt-g.c{background:none;border:0 dotted #8a8f9a}.dt-g.c.v{width:0;border-left-width:1px}.dt-gl{position:absolute;font:700 9px/1 Arial,sans-serif;color:#fff;background:#e5197c;padding:2px 4px;border-radius:3px;white-space:nowrap}.dt-gtog{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted,#737886);cursor:pointer}"
       + ".dtp.dtx table{border:0}.dtp.dtx th,.dtp.dtx td{border:0;border-bottom:1px solid #eceef1;padding:9px 8px}.dtp.dtx th{background:#f7f8fa;color:#1f2430;font-weight:700;border-bottom:1px solid #e3e6ea;padding:8px}.dtp.dtx td small{color:#9aa0ab}.dtp.dtx .r{white-space:nowrap}.dtp.dtx tfoot td{background:#f7f8fa;border:0;padding:7px 8px;font-weight:600}.dtp.dtx tfoot tr.dtt-g td{background:#eceef1;font-weight:800;font-size:1.08em}.dtp.dtx.sm th,.dtp.dtx.sm td{padding:6px 5px}.dtp.dtx.sm tfoot td{padding:5px}"
       + ".dtp-terms-n{border-top:0;padding-top:0;margin-top:22px;font-size:10px;line-height:1.55}.dtp-paystat{text-align:center;font-size:15px;font-weight:700;margin:0 0 16px;letter-spacing:.01em}.dtp.sm .dtp-paystat{font-size:11px;margin-bottom:10px}.dtp-terms-n b{display:block;margin-bottom:6px;font-size:11px;letter-spacing:.02em}.dtp.sm .dtp-terms-n{font-size:8.5px;margin-top:14px}.dtp>.dt-pgh,.dtp>.dt-pgf{position:absolute;left:0;right:0;text-align:center;color:#2b2f38;line-height:1.3;pointer-events:none;z-index:2}"
+      + ".dtp.dtx.dt-c1 .dtq{gap:8px 14px;margin-bottom:8px;padding-bottom:7px}.dtp.dtx.dt-c1 th,.dtp.dtx.dt-c1 td{padding:4px 5px}.dtp.dtx.dt-c1 tfoot td{padding:3px 5px}.dtp.dtx.dt-c1 td small{margin-top:0}.dtp.dtx.dt-c1 .dtp-terms-n{margin-top:8px;line-height:1.35}.dtp.dtx.dt-c1 .dtp-paystat{margin:0 0 5px}.dtp.dtx.dt-c1 .dtp-terms-n b{margin-bottom:2px}.dtp.dtx.dt-c1 .dtq-meta small{margin-bottom:2px}"
+      + ".dtp.dtx.dt-c2 .dtq{gap:6px 12px;margin-bottom:6px;padding-bottom:5px}.dtp.dtx.dt-c2 th,.dtp.dtx.dt-c2 td{padding:3px 4px;font-size:8.5px}.dtp.dtx.dt-c2 td small{font-size:7px}.dtp.dtx.dt-c2 tfoot td{padding:2px 4px}.dtp.dtx.dt-c2 .dtp-terms-n{margin-top:5px;font-size:7.5px;line-height:1.28}.dtp.dtx.dt-c2 .dtp-paystat{margin:0 0 3px;font-size:10px}.dtp.dtx.dt-c2 .dtp-terms-n b{margin-bottom:1px;font-size:8px}.dtp.dtx.dt-c2 .dtq-r,.dtp.dtx.dt-c2 .dtq-co p{margin-bottom:1px}"
       + "@media print{html.dt-printing #dt-printroot,html.dt-printing #dt-printroot *{visibility:visible}html.dt-printing body>*:not(#dt-printroot){display:none!important}#dt-printroot{position:absolute;left:0;top:0}}.dtp{-webkit-print-color-adjust:exact;print-color-adjust:exact}";
     document.head.appendChild(st);
     /* Edit template preview: zoom with the buttons (or Ctrl + wheel) and drag the page left / right to look around */
@@ -8814,6 +8892,15 @@ ${body}`);
     if (!pg) return;
     pg.querySelectorAll(".dt-pgx").forEach((e) => e.remove());
     const pp = dtPaper(), H = dtStep(), k = pp.w / 794, HT = Math.round(40 * k), TOP = pg.dataset.top ? Number(pg.dataset.top) : HT, BOT = Math.round(58 * k), GAP = Math.round(14 * k);
+    const where0 = (el) => { const r = el.getBoundingClientRect(), b = pg.getBoundingClientRect(), s = b.width / pg.offsetWidth || 1; return (r.bottom - b.top) / s; };
+    /* keep everything on ONE page when it only just overflows: tighten the spacing step by step (never when a page break is forced) */
+    pg.classList.remove("dt-c1", "dt-c2");
+    if (!pg.querySelector('.dtp-terms[data-pb="1"]')) {
+      pg.style.minHeight = "0px";
+      const last = () => { const a = pg.querySelectorAll(".dtq, tbody tr, tfoot, .dtp-terms, .dtp-sig"); return a[a.length - 1]; };
+      const fits = () => { const l = last(); return !l || where0(l) <= H - BOT; };
+      if (!fits()) { pg.classList.add("dt-c1"); if (!fits()) { pg.classList.add("dt-c2"); if (!fits()) pg.classList.remove("dt-c2", "dt-c1"), pg.classList.add("dt-c2"); } }
+    }
     pg.style.minHeight = H + "px";
     const where = (el) => { const r = el.getBoundingClientRect(), b = pg.getBoundingClientRect(), s = b.width / pg.offsetWidth || 1; return { t: (r.top - b.top) / s, b: (r.bottom - b.top) / s }; };
     const blocks = Array.from(pg.querySelectorAll(".dtq, tbody tr, tfoot, .dtp-terms, .dtp-sig"));
@@ -9367,7 +9454,7 @@ ${body}`);
     return shell("Send payment", "PAYMENT", body, { wide: false, id: "pay-title" });
   }
   var PL_FEATS = {
-    starter: ["Up to 5,000 products", "1 outlet", "3 staff accounts", "Live sync across all your devices", "Selling, stock, customers and reports"],
+    starter: ["Up to 5,000 products", "1 outlet", "3 staff accounts", "Live sync across all your devices", "Gift cards, quotations and online orders", "Suppliers, purchase orders and stock transfers"],
     business: ["Unlimited products", "Up to 5 outlets", "Up to 8 staff accounts", "Stock kept per outlet", "Gift cards, quotations and online orders", "Suppliers, purchase orders and stock transfers"]
   };
   var PL_TAG = { starter: ["Essentials", "Everything one shop needs to sell fast."], business: ["Growth", "More outlets, more staff, no product limit."] };
@@ -10694,8 +10781,8 @@ ${body}`);
     rfEvents().forEach((ev) => {
       if (!ev || !ev._rid || rfState(ev) !== "Active") return;
       if (rfOutletOf(ev) !== (bill.outlet || OUTLETS[0] || "")) return;
-      if (rfEntries().some((x) => x && x.eventRid === ev._rid && x.billId === bill.id)) return;
       const n = rfCount(ev, bill.total); if (!n) return;
+      /* a bill that already has some entries (e.g. issued when the raffle was "1 per bill") is topped up to the right number; the fixed entry id keeps this safe to run again */
       const c = cust || customerByName(bill.customer);
       for (let i = 0; i < n; i++) {
         const rid = "RE~" + ev._rid + "~" + bill.id + "~" + (i + 1);
@@ -10758,18 +10845,21 @@ ${body}`);
       ${row("MOBILE NO:", e && e.mobile)}
       <div class="rv">${x(RF_PRIV)}</div>`;
     /* printed with the receipt: the logo sits at the top of the receipt, so the customer copy shows only the company name */
-    if (part === "cust" && noLogo) return `<div class="rfc">${cust("RAFFLE COUPON - CUSTOMER COPY").replace(head, () => `<div class="rb">${co}</div>`)}</div>`;
+    /* every coupon (customer copy and drop copy) carries the logo, so each one is complete on its own */
     if (part === "cust") return `<div class="rfc">${cust("RAFFLE COUPON - CUSTOMER COPY")}</div>`;
-    if (part === "drop") return `<div class="rfc">${drop(head, "RAFFLE COUPON - ENTRY")}<div style="margin-top:2.5mm;text-align:center;font-size:6.5pt;letter-spacing:.4px;color:#444"><div style="width:12mm;border-top:.25mm solid #999;margin:0 auto 1.2mm"></div>AFPOS by AdFlare</div></div>`;
+    if (part === "drop") return `<div class="rfc">${drop(head, "RAFFLE COUPON - ENTRY")}<div style="margin-top:2.5mm;text-align:center;font-size:8pt;font-weight:600;letter-spacing:.4px;color:#000"><div style="width:12mm;border-top:.3mm solid #000;margin:0 auto 1.2mm"></div>AFPOS by AdFlare</div></div>`;
     return `<div class="rfc">${cust("RAFFLE COUPON")}
       <div class="rc"></div>
       ${drop(`<div class="rb">${co}</div>`, "RAFFLE COUPON - ENTRY")}
     </div>`;
   }
   /* 80mm shop receipt (the till slip): printed first, the raffle coupon(s) come right after it on the next slip */
-  var SLIP_CSS = ".slip{box-sizing:border-box;width:80mm;margin:0 auto;padding:5mm 5mm 6mm;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:9pt;line-height:1.35;break-after:page;break-inside:avoid}.slip .c{text-align:center}.slip h1{font-size:12pt;margin:0 0 1mm;text-align:center;letter-spacing:.3px}.slip .m{display:flex;justify-content:space-between;gap:6px}.slip hr{border:0;border-top:1px dashed #000;margin:2mm 0}.slip .it{margin:1mm 0}.slip .it b{font-weight:600}.slip .tot{font-size:11pt;font-weight:700}.slip .f{margin-top:3mm;text-align:center;font-size:8pt}.slip .pw{margin-top:2.5mm;text-align:center;font-size:6.5pt;letter-spacing:.4px;color:#444}.slip .pw::before{content:\"\";display:block;width:12mm;border-top:.25mm solid #999;margin:0 auto 1.2mm}";
+  var SLIP_CSS = ".slip{box-sizing:border-box;width:80mm;margin:0 auto;padding:5mm 5mm 6mm;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:9pt;line-height:1.35;break-after:page;break-inside:avoid}.slip .c{text-align:center}.slip h1{font-size:12pt;margin:0 0 1mm;text-align:center;letter-spacing:.3px}.slip .m{display:flex;justify-content:space-between;gap:6px}.slip hr{border:0;border-top:1px dashed #000;margin:2mm 0}.slip .it{margin:1mm 0}.slip .it b{font-weight:600}.slip .tot{font-size:11pt;font-weight:700}.slip .f{margin-top:3mm;text-align:center;font-size:8pt}.slip .pw{margin-top:2.5mm;text-align:center;font-size:8pt;font-weight:600;letter-spacing:.4px;color:#000}.slip .pw::before{content:\"\";display:block;width:12mm;border-top:.3mm solid #000;margin:0 auto 1.2mm}";
   function slipHtml(b, ev) {
-    const logo = ev && ev.logo ? `<div class="c" style="margin-bottom:2mm"><img src="${esc(ev.logo)}" alt="" style="width:${num(ev.logoSize) > 0 ? Math.min(100, Math.max(10, num(ev.logoSize))) : 40}%;max-width:100%;height:auto" /></div>` : "";
+    /* logo: the raffle's own logo when it has one, otherwise the logo saved in Settings > Invoice template */
+    let lg = ev && ev.logo ? ev : null;
+    if (!lg) { try { const tp = getTpl(); if (tp && tp.logo) lg = { logo: tp.logo, logoSize: 40 }; } catch (e) {} }
+    const logo = lg ? `<div class="c" style="margin-bottom:2mm"><img src="${esc(lg.logo)}" alt="" style="width:${num(lg.logoSize) > 0 ? Math.min(100, Math.max(10, num(lg.logoSize))) : 40}%;max-width:100%;height:auto" /></div>` : "";
     const x = (v) => esc(v == null ? "" : v), mm = (a, c) => `<div class="m"><span>${a}</span><span>${c}</span></div>`;
     const lines = (b.lines || []).map((l) => { const q = num(l.qty), pr = num(l.price); return `<div class="it"><b>${x(l.name)}</b><div class="m"><span>${q} x ${x(money(pr))}</span><span>${x(money(round2(q * pr)))}</span></div></div>`; }).join("");
     const disc = num(b.discount), fee = num(b.serviceFee), tax = num(b.tax);
@@ -10780,6 +10870,9 @@ ${body}`);
       <div class="m tot"><span>TOTAL</span><span>${x(money(b.total))}</span></div>${mm("Payment", x(b.method || "\u2014"))}<hr>
       <div class="f">Thank you for shopping with us!</div><div class="pw">AFPOS by AdFlare</div></div>`;
   }
+  /* print clarity: thermal paper loses light grey and tiny type, so the small lines are larger and black; coupons are separated by a tear line */
+  var RF_PRINT_FIX = ".rfc{padding-bottom:10mm}.rfc .rh{margin-bottom:5mm}.rfc-logo{display:block;margin:0 auto 3mm}.rfc .rb{margin-top:1mm}.rfc .rt{font-size:9pt;margin-top:2mm}.rfc .rn{font-size:12pt;margin-top:3mm;letter-spacing:.5px}.rfc .rr{font-size:10pt;margin:4mm 0}.rfc .rp small{font-size:9pt;margin-top:3mm}.rfc .rf,.rfc .rv{font-size:8.5pt;line-height:1.5;color:#000}.slip .f{font-size:9pt;margin-top:4mm}.slip{padding-bottom:10mm}.slip .it{margin:1.6mm 0}"
+    + ".combo .rfc + .rfc{margin-top:5mm;padding-top:6mm;border-top:.3mm dashed #000}.combo .slip + .rfc{padding-top:9mm;border-top:.3mm dashed #000;margin-top:2mm}.combo .tear{display:none}.combo .slip{padding-bottom:6mm}.slip .pw{font-size:8pt;font-weight:600;margin-top:3mm}";
   function rfPrintDoc(items, title, pre) {
     if (!items.length && !pre) return toast("Nothing to print.", "warn");
     /* slips: with a receipt -> slip 1 = receipt + the customer's copy(ies), then one separate drop slip per entry.
@@ -10787,20 +10880,20 @@ ${body}`);
     const cap = (t) => `<div class="cap">${t}</div>`;
     const codeOf = (e) => (e ? (e.code || rfPad(e.no)) : "");
     const slips = pre
-      ? cap("Slip 1 \u00b7 Receipt + customer copy") + `<div class="combo">${pre}${items.map((it) => rfCoupon(it[0], it[1], "cust", true)).join("")}<div class="tear"></div></div>`
+      ? cap(items.length ? "Slip 1 \u00b7 Receipt + customer copy" : "Receipt") + `<div class="combo">${pre}${items.map((it) => rfCoupon(it[0], it[1], "cust", true)).join("")}${items.length ? '<div class="tear"></div>' : ""}</div>`
         + items.map((it, n) => cap(`Slip ${n + 2} \u00b7 Drop in box ${codeOf(it[1])}`) + rfCoupon(it[0], it[1], "drop")).join("")
       : items.map((it) => cap("Customer copy " + codeOf(it[1])) + rfCoupon(it[0], it[1], "cust") + cap("Drop in box " + codeOf(it[1])) + rfCoupon(it[0], it[1], "drop")).join("");
     const css = "@page{size:80mm auto;margin:0}body{margin:0;background:#fff}.rfc{margin:0;break-inside:avoid;break-after:page}.combo{break-after:page}.combo .slip,.combo .rfc{break-after:auto}.combo .slip{padding-bottom:2mm}.combo .tear{width:80mm;margin:3mm auto 0;border-top:.3mm dashed #000;height:0}.combo .slip + .rfc{padding-top:9mm}.combo .rfc{padding-top:3mm}.cap,.bar{display:none}main>:last-child{break-after:auto}"
       + "@media screen{body{background:#e6e8ec;padding:0 12px 28px;font-family:Arial,Helvetica,sans-serif}.bar{display:flex;position:sticky;top:0;z-index:5;align-items:center;justify-content:center;gap:10px;padding:10px;margin:0 -12px 14px;background:#fff;border-bottom:1px solid #d5d8de}.bar button{height:34px;padding:0 16px;border:1px solid #cfd3da;border-radius:8px;background:#fff;font:600 13px Arial,sans-serif;cursor:pointer}.bar button.p{background:#e8213c;border-color:#e8213c;color:#fff}"
       + "main{display:flex;flex-direction:column;align-items:center;gap:6px}.cap{display:block;width:80mm;max-width:100%;margin-top:14px;font:700 10px Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#6b7280}.combo,.rfc,.slip{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.16)}.combo .slip,.combo .rfc{box-shadow:none}.rfc,.combo{margin:0 auto}}";
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${RF_CSS}${SLIP_CSS}${css}</style></head><body><div class="bar"><button class="p" onclick="window.print()">Print</button><button onclick="window.close()">Close</button></div><main>${slips}</main><scr\x69pt>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script><\/body><\/html>`;
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${RF_CSS}${SLIP_CSS}${css}${RF_PRINT_FIX}</style></head><body><div class="bar"><button class="p" onclick="window.print()">Print</button><button onclick="window.close()">Close</button></div><main>${slips}</main><scr\x69pt>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script><\/body><\/html>`;
     const w = window.open("", "_blank"); if (!w) return toast("Allow pop-ups to print the coupon.", "warn");
     w.document.write(html); w.document.close();
   }
 
   /* ---- the raffle form ---- */
   function rfDraft(ev) {
-    return { rid: ev ? ev._rid : "", name: ev ? ev.name : "", coName: ev ? ev.coName || "" : "", logo: ev ? ev.logo || "" : "", logoName: ev ? !!ev.logoName : false, logoSize: ev ? String(ev.logoSize || 30) : "30", announce: ev ? ev.announce || "" : "", contact: ev ? ev.contact || "" : "", minSpend: ev ? String(ev.minSpend) : "2000", rule: ev ? ev.rule || "per-bill" : "per-bill", maxPerBill: ev && num(ev.maxPerBill) > 0 ? String(ev.maxPerBill) : "", startNo: ev ? String(ev.startNo || 1) : "1", startDate: ev ? ev.startDate || "" : rfIso(), endDate: ev ? ev.endDate || "" : "", note: ev && ev.note != null ? ev.note : RF_STUB, error: "" };
+    return { rid: ev ? ev._rid : "", name: ev ? ev.name : "", coName: ev ? ev.coName || "" : "", logo: ev ? ev.logo || "" : "", logoName: ev ? !!ev.logoName : false, logoSize: ev ? String(ev.logoSize || 30) : "30", announce: ev ? ev.announce || "" : "", contact: ev ? ev.contact || "" : "", minSpend: ev ? String(ev.minSpend) : "2000", rule: ev ? ev.rule || "per-bill" : "per-amount", maxPerBill: ev && num(ev.maxPerBill) > 0 ? String(ev.maxPerBill) : "", startNo: ev ? String(ev.startNo || 1) : "1", startDate: ev ? ev.startDate || "" : rfIso(), endDate: ev ? ev.endDate || "" : "", note: ev && ev.note != null ? ev.note : RF_STUB, error: "" };
   }
   function rfPreview(v) {
     const ev = { name: v.name, coName: String(v.coName || "").trim() || "COMPANY NAME", logo: v.logo, logoName: v.logoName, logoSize: v.logoSize, announce: v.announce, contact: v.contact, note: v.note };
@@ -11067,7 +11160,7 @@ ${body}`);
     return `<div class="ew-wrap${intro ? " ew-play" : ""}">${pageHeading(meta, "")}<section class="card ew-card ew-filters"><h3>Add Filters</h3><p>You can add multiple filters of different types to drill down in to your analytics</p>
       <div class="ew-frow"><select data-an="type"><option ${a.type === "All" ? "selected" : ""} value="All">Bill Type: All</option><option ${a.type === "Walk-in" ? "selected" : ""} value="Walk-in">Bill Type: Walk-in</option><option ${a.type === "Online" ? "selected" : ""} value="Online">Bill Type: Online order</option></select><input data-an="q" placeholder="Search customer or bill number" value="${esc(a.q)}" /></div>
       <div class="ew-fgrid"><div><h4>Select Date Range</h4><div class="ew-dates"><input type="date" data-an="from" value="${esc(a.from)}" /><span>~</span><input type="date" data-an="to" value="${esc(a.to)}" /></div></div><div><h4>Select Outlets</h4><div class="ew-chips">${anOutletChips(a.outlet, "an-outlet")}</div></div></div></section>
-    <section class="card ew-card"><nav class="ew-tabs">${tabs.map(([id, l]) => `<button type="button" class="${a.tab === id ? "on" : ""}" data-ew="an-tab" data-id="${id}">${l}</button>`).join("")}</nav><div class="ew-pad">${panel}</div></section></div>`;
+    <section class="card ew-card ew-green"><nav class="ew-tabs">${tabs.map(([id, l]) => `<button type="button" class="${a.tab === id ? "on" : ""}" data-ew="an-tab" data-id="${id}">${l}</button>`).join("")}</nav><div class="ew-pad">${panel}</div></section></div>`;
   }
   function renderInventoryAnalytics(meta) {
     const a = EW.ai, prods = (d().products || []).filter((p) => p && p.status !== "Archived" && p.tracked !== false);
@@ -11085,7 +11178,7 @@ ${body}`);
     <section class="card ew-card"><nav class="ew-tabs"><button type="button" class="on">Summary</button></nav><div class="ew-pad">
       <div class="ew-kpis">${[["Stock value (cost)", money(round2(cv)), round2(cv), "money"], ["Stock value (retail)", money(round2(rv)), round2(rv), "money"], ["Potential margin", money(round2(rv - cv)), round2(rv - cv), "money"], ["Units on hand", ewNum(units), units, "int"], ["Out of stock", ewNum(out), out, "int"], ["Running low", ewNum(low), low, "int"]].map(([k, v, r, f], i) => `<div class="ew-kpi" style="--i:${i}"><span>${k}</span><b${cu(r, f)}>${esc(v)}</b></div>`).join("")}</div>
       <h3 class="ew-h">Stock health</h3>${prods.length ? `<div class="ew-health" role="img" aria-label="${okN} in stock, ${low} running low, ${out} out of stock"><i style="--i:0;width:${pct(okN)}%;background:#20af6b"></i><i style="--i:1;width:${pct(low)}%;background:#f0a020"></i><i style="--i:2;width:${pct(out)}%;background:#ef293b"></i></div><div class="ew-health-k"><span><u style="background:#20af6b"></u><b>${ewNum(okN)}</b> in stock</span><span><u style="background:#f0a020"></u><b>${ewNum(low)}</b> running low</span><span><u style="background:#ef293b"></u><b>${ewNum(out)}</b> out of stock</span></div>` : `<div class="ew-nodata">No tracked products yet</div>`}
-      <h3 class="ew-h">Stock by category</h3>${crow.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Category</th><th class="ew-r">Products</th><th class="ew-r">Units</th><th class="ew-r">Cost value</th><th class="ew-r">Retail value</th><th>Share</th></tr></thead><tbody>${crow.map((r) => { const sh = Math.round(r.cost / costAll * 100); return `<tr><td><b>${esc(r.name)}</b></td><td class="ew-r">${r.n}</td><td class="ew-r">${ewNum(r.units)}</td><td class="ew-r">${esc(money(round2(r.cost)))}</td><td class="ew-r">${esc(money(round2(r.retail)))}</td><td><div class="ew-bar"><i style="width:${Math.max(2, sh)}%"></i><span>${sh}%</span></div></td></tr>`; }).join("")}</tbody></table></div>` : `<div class="ew-nodata"><span>${svgIcon("inventory", 30)}</span>No products yet</div>`}
+      <h3 class="ew-h">Stock by category</h3>${crow.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Category</th><th class="ew-r">Products</th><th class="ew-r">Units</th><th class="ew-r">Cost value</th><th class="ew-r">Retail value</th><th>Share</th></tr></thead><tbody>${crow.map((r) => { const sh = Math.round(r.cost / costAll * 100); return `<tr><td><b>${esc(r.name)}</b></td><td class="ew-r">${r.n}</td><td class="ew-r">${ewNum(r.units)}</td><td class="ew-r">${esc(money(round2(r.cost)))}</td><td class="ew-r">${esc(money(round2(r.retail)))}</td><td><div class="ew-bar ew-bar-stock"><i style="width:${Math.max(2, sh)}%"></i><span>${sh}%</span></div></td></tr>`; }).join("")}</tbody></table></div>` : `<div class="ew-nodata"><span>${svgIcon("inventory", 30)}</span>No products yet</div>`}
       <h3 class="ew-h">Most valuable stock</h3>${top.length ? `<div class="table-scroll"><table class="ew-tbl"><thead><tr><th>Product</th><th class="ew-r">Units</th><th class="ew-r">Cost value</th></tr></thead><tbody>${top.map((p) => `<tr><td><b>${esc(p.name)}</b><small class="ew-sub">${esc(p.sku || "")}</small></td><td class="ew-r">${ewNum(qty(p))}</td><td class="ew-r">${esc(money(round2(Math.max(0, qty(p)) * cost(p))))}</td></tr>`).join("")}</tbody></table></div>` : ""}
     </div></section></div>`;
   }
@@ -11174,6 +11267,14 @@ ${body}`);
     if (a === "ew-menu") { state.popover = state.popover === "ew:" + id ? null : "ew:" + id; return rootRender(); }
     if (String(state.popover || "").indexOf("ew:") === 0) state.popover = null;
     switch (a) {
+      case "me-settings": state.popover = null; return go(isSuperUser() ? "settings-general" : "settings-appearance");
+      case "me-plans": state.popover = null; return go("settings-plans");
+      case "me-help": state.popover = null; state.modal = { type: "me-help" }; return rootRender();
+      case "me-help-open": state.modal = { type: "me-help" }; return rootRender();
+      case "me-learn": state.popover = null; state.modal = { type: "me-learn" }; return rootRender();
+      case "me-tour": closeModal(true); rootRender(); return setTimeout(() => PT.start(), 60);
+      case "me-guide": closeModal(true); rootRender(); return setTimeout(() => PT.start(id), 60);
+      case "me-ask": closeModal(true); go("home"); return setTimeout(() => { const i = document.querySelector(".flare-box input, .flare-box textarea"); if (i) i.focus(); }, 120);
       case "me-pw": state.popover = null; state.modal = { type: "ew-pw", p1: "", p2: "" }; return rootRender();
       case "pw-save": if (m && m.type === "ew-pw") pwSave(m); return;
       case "lp-new": state.modal = { type: "lp-edit", v: lpDraft(null) }; return rootRender();
@@ -11201,8 +11302,9 @@ ${body}`);
       case "rf-fill-save": if (m && m.type === "rf-fill") rfFillSave(m); return;
       case "rf-fill-cancel": if (m && m.type === "rf-fill") { state.modal = m.back || null; rootRender(); } return;
       case "rf-print": { const e2 = ewByRid("raffleEntries", id); if (!e2) return; return rfPrintDoc([[ewByRid("raffleEvents", e2.eventRid), e2]], "Raffle coupon " + rfPad(e2.no)); }
-      case "slip-print": { const bl = state.data.bills.find((y) => y.id === id); if (!bl) return; const es = rfEntries().filter((y) => y && y.billId === id && y.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((y) => [ewByRid("raffleEvents", y.eventRid), y]), "Receipt " + id, slipHtml(bl, es.length ? ewByRid("raffleEvents", es[0].eventRid) : null)); }
-      case "rf-print-bill": { const es = rfEntries().filter((x) => x && x.billId === id && x.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((x) => [ewByRid("raffleEvents", x.eventRid), x]), "Raffle coupons " + id); }
+      case "slip-plain": { const bl = state.data.bills.find((y) => y.id === id); if (!bl) return; return rfPrintDoc([], "Receipt " + id, slipHtml(bl, null)); }
+      case "slip-print": { const bl = state.data.bills.find((y) => y.id === id); if (!bl) return; if (bl.status === "Completed" && rfIssueForBill(bl, customerByName(bl.customer))) { try { save(); } catch (e) {} } const es = rfEntries().filter((y) => y && y.billId === id && y.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((y) => [ewByRid("raffleEvents", y.eventRid), y]), "Receipt " + id, slipHtml(bl, es.length ? ewByRid("raffleEvents", es[0].eventRid) : null)); }
+      case "rf-print-bill": { const bl0 = state.data.bills.find((y) => y.id === id); if (bl0 && bl0.status === "Completed" && rfIssueForBill(bl0, customerByName(bl0.customer))) { try { save(); } catch (e) {} } const es = rfEntries().filter((x) => x && x.billId === id && x.status !== "Void").sort((a2, b2) => num(a2.no) - num(b2.no)); return rfPrintDoc(es.map((x) => [ewByRid("raffleEvents", x.eventRid), x]), "Raffle coupons " + id); }
       case "rf-print-blank": { const ev = ewByRid("raffleEvents", id); if (!ev) return; return rfPrintDoc([[ev, null], [ev, null], [ev, null], [ev, null], [ev, null]], "Raffle coupons (blank)"); }
       case "rf-win": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can set the winner.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2 || e2.status === "Void") return toast("Pick a valid entry.", "warn"); const ev = ewByRid("raffleEvents", e2.eventRid); if (!ev) return; const list = rfWinnerRids(ev).slice(); const at = list.indexOf(e2._rid); if (at >= 0) { list.splice(at, 1); ev.winnerRids = list; delete ev.winnerRid; save(); rootRender(); return toast("Winner removed."); } list.push(e2._rid); ev.winnerRids = list; delete ev.winnerRid; logActivity(`Raffle winner set: ${rfPad(e2.no)} · ${ev.name}`, "green", "raffles"); save(); rootRender(); return toast("Winner set: " + (e2.code || rfPad(e2.no)) + " (" + list.length + " of " + cap + ")"); }
       case "rf-void": { if (!canEditRaffle()) return toast("Only the Super Admin or an admin account can void an entry.", "warn"); const e2 = ewByRid("raffleEntries", id); if (!e2) return; e2.status = e2.status === "Void" ? "Valid" : "Void"; e2.voidNote = e2.status === "Void" ? "Voided by " + userName() : ""; logActivity(`Raffle entry ${rfPad(e2.no)} ${e2.status === "Void" ? "voided" : "restored"}`, e2.status === "Void" ? "red" : "green", "raffles"); save(); rootRender(); return toast(e2.status === "Void" ? "Entry voided." : "Entry restored."); }
@@ -11293,6 +11395,53 @@ ${body}`);
       else U.list = null;
       closeModal(); rootRender(); toast(me ? "Your name is now " + n + "." : "Admin renamed to " + n + ".");
     }, () => { m.busy = false; m.error = "Could not reach the server. Try again."; rootRender(); });
+  }
+
+  /* ---------- Get help + Learn more (opened from the profile menu; live from the company's own plan and data) ---------- */
+  function helpWaHref() {
+    const p = mySub();
+    const msg = "Hi AdFlare, I need help with AFPOS.\nCompany: " + displayName() + "\nUser: " + userName() + " (" + userRole() + ")\nPlan: " + (p.has ? p.name + (p.d.cycle ? " · " + (CYCLE_NAME[p.d.cycle] || p.d.cycle) : "") : "none") + "\n";
+    return "https://wa.me/" + FL_WA_NUM + "?text=" + encodeURIComponent(msg);
+  }
+  function renderMeHelp() {
+    const p = mySub(), locked = p.locked || (p.d && !p.has);
+    const row = (ico, title, sub, attrs, tag) => `<${tag || "button"} ${attrs} class="mh-row">${svgIcon(ico, 18)}<span><b>${title}</b><small>${sub}</small></span>${svgIcon("chevron", 15)}</${tag || "button"}>`;
+    const guides = FL_GUIDES.slice().reverse().map((g) => `<button type="button" class="mh-chip" data-ew="me-guide" data-id="${esc(g.id)}">${esc(g.say.charAt(0).toUpperCase() + g.say.slice(1))}</button>`).join("");
+    const learn = locked ? "" : `<div class="mh-sec"><h3>Learn AFPOS</h3>
+      ${row("play" in iconPaths ? "play" : "star", "Take a tour", "Flare walks you through the whole dashboard.", 'type="button" data-ew="me-tour"')}
+      ${row("chat" in iconPaths ? "chat" : "info", "Ask Flare", "Type a question. Flare knows your products, bills and plan.", 'type="button" data-ew="me-ask"')}
+      <p class="mh-lab">Step-by-step guides</p><div class="mh-chips">${guides}</div></div>`;
+    const body = `<div class="ew-form mh">${learn}<div class="mh-sec"><h3>Contact AdFlare</h3>
+      ${row("globe", "WhatsApp support", "+960 786 2274 · we include your company and plan so you do not have to type them.", `href="${esc(helpWaHref())}" target="_blank" rel="noopener noreferrer"`, "a")}
+      ${row("quote", "Email", "adflare@gmail.com", 'href="mailto:adflare@gmail.com?subject=' + encodeURIComponent("AFPOS help - " + displayName()) + '"', "a")}
+      </div><p class="ew-note">Signed in as <b>${esc(userName())}</b> (${esc(userRole())}) at <b>${esc(displayName())}</b>.</p></div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-action="close-modal">Close</button></div>`;
+    return shell("Get help", "HELP", body);
+  }
+  function usageBar(label, used, limit) {
+    const unlimited = !limit, pct = unlimited ? 0 : Math.min(100, Math.round(used / limit * 100)), full = !unlimited && used >= limit;
+    return `<div class="ml-use"><div><span>${esc(label)}</span><b>${used.toLocaleString("en-US")} <em>${unlimited ? "· unlimited" : "of " + limit.toLocaleString("en-US")}</em></b></div>${unlimited ? "" : `<i class="${full ? "full" : ""}"><u style="width:${pct}%"></u></i>`}</div>`;
+  }
+  function renderMeLearn(m) {
+    const p = mySub();
+    const status = !p.d ? "Not available right now" : !p.has ? "No active plan" : p.locked ? "Ended" : p.left != null && p.left <= 7 ? "Renewal due soon" : "Active";
+    const pay = p.d && p.d.pay_status ? ({ paid: "Paid", unpaid: "Unpaid", submitted: "Payment sent, waiting for AdFlare to confirm" }[p.d.pay_status] || "") : "";
+    const kv = (k, v) => v ? `<div class="ml-kv"><span>${k}</span><b>${v}</b></div>` : "";
+    const sub = `<div class="mh-sec"><h3>Your subscription</h3><div class="ml-card">
+      ${kv("Company", esc(displayName()))}${kv("Plan", p.has ? esc(p.name) : "None")}${kv("Billing", p.d && p.d.cycle ? esc(CYCLE_NAME[p.d.cycle] || p.d.cycle) : "")}
+      ${kv("Status", status)}${kv("Valid until", p.d && p.d.period_end ? esc(fmtLong(p.d.period_end)) + (p.left != null && p.left > 0 ? " (" + p.left + (p.left === 1 ? " day" : " days") + " left)" : "") : "")}${kv("Payment", pay)}
+      ${p.d && p.d.pending ? kv("Request", "A plan or renewal request is waiting for approval") : ""}</div></div>`;
+    const outLim = p.has ? planOutletLimit() : 0, accLim = p.has ? planAccountLimit() : 0, prodLim = planProductLimit();
+    const use = p.has ? `<div class="mh-sec"><h3>What you are using</h3>
+      ${usageBar("Outlets", OUTLETS.length, outLim)}${U.list && p.owner ? usageBar("Staff accounts", U.list.length, accLim) : `<p class="ml-line">Staff accounts allowed: <b>${accLim}</b></p>`}${usageBar("Products", (state.data.products || []).length, prodLim)}</div>` : "";
+    const feat = p.has ? (p.d.plan === "starter"
+      ? `<div class="mh-sec"><h3>Your Starter plan</h3><p class="ml-line">Every AFPOS feature is open: gift cards, quotations, online payments and orders, suppliers, purchase orders, receiving stock, landed costs, stock transfers and supply. Starter only has lower limits: up to 5,000 products, 1 outlet and 3 staff accounts. <b>Business</b> raises them.</p>${p.owner ? `<button type="button" class="btn btn-primary ml-up" data-action="plan-billing">${svgIcon("upgrade", 16)} Upgrade for higher limits</button>` : `<p class="ew-note">Ask your Super Admin to upgrade the plan.</p>`}</div>`
+      : `<div class="mh-sec"><h3>Your Business plan</h3><p class="ml-line">Every AFPOS feature is open: gift cards, quotations, online payments and orders, suppliers, purchase orders, receiving stock, landed costs, stock transfers and supply.</p></div>`)
+      : `<div class="mh-sec"><h3>Get started</h3><p class="ml-line">Choose a plan to unlock AFPOS.</p>${p.owner ? `<button type="button" class="btn btn-primary ml-up" data-action="plan-billing">${svgIcon("upgrade", 16)} Choose a plan</button>` : `<p class="ew-note">Ask your Super Admin to choose a plan.</p>`}</div>`;
+    const about = `<div class="mh-sec"><h3>About AFPOS</h3><p class="ml-line">AFPOS is AdFlare's point of sale: register, products, stock, customers, bills, expenses and reports. Your data is private to <b>${esc(displayName())}</b> and updates live on every device signed in to your company.</p></div>`;
+    const body = `<div class="ew-form mh">${sub}${use}${feat}${about}</div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-ew="me-help-open">Get help</button><button type="button" class="btn btn-primary" data-action="close-modal">Done</button></div>`;
+    return shell("Learn more", "ABOUT YOUR AFPOS", body);
   }
 
   /* ---------- Change password (own account), from the profile menu ---------- */
@@ -12216,7 +12365,7 @@ ${body}`);
     const t = getTpl();
     if (b.note) t.terms = `Note: ${b.note}` + (t.terms ? "\n" + t.terms : "");
     requestAnimationFrame(dtFit);
-    const body = `${rfReceiptBanner(b)}<div id="doc-print" data-no="${esc(doc.no)}"><div class="dtp-wrap"><div class="dtp-scale">${docHtml("invoice", doc, t)}</div></div></div><div class="modal-foot no-print">${dtZoomUI()}${dtPaperSelect()}<span class="dt-menu no-print"><button class="btn btn-secondary dt-menu-btn" type="button" data-dtm="toggle" aria-haspopup="true" aria-expanded="false">${svgIcon("print", 15)} Print <i class="dt-caret"></i></button><div class="dt-menu-list" role="menu"><div class="dt-menu-h">Print</div><button class="dt-mi" type="button" role="menuitem" data-ew="slip-print" data-id="${esc(b.id)}"><b>Receipt${rfEntries().some((y) => y && y.billId === b.id && y.status !== "Void") ? " + raffle coupon" : ""}</b><small>80mm slip${rfEntries().some((y) => y && y.billId === b.id && y.status !== "Void") ? " \u00b7 receipt with customer copy, drop copy separate" : ""}</small></button><button class="dt-mi" type="button" role="menuitem" data-dt-act="print"><b>Full invoice</b><small>Prints the page on the selected paper size</small></button></div></span><button class="btn btn-secondary" type="button" data-dt-act="download">${svgIcon("download", 15)} Download PDF</button><button class="btn btn-primary" type="button" data-action="close-modal">${m.fresh ? "New sale" : "Done"}</button></div>`;
+    const body = `${rfReceiptBanner(b)}<div id="doc-print" data-no="${esc(doc.no)}"><div class="dtp-wrap"><div class="dtp-scale">${docHtml("invoice", doc, t)}</div></div></div><div class="modal-foot no-print">${dtZoomUI()}${dtPaperSelect()}<span class="dt-menu no-print"><button class="btn btn-secondary dt-menu-btn" type="button" data-dtm="toggle" aria-haspopup="true" aria-expanded="false">${svgIcon("print", 15)} Print <i class="dt-caret"></i></button><div class="dt-menu-list" role="menu"><div class="dt-menu-h">Print</div><button class="dt-mi" type="button" role="menuitem" data-ew="slip-print" data-id="${esc(b.id)}"><b>Receipt${rfEntries().some((y) => y && y.billId === b.id && y.status !== "Void") ? " + raffle coupon" : ""}</b><small>80mm slip${rfEntries().some((y) => y && y.billId === b.id && y.status !== "Void") ? " \u00b7 receipt with customer copy, drop copy separate" : ""}</small></button>${rfEntries().some((y) => y && y.billId === b.id && y.status !== "Void") ? `<button class="dt-mi" type="button" role="menuitem" data-ew="slip-plain" data-id="${esc(b.id)}"><b>Receipt only</b><small>80mm slip \u00b7 no raffle coupon</small></button>` : ""}<button class="dt-mi" type="button" role="menuitem" data-dt-act="print"><b>Full invoice</b><small>Prints the page on the selected paper size</small></button></div></span><button class="btn btn-secondary" type="button" data-dt-act="download">${svgIcon("download", 15)} Download PDF</button><button class="btn btn-primary" type="button" data-action="close-modal">${m.fresh ? "New sale" : "Done"}</button></div>`;
     return shell(m.fresh ? "Sale complete" : "Receipt", m.fresh ? "SUCCESS" : "RECEIPT", body, { wide: true });
   }
   function renderOpenRegister(m) {
@@ -12855,6 +13004,10 @@ ${body}`);
         return renderEwRename(m);
       case "ew-pw":
         return renderEwPw(m);
+      case "me-help":
+        return renderMeHelp();
+      case "me-learn":
+        return renderMeLearn(m);
       case "rf-edit":
         return renderRfEdit(m);
       case "rf-fill":
@@ -13722,6 +13875,7 @@ ${body}`);
       }
       case "plan-billing":
         state.popover = null;
+        if (state.modal && /^me-/.test(state.modal.type)) state.modal = null;
         rootRender();
         if (window.openPlanBilling) window.openPlanBilling();
         return;
@@ -14889,7 +15043,7 @@ ${body}`);
     st.textContent = '.af-noplan [data-action="export-all-xlsx"],.af-noplan [data-action="export-all-json"],.af-noplan #np-exp{pointer-events:auto!important}' + '.af-noplan .sidebar,.af-noplan .topbar-left,.af-noplan .top-user,.af-noplan .mobile-scrim{pointer-events:none}'
       + '.af-noplan .sidebar{opacity:.55;filter:grayscale(.4)}'
       + '.af-noplan .page-content:not(:has(.pl-cur)):not(:has(.pl-gpt)){pointer-events:none;user-select:none}'
-      + '.af-noplan .pop-profile button:not([data-action="plan-billing"]):not([data-action="logout"]){opacity:.4;pointer-events:none}'
+      + '.af-noplan .pop-profile button:not([data-action="plan-billing"]):not([data-action="logout"]):not([data-ew="me-help"]):not([data-ew="me-learn"]){opacity:.4;pointer-events:none}'
       + '#np-bar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99970;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);padding:9px 9px 9px 16px;border-radius:16px;background:#111;color:#fff;font:13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.3);transition:opacity .2s,transform .2s}'
       + '#np-bar .np-t{min-width:0}'
       + '#np-bar .np-t b{font-weight:750}'
@@ -14909,7 +15063,7 @@ ${body}`);
     if (t.closest('[data-action="export-all-xlsx"],[data-action="export-all-json"],#np-exp')) return true;
     if (t.closest('.top-avatar,.modal-backdrop,#pb-ov,#pay-form,#pay-bar,#np-bar,#sub-lock,#sub-remind,.notification-btn,.pop-notif')) return true;
     var pb = t.closest('.pop-profile button');
-    if (pb) return pb.matches('[data-action="plan-billing"],[data-action="logout"]');
+    if (pb) return pb.matches('[data-action="plan-billing"],[data-action="logout"],[data-ew="me-help"],[data-ew="me-learn"]');
     if (t.closest('.pop-profile')) return true;
     if (t.closest('#page-content') && document.querySelector('#page-content .pl-cur, #page-content .pl-gpt')) return true;
     return false;

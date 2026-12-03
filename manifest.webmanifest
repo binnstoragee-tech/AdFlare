@@ -1,0 +1,17 @@
+{
+  "name": "AFPOS by AdFlare",
+  "short_name": "AFPOS",
+  "description": "AdFlare point-of-sale: sales, inventory, customers and reports.",
+  "id": "/pos",
+  "start_url": "/pos?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ef293b",
+  "icons": [
+    { "src": "/img/af-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/af-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/af-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
