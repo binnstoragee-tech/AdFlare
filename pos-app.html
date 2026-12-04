@@ -4610,8 +4610,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
   }
   function cartTotals() {
     const s = state.settings;
-    /* lines loaded from a quotation keep the quoted unit price as the FINAL price: GST is shown on the invoice but is not added on top */
-    const incl = !!s.pricesIncludeTax || (state.cart.length > 0 && state.cart.every((l) => l.quoteFinal));
+    /* quotation lines already carry price (ex or inc, matching the shop's tax setting) plus priceEx/priceInc, so they follow the same rule as every other line */
+    const incl = !!s.pricesIncludeTax;
     const subtotal = round2(state.cart.reduce((sum, l) => sum + l.price * l.quantity, 0));
     const dv = Math.max(0, num(state.cartDiscount));
     let discount = state.cartDiscountType === "percent" ? subtotal * Math.min(dv, 100) / 100 : Math.min(dv * curRate(), subtotal);   /* flat discount is typed in the company currency */
@@ -4827,7 +4827,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       if (l.net != null && num(l.qty) > 0) {
         fromEditor = true;
         const ex = num(l.net) / num(l.qty), inc = ex * (1 + taxRate / 100);
-        return { sku: l.sku, name: l.name, price: ex, priceEx: ex, priceInc: inc, quoteFinal: true, taxes: quoteTax, unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
+        return { sku: l.sku, name: l.name, price: pricesInc ? inc : ex, priceEx: ex, priceInc: inc, quoteFinal: true, taxes: quoteTax, unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
       }
       const eff = l.net != null && l.dType && l.dType !== "none" && num(l.qty) > 0 ? qlEff(l) : null;
       return { sku: l.sku, name: l.name, price: eff ?? num(l.price), priceEx: eff ?? l.priceEx ?? info?.ex, priceInc: eff != null ? round2(eff * (1 + num(state.settings.taxRate) / 100)) : l.priceInc ?? info?.inc, taxes: l.taxes || info?.taxes || [], unit: l.unit || info?.unit || "Pcs", unitScale: num(l.unitScale || l.unitQty || info?.scale) || 1, category: p?.category || "", quantity: l.qty };
@@ -4836,7 +4836,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     state.cartOnline = q.customer === ONLINE_CUST;
     state.cartQuote = q.id;
     /* a flat discount on a quotation is taken off BEFORE GST; when prices include GST, scale it so the total stays the same */
-    state.cartDiscount = q.discountValue > 0 ? String(q.discountValue) : "";   /* quoted prices are final, so the discount is taken off as typed */
+    state.cartDiscount = q.discountValue > 0 ? String(fromEditor && pricesInc && q.discountType !== "percent" ? round2(num(q.discountValue) * (1 + taxRate / 100)) : q.discountValue) : "";   /* the quotation's discount comes off BEFORE GST; the cart is GST-inclusive here, so scale a flat amount to keep the total the same */
     state.cartDiscountType = q.discountType === "percent" ? "percent" : "amount";
     save();
     return { message: `${q.id} loaded into the sale. Complete checkout to convert it.`, next: { view: "sell" } };
