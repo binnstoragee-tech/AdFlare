@@ -4191,7 +4191,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
             { name: "saleType", label: "Sale type", type: "select", options: row.method === "Transfer" ? ["Online order"] : ["Walk-in", "Online order"], value: row.channel === "Online" || row.method === "Transfer" ? "Online order" : "Walk-in" },
             ...(fixed ? [] : [{ name: "method", label: "Payment method", type: "select", options: mopts, value: mopts.includes(row.method) ? row.method : "Cash" }]),
             { name: "payBank", label: "Bank / app (optional)", type: "text", value: row.payBank || "" },
-            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Transfer, Cheque)", type: "text", value: row.payRef || "" },
+            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Cheque)", type: "text", value: row.payRef || "" },
             { name: "note", label: "Note (optional)", type: "text", value: row.note || "" }
           ], hint: "Fix a wrong Walk-in / Online choice or payment details. To change items or the amount, use Void or Refund, then make the sale again." }));
         }
@@ -4200,7 +4200,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
           list.push(A("layaway-complete", "Collect payment & complete", "check", { prompt: [
             { name: "method", label: "Payment method", type: "select", options: lmo, value: lmo[0] || "Cash" },
             { name: "payBank", label: "Bank / app (optional)", type: "text", value: "" },
-            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Transfer, Cheque)", type: "text", value: "" }
+            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Cheque)", type: "text", value: "" }
           ], hint: `Customer pays ${money(row.total)} now. The items are already set aside.` }));
           list.push(A("layaway-cancel", "Cancel layaway", "ban", { danger: true, confirm: "Cancel this layaway? The items go back into stock." }));
         }
@@ -4309,7 +4309,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         const method = row.method === "Credit" || row.method === "Gift card" ? row.method : String(values.method || row.method);
         const online = values.saleType === "Online order" || method === "Transfer";
         const bank = String(values.payBank || "").trim(), ref = String(values.payRef || "").trim();
-        if (["Card", "Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
+        if (["Card", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
         if (ref && method !== "Card") {
           const dup = d().bills.find((b) => b !== row && b.method === method && b.payRef && String(b.payRef).toLowerCase() === ref.toLowerCase() && String(b.payBank || "").toLowerCase() === bank.toLowerCase() && b.status !== "Voided" && b.status !== "Refunded");
           if (dup) return { error: "This reference was already used on bill " + dup.id + "." };
@@ -4337,7 +4337,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         const method = lmo.includes(values.method) ? values.method : lmo[0];
         if (!method) return { error: "No payment method is turned on in settings." };
         const bank = String(values.payBank || "").trim(), ref = String(values.payRef || "").trim();
-        if (["Card", "Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
+        if (["Card", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
         if (ref && method !== "Card") {
           const dup = d().bills.find((b) => b !== row && b.method === method && b.payRef && String(b.payRef).toLowerCase() === ref.toLowerCase() && String(b.payBank || "").toLowerCase() === bank.toLowerCase() && b.status !== "Voided" && b.status !== "Refunded");
           if (dup) return { error: "This reference was already used on bill " + dup.id + "." };
@@ -4740,7 +4740,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const pv = (k) => String(values[k] || "").trim();
     let pay = {};
     if (method === "Card") { if (!pv("cardRef")) { coErrField = "cardRef"; return "Enter the card approval / slip number."; } pay = { ref: pv("cardRef") }; }
-    if (method === "Transfer") { if (!pv("transferRef")) { coErrField = "transferRef"; return "Enter the transfer reference number."; } pay = { bank: pv("transferBank"), ref: pv("transferRef") }; }
+    if (method === "Transfer") { pay = { bank: pv("transferBank"), ref: pv("transferRef") }; }
     if (method === "Online") { if (!pv("onlineRef")) { coErrField = "onlineRef"; return "Enter the payment reference number."; } pay = { bank: pv("onlineApp"), ref: pv("onlineRef") }; }
     if (method === "Cheque") { if (!pv("chequeNo")) { coErrField = "chequeNo"; return "Enter the cheque number."; } if (!pv("chequeBank")) { coErrField = "chequeBank"; return "Enter the bank on the cheque."; } pay = { bank: pv("chequeBank"), ref: pv("chequeNo"), date: pv("chequeDate") }; }
     if (["Transfer", "Online", "Cheque"].includes(method) && !(pv("proofHd") || pv("proof"))) { coErrField = "proof"; return "Add the proof of payment photo (slip / screenshot)."; }
@@ -12400,7 +12400,7 @@ ${body}`);
       <div data-method-section="Gift card" ${sel === "Gift card" ? "" : "hidden"}><label class="form-field"><span>Gift card</span><select name="giftCode">${cards.map((g) => `<option value="${esc(g.code)}">${esc(g.code)} \xB7 ${money(g.balance)}</option>`).join("") || '<option value="">No active gift cards</option>'}</select></label></div>
       <div data-method-section="Credit" ${sel === "Credit" ? "" : "hidden"}><div class="preview-callout">${svgIcon("info", 16)} ${cust ? `${esc(cust.name)} has ${money(Math.max(0, avail))} credit available.` : "Select a saved customer on the Sell page to use credit."}</div></div>
       <div data-method-section="Card" ${sel === "Card" ? "" : "hidden"}><label class="form-field"><span>Approval / slip no. <i>*</i></span><input name="cardRef" class="${m.errField === "cardRef" ? "is-invalid" : ""}" value="${esc(m.values?.cardRef || "")}" /></label></div>
-      <div data-method-section="Transfer" ${sel === "Transfer" ? "" : "hidden"}><label class="form-field"><span>Bank / app</span><input name="transferBank" value="${esc(m.values?.transferBank || "")}" placeholder="e.g. BML, MIB, BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Transfer reference no. <i>*</i></span><input name="transferRef" class="${m.errField === "transferRef" ? "is-invalid" : ""}" value="${esc(m.values?.transferRef || "")}" /></label></div>
+      <div data-method-section="Transfer" ${sel === "Transfer" ? "" : "hidden"}><label class="form-field"><span>Bank / app</span><input name="transferBank" value="${esc(m.values?.transferBank || "")}" placeholder="e.g. BML, MIB, BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Transfer reference no. (optional)</span><input name="transferRef" class="${m.errField === "transferRef" ? "is-invalid" : ""}" value="${esc(m.values?.transferRef || "")}" /></label></div>
       <div data-method-section="Online" ${sel === "Online" ? "" : "hidden"}><label class="form-field"><span>Platform</span><input name="onlineApp" value="${esc(m.values?.onlineApp || "")}" placeholder="e.g. BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Payment reference no. <i>*</i></span><input name="onlineRef" class="${m.errField === "onlineRef" ? "is-invalid" : ""}" value="${esc(m.values?.onlineRef || "")}" /></label></div>
       <div data-method-section="Cheque" ${sel === "Cheque" ? "" : "hidden"}><label class="form-field"><span>Cheque number <i>*</i></span><input name="chequeNo" class="${m.errField === "chequeNo" ? "is-invalid" : ""}" value="${esc(m.values?.chequeNo || "")}" /></label><label class="form-field"><span>Bank <i>*</i></span><input name="chequeBank" class="${m.errField === "chequeBank" ? "is-invalid" : ""}" value="${esc(m.values?.chequeBank || "")}" /></label><label class="form-field"><span>Cheque date (optional)</span><input name="chequeDate" type="date" value="${esc(m.values?.chequeDate || "")}" /></label></div>
       <div data-proof-wrap ${["Transfer", "Online", "Cheque"].includes(sel) ? "" : "hidden"}>${photoFieldHtml("proof", "Proof of payment *", m.values?.proof || "", m.values?.proofHd || "", true, m.errField === "proof")}</div>
