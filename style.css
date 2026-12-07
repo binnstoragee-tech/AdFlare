@@ -1902,6 +1902,11 @@ footer {
   color: var(--steel-gray);
   transition: color 0.2s, border-color 0.2s, transform 0.2s, background 0.2s;
 }
+/* X and TikTok are solid logos that fill their box, so draw them a little smaller to match the other icons */
+.social-icon[aria-label="X"] svg { width: 15px; height: 15px; }
+.social-icon[aria-label="TikTok"] svg { width: 16px; height: 16px; }
+span.social-icon { cursor: default; }
+span.social-icon:hover { color: var(--steel-gray); border-color: var(--border); background: var(--card-bg); transform: none; }
 .social-icon svg {
   width: 17px;
   height: 17px;
@@ -1911,6 +1916,21 @@ footer {
   border-color: var(--primary-red);
   background: var(--primary-red);
   transform: translateY(-3px);
+}
+
+/* footer: smaller text on phones so the links fit on one line */
+@media (max-width: 600px) {
+  footer { padding: 36px 4%; gap: 18px; }
+  .footer-logo { font-size: 1.05rem; }
+  footer { padding-left: 3%; padding-right: 3%; }
+  /* always one line: the text scales down with the screen width instead of wrapping */
+  .footer-links { flex-wrap: nowrap; justify-content: center; gap: min(14px, 2vw); width: 100%; }
+  .footer-links a { font-size: min(0.7rem, 2.35vw); white-space: nowrap; }
+  .footer-copy { font-size: 0.68rem; }
+  .social-icon { width: 34px; height: 34px; }
+  .social-icon svg { width: 15px; height: 15px; }
+  .social-icon[aria-label="X"] svg { width: 13px; height: 13px; }
+  .social-icon[aria-label="TikTok"] svg { width: 14px; height: 14px; }
 }
 
 /* ============ FLOATING ACTION BUTTONS ============ */

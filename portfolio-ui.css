@@ -120,6 +120,9 @@
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 9999; }
 
+/* ---------- page change to Give Access: same circle reveal (see page-reveal.js) ---------- */
+@view-transition { navigation: auto; }
+
 /* ---------- command palette (Alt+K) ---------- */
 .af-pal { position: fixed; inset: 0; z-index: 10001; display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; background: rgba(0,0,0,.55); }
 .af-pal.is-on { display: flex; }

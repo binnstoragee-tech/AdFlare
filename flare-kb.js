@@ -10,7 +10,7 @@
   var LINKS = {
     wa: 'https://wa.me/9607862274',
     mail: 'mailto:adflare@gmail.com',
-    fb: 'https://www.facebook.com/profile.php?id=61572123664215',
+    fb: 'https://www.facebook.com/adflaree',
     ig: 'https://www.instagram.com/ad_flaree/'
   };
   function Q(t) { return { l: t, ask: t }; }
@@ -73,8 +73,8 @@
         a: "You can reach the team by:\n• WhatsApp or phone: +960 7862274\n• Email: adflare@gmail.com\nThey reply with next steps.",
         say: "You can reach the team on WhatsApp or phone at +960 7862274, or by email at adflare@gmail.com.",
         acts: [A.wa, A.mail] },
-      { id: 'social', w: 3, k: [/\binstagram\b/, /\binsta\b/, /\bfollow\b/, /\byour (facebook|fb) page\b/, /\bsocial (media )?(links?|accounts?)\b/],
-        a: "You can find AdFlare on Facebook and Instagram:", acts: [A.fb, A.ig] },
+      { id: 'social', w: 4, k: [/\binstagram\b/, /\binsta\b/, /\big\b/, /\bsocmed\b/, /\bsocials\b/, /\bsocial (media )?(links?|accounts?|pages?|handles?|platforms?|sites?)\b/, /\bsoc ?med\b/, /\bfollow\b/, /\byour (facebook|fb) (page|account|link)\b/, /\b(facebook|fb|instagram|ig|insta|tiktok|twitter) (link|profile|handle|username|url)\b/, /\b(link|page|account|profile) (of|ng|for|sa|to) (the |your |nyo |niyo )?(facebook|fb|instagram|ig|insta|tiktok)\b/, /\bare you (on|in) (facebook|fb|instagram|ig|tiktok|twitter|x)\b/, /\bwhere (can|do) (i|we) (find|see|follow|message) you\b/, /\bfind you (online|on)\b/, /\b(fb|facebook|ig|instagram) (nyo|niyo|n[ií]nyo)\b/, /\bsaan (ang|po ang) (fb|ig|facebook|instagram)\b/, /\bpa[- ]?link\b/, /\bsend (me )?(the )?(fb|facebook|ig|instagram) (link|page)\b/],
+        a: "You can find AdFlare on Facebook and Instagram:\n• Facebook: facebook.com/adflaree\n• Instagram: instagram.com/ad_flaree\nTikTok and X aren't live yet, so those two are the only ones for now.", say: "You can find AdFlare on Facebook at facebook dot com slash adflaree, and on Instagram as ad underscore flaree.", acts: [A.fb, A.ig] },
       { id: 'where', w: 2, k: [/\bwhere (are you|is adflare|do you)\b/, /\blocation\b/, /\boffice\b/, /\baddress\b/, /\bbased\b/],
         a: "I don't have an office address on file. Message the team on WhatsApp or email adflare@gmail.com and they'll tell you.", acts: [A.wa, A.mail] },
       { id: 'voice', w: 3, k: [/\bvoice\b/, /\bmute\b/, /\bspeak(ing)?\b/, /\bsound\b/, /\bloud(er)?\b/],
@@ -237,6 +237,8 @@
       { id: 'trial', w: 4, k: [/\bfree\b/, /\btrial\b/, /\bdemo\b/, /\btry (it|afpos)\b/, /\btest (it|afpos)\b/, /\bsample account\b/],
         a: "I don't have information about a free trial or demo on file. Every plan includes your first outlet, and you can ask the team on WhatsApp whether a demo is possible.",
         acts: [A.wa, Q('How much are the plans?')] },
+      { id: 'social', w: 4, k: [/\binstagram\b/, /\binsta\b/, /\big\b/, /\bsocmed\b/, /\bsocials\b/, /\bsocial (media )?(links?|accounts?|pages?|handles?|platforms?|sites?)\b/, /\bsoc ?med\b/, /\bfollow\b/, /\byour (facebook|fb) (page|account|link)\b/, /\b(facebook|fb|instagram|ig|insta|tiktok|twitter) (link|profile|handle|username|url)\b/, /\b(link|page|account|profile) (of|ng|for|sa|to) (the |your |nyo |niyo )?(facebook|fb|instagram|ig|insta|tiktok)\b/, /\bare you (on|in) (facebook|fb|instagram|ig|tiktok|twitter|x)\b/, /\bwhere (can|do) (i|we) (find|see|follow|message) you\b/, /\bfind you (online|on)\b/, /\b(fb|facebook|ig|instagram) (nyo|niyo|n[ií]nyo)\b/, /\bsaan (ang|po ang) (fb|ig|facebook|instagram)\b/, /\bpa[- ]?link\b/, /\bsend (me )?(the )?(fb|facebook|ig|instagram) (link|page)\b/],
+        a: "You can find AdFlare on Facebook and Instagram:\n• Facebook: facebook.com/adflaree\n• Instagram: instagram.com/ad_flaree\nTikTok and X aren't live yet, so those two are the only ones for now.", say: "You can find AdFlare on Facebook at facebook dot com slash adflaree, and on Instagram as ad underscore flaree.", acts: [A.fb, A.ig] },
       { id: 'contact', w: 2, k: [/\bcontact\b/, /\bcall (you|us|the team)\b/, /\bnumber\b/, /\be-?mail\b/, /\bwhatsapp\b/, /\breach\b/, /\btalk to\b/, /\bspeak to\b/, /\bhuman\b/, /\bteam\b/, /\bsupport\b/, /\bhelp me\b/, /\bkausapin\b/],
         a: "You can reach the AdFlare team by:\n• WhatsApp or phone: +960 7862274\n• Email: adflare@gmail.com\nThey reply with next steps.",
         say: "You can reach the team on WhatsApp or phone at +960 7862274, or by email at adflare@gmail.com.",

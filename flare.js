@@ -16,7 +16,7 @@
   var KB = (window.FLARE_KB || {})[SCOPE] || {};
   var VKEY = 'af_flare_voice', HKEY = 'af_flare_hint';
   var LINKS = {
-    fb: 'https://www.facebook.com/profile.php?id=61572123664215',
+    fb: 'https://www.facebook.com/adflaree',
     ig: 'https://www.instagram.com/ad_flaree/',
     wa: 'https://wa.me/9607862274',
     mail: 'mailto:adflare@gmail.com'
@@ -168,8 +168,8 @@
     { id: 'tour', w: 4, k: [/\btour\b/, /\bshow me around\b/, /\bguide me\b/, /\bwalk ?through\b/, /\bwalk me through\b/, /\bdemo\b/],
       a: IS_HOME ? "Sure! I'll walk you through the site. Sit back and watch." : "The tour is on the home page. Want me to take you there?",
       acts: IS_HOME ? [A.tour] : [{ l: 'Go to home page', go: 'index.html', main: 1 }] },
-    { id: 'social', w: 3, k: [/\binstagram\b/, /\binsta\b/, /\bfollow\b/, /\byour (facebook|fb) page\b/, /\bsocial (media )?(links?|accounts?)\b/],
-      a: "You can find us on Facebook and Instagram:", acts: [A.fb, A.ig] },
+    { id: 'social', w: 4, k: [/\binstagram\b/, /\binsta\b/, /\big\b/, /\bsocmed\b/, /\bsocials\b/, /\bsocial (media )?(links?|accounts?|pages?|handles?|platforms?|sites?)\b/, /\bsoc ?med\b/, /\bfollow\b/, /\byour (facebook|fb) (page|account|link)\b/, /\b(facebook|fb|instagram|ig|insta|tiktok|twitter) (link|profile|handle|username|url)\b/, /\b(link|page|account|profile) (of|ng|for|sa|to) (the |your |nyo |niyo )?(facebook|fb|instagram|ig|insta|tiktok)\b/, /\bare you (on|in) (facebook|fb|instagram|ig|tiktok|twitter|x)\b/, /\bwhere (can|do) (i|we) (find|see|follow|message) you\b/, /\bfind you (online|on)\b/, /\b(fb|facebook|ig|instagram) (nyo|niyo|n[ií]nyo)\b/, /\bsaan (ang|po ang) (fb|ig|facebook|instagram)\b/, /\bpa[- ]?link\b/, /\bsend (me )?(the )?(fb|facebook|ig|instagram) (link|page)\b/],
+      a: "You can find us on Facebook and Instagram:\n• Facebook: facebook.com/adflaree\n• Instagram: instagram.com/ad_flaree\nTikTok and X aren't live yet, so those two are the only ones for now.", say: "You can find AdFlare on Facebook at facebook dot com slash adflaree, and on Instagram as ad underscore flaree.", acts: [A.fb, A.ig] },
     { id: 'results', w: 2, k: [/\bresults?\b/, /\bguarantee\b/, /\broi\b/, /\bproof\b/, /\btestimonials?\b/, /\breviews?\b/, /\beffective\b/, /\bdoes it work\b/],
       a: "I can't promise specific numbers here, but every package comes with reporting so you can see what's working, and the Growth plan includes a monthly performance report and strategy review. For specifics, the team can walk you through it on a free strategy call.",
       acts: [A.wa, A.contact] },
