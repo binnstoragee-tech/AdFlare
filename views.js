@@ -22,7 +22,7 @@ export function renderSidebar() {
       const sub = isAll ? 'All branches' : company;
   return `
     <aside class="sidebar">
-      <div class="sidebar-head"><div class="brand-lockup"><img src="/img/favicon.png" alt="" /><span>adflare<small>POINT OF SALE</small></span></div><button class="icon-btn sidebar-close" type="button" data-action="close-nav" aria-label="Close navigation">${svgIcon('close', 19)}</button></div>
+      <div class="sidebar-head"><div class="brand-lockup"><img src="/img/favicon.png?v=3" alt="" /><span>adflare<small>POINT OF SALE</small></span></div><button class="icon-btn sidebar-close" type="button" data-action="close-nav" aria-label="Close navigation">${svgIcon('close', 19)}</button></div>
       <div class="outlet-switch-wrap"><button class="outlet-switch" type="button" data-action="outlet-menu" aria-expanded="${Boolean(state.outletMenuOpen)}"><span class="outlet-mark">AF</span><span class="outlet-info"><b>${mainTitle}</b><small>${sub}</small></span>${svgIcon('chevron', 15)}</button>${state.outletMenuOpen ? `<div class="outlet-menu" role="menu" aria-label="Choose branch">${OUTLET_CHOICES.map((o) => `<button type="button" role="menuitemradio" aria-checked="${state.outlet === o}" data-outlet-choice="${esc(o)}">${o === 'All branches' ? `<span class=\"outlet-opt\"><b>${company}</b><small>All branches</small></span>` : esc(o)}${state.outlet === o ? svgIcon('check', 14) : ''}</button>`).join('')}</div>` : ''}</div>
       <nav class="side-nav" aria-label="Main navigation">${nav}</nav>
       <div class="sidebar-footer">

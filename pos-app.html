@@ -1,19 +1,21 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="preconnect" href="https://gcvokgpzeaszbkiyidzr.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <script>window.AFS=(function(){var P="afpos.s:",ls=null,ss=null,mem={},TMP="afpos.tmp";try{ls=window.localStorage;ls.getItem("x")}catch(e){ls=null}try{ss=window.sessionStorage;ss.getItem("x")}catch(e){ss=null}function tmp(){try{return !!(ss&&ss.getItem(TMP))}catch(e){return false}}return{getItem:function(k){try{if(ss){var a=ss.getItem(P+k);if(a!==null&&a!==undefined)return a}}catch(e){}try{if(ls){var v=ls.getItem(P+k);return v===undefined?null:v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){v=String(v);try{if(tmp()&&ss){ss.setItem(P+k,v);return}}catch(e){}try{if(ls){ls.setItem(P+k,v);ss&&ss.removeItem(P+k);return}}catch(e){}mem[k]=v},removeItem:function(k){try{ss&&ss.removeItem(P+k)}catch(e){}try{if(!tmp())ls&&ls.removeItem(P+k)}catch(e){}delete mem[k]},keep:function(on){try{if(on){ss&&ss.removeItem(TMP)}else if(ss)ss.setItem(TMP,"1")}catch(e){}}}})();</script>
     <script>(function(){try{var e=AFS.getItem("afpos-session");if(!e)return;var t=localStorage.getItem("afpos-theme:"+e);if(t)document.documentElement.setAttribute("data-theme",t);var m=localStorage.getItem("afpos-mode:"+e)||"light";if(m==="system")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(m==="dark")document.documentElement.setAttribute("data-mode","dark")}catch(x){}})()</script>
-    <style>html.afgate #app{visibility:hidden}#afboot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f5f6f8;z-index:9999;font-family:Arial,Helvetica,sans-serif}#afboot .ab-t{font-size:28px;font-weight:800;color:#1d1d1f;text-align:center}#afboot .ab-t span{color:#d9232e}#afboot .ab-s{margin-top:10px;color:#777;font-size:13px;text-align:center}#afboot .ab-bar{margin:16px auto 0;width:160px;height:4px;border-radius:4px;background:#e4e6ea;overflow:hidden}#afboot .ab-bar i{display:block;height:100%;width:40%;background:#d9232e;border-radius:4px;animation:abm 1.1s ease-in-out infinite}@keyframes abm{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}</style>
-    <script>document.documentElement.classList.add("afgate");window.__afUngate=function(){document.documentElement.classList.remove("afgate");var b=document.getElementById("afboot");if(b)b.remove()}</script>
+    <style>html.afgate #app{visibility:hidden}#afboot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;background:#fff;background-image:radial-gradient(#c9ccd1 1px,transparent 1px);background-size:28px 28px;font-family:Inter,system-ui,Arial,sans-serif}html[data-mode="dark"] #afboot{background-color:#0f1115;background-image:radial-gradient(#26282d 1px,transparent 1px)}@media(min-width:701px){html[data-mode="dark"] #afboot{background-image:radial-gradient(#26282d .8px,transparent .8px)}}@media(min-width:1000px){html[data-mode="dark"] #afboot{background-image:radial-gradient(#26282d .6px,transparent .6px)}}#afboot .afb-in{display:grid;gap:18px;justify-items:center}#afboot .afb-in button{margin-top:4px;font:600 13px Inter,system-ui,Arial,sans-serif;padding:8px 16px;border:0;border-radius:999px;background:#ff2d2d;color:#fff;cursor:pointer}@media(min-width:701px){#afboot{background-image:radial-gradient(#c9ccd1 .8px,transparent .8px);background-size:22.4px 22.4px}#afboot .afb-in{zoom:.8}}@media(min-width:1000px){#afboot{background-image:radial-gradient(#c9ccd1 .6px,transparent .6px);background-size:16.8px 16.8px}#afboot .afb-in{zoom:.6}}#afboot .dots{display:grid;grid-template-columns:repeat(2,14px);grid-template-rows:repeat(2,14px);gap:10px;justify-content:center}#afboot .dots i{border-radius:50%;background:#ff2d2d;animation:afdot 2.5s ease-in-out infinite;will-change:transform,opacity}#afboot .dots i:nth-child(2){animation-delay:.5s}#afboot .dots i:nth-child(4){animation-delay:1s}#afboot .dots i:nth-child(3){animation-delay:1.5s}#afboot p{margin:0;font:500 13px Inter,system-ui,Arial,sans-serif;color:#555a60;letter-spacing:.01em}html[data-mode="dark"] #afboot p{color:#9aa0aa}@keyframes afdot{0%,100%{transform:scale(.45);opacity:.3}12%{transform:scale(.45);opacity:.3}24%,34%{transform:scale(1.25);opacity:1}48%{transform:scale(.45);opacity:.3}}@media(prefers-reduced-motion:reduce){#afboot .dots i{animation-duration:.01ms;animation-iteration-count:1}}</style>
+    <script>document.documentElement.classList.add("afgate");window.__afUngate=function(){document.documentElement.classList.remove("afgate")}</script>
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f4f5f7" />
     <meta name="robots" content="noindex, nofollow" />
     <title>AFPOS - Dashboard</title>
-    <link rel="icon" type="image/png" href="img/af-icon-48.png?v=2">
+    <link rel="icon" type="image/png" href="img/af-icon-48.png?v=3">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="apple-touch-icon" href="img/af-icon-180.png?v=2">
+    <link rel="apple-touch-icon" href="img/af-icon-180.png?v=3">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="AFPOS">
@@ -1511,11 +1513,12 @@ html[data-mode="dark"] .inv-days.d-warn{color:#e8b25a}html[data-mode="dark"] .in
     appearance:base-select;min-width:anchor-size(width);margin-block:4px;padding:4px;
     border:1px solid var(--line,#e7e9ed);border-radius:10px;background:var(--paper,#fff);color:var(--ink,#17191f);
     box-shadow:0 12px 30px rgba(14,17,24,.14);
-    opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top;
-    transition:opacity .16s ease,transform .16s ease,display .16s allow-discrete,overlay .16s allow-discrete
+    position-try-fallbacks:none;position-area:block-end span-inline-end;
+    opacity:0;transform:none;
+    transition:opacity .12s ease,display .12s allow-discrete,overlay .12s allow-discrete
   }
   select:not([multiple]):not([size])::picker(select):popover-open{opacity:1;transform:none}
-  @starting-style{select:not([multiple]):not([size])::picker(select):popover-open{opacity:0;transform:translateY(-4px) scale(.98)}}
+  @starting-style{select:not([multiple]):not([size])::picker(select):popover-open{opacity:0}}
   select:not([multiple]):not([size]) option{padding:7px 10px;border-radius:7px;font:inherit;cursor:pointer}
   select:not([multiple]):not([size]) option::checkmark{display:none}
   select:not([multiple]):not([size]) option:hover,select:not([multiple]):not([size]) option:focus-visible{background:var(--wash,#f4f5f7);outline:0}
@@ -1571,11 +1574,82 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
 
 </style>
 <style id="row-edge-fix">.table-scroll th:last-child,.table-scroll td:last-child{padding-right:30px}.table-scroll td.row-actions,.table-scroll th.row-actions{width:72px;padding-right:30px}.ew-tbl th:last-child,.ew-tbl td:last-child{padding-right:34px}.rf-tbl td.rf-act{padding-right:34px}.ew-card-h{padding-left:20px;padding-right:20px}.table-scroll{scrollbar-width:thin}.table-card .table-toolbar{padding-left:16px;padding-right:16px}.rf-cart small.rf-cs{display:block;margin-top:2px;font-size:10.5px;font-weight:500;opacity:.85}.rf-cart>span b{font-size:1.08em}</style>
+  <style id="qbar-compact">
+/* Quotations filter bar: smaller fields, labels and buttons */
+.card.ew-qbar{padding:10px 14px}
+.card.ew-qbar .ew-qgrid{gap:10px}
+.card.ew-qbar .ew-f{gap:3px;margin:0;font-size:11px}
+.card.ew-qbar .ew-f input,.card.ew-qbar .ew-f select{height:30px;font-size:12px;padding:0 9px;border-radius:8px}
+.card.ew-qbar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.card.ew-qbar .ew-qgrid{flex:1 1 420px;min-width:0}
+.card.ew-qbar .ew-qbtns{flex:0 0 auto;flex-wrap:nowrap;gap:6px;margin-top:0}
+.card.ew-qbar .ew-qbtns .btn{white-space:nowrap}
+.card.ew-qbar .ew-qbtns .btn{height:28px;min-height:0;padding:0 11px;font-size:11.5px;border-radius:8px;gap:6px}
+.card.ew-qbar .ew-qbtns .btn svg{width:13px;height:13px}
+</style>
+  <style id="detail-foot-acts">
+/* record details: the action buttons sit in the bottom bar, on one line, sized to fit the width (no Done button, the X closes it) */
+.modal-foot.modal-foot-acts{justify-content:stretch;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;padding:10px 14px 12px}
+.modal-foot.modal-foot-acts::-webkit-scrollbar{display:none}
+.modal-foot.modal-foot-acts .btn{flex:1 1 auto;justify-content:center;width:auto;margin:0;white-space:nowrap;height:30px;min-height:0;padding:0 7px;font-size:10.5px;gap:4px;border-radius:8px}
+.modal-foot.modal-foot-acts .btn svg{width:12px;height:12px;flex:0 0 auto}
+.modal-foot.cxd-foot{overflow:visible}
+.cxd-foot .cxd-hbtns{display:flex;flex:1 1 auto;flex-wrap:nowrap;gap:5px;justify-content:stretch;align-items:center}
+.cxd-foot .cxd-hbtns .btn{flex:1 1 auto}
+.cxd-foot .cxd-hbtns .pop-anchor{flex:0 0 auto}
+.cxd-foot .cxd-menu{top:auto;bottom:calc(100% + 6px);right:0;left:auto}
+.cxd-foot .cxd-more{width:30px;height:30px}
+</style>
+  <style id="ew-foot-right">
+/* loyalty / raffle forms: buttons on the right (Cancel, then the main button last), the hint stays on the left */
+.modal-foot.ew-foot{flex-wrap:nowrap;gap:12px;justify-content:flex-end}
+.modal-foot.ew-foot .modal-hint{order:0;flex:1 1 0;min-width:0;margin:0}
+.modal-foot.ew-foot .ew-foot-b{order:1;flex:0 0 auto;align-items:center}
+.modal-foot.ew-foot .ew-foot-b .form-error{order:-2;margin-right:6px}
+.modal-foot.ew-foot .ew-foot-b .btn-secondary{order:-1}
+</style>
   <script src="pwa.js" defer></script>
+<style id="fx-rates-css">
+.fx-panel{margin:6px 0 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper,#fff)}
+.fx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.fx-head h3{margin:0;font-size:14px}
+.fx-head p{margin:3px 0 0;font-size:12px;line-height:1.45;color:var(--muted,#737886)}
+.fx-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.6fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fx-row small{display:block;margin-bottom:2px;font-size:11px;color:var(--muted,#737886)}
+.fx-row b{display:block;font-size:14px}
+.fx-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.fx-btn{height:32px;padding:0 12px;font-size:12px;white-space:nowrap}
+.fx-note{font-size:12px;color:var(--muted,#737886)}
+.fx-ok{font-size:12px;font-weight:600;color:#12805c}
+.fx-hist{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.fx-hist-h{margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#737886)}
+.fx-hist-r{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:8px;padding:3px 0;font-size:12px}
+@media(max-width:560px){.fx-row{grid-template-columns:1fr 1fr}.fx-act{grid-column:1/-1;justify-content:flex-start}.fx-hist-r{grid-template-columns:1fr 1fr}}
+</style>
+<style id="top-lists-css">
+.home-grid>.top-trio{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--sp-3,13px);min-width:0}
+.top-trio>.card{display:flex;flex-direction:column;height:440px;min-width:0;min-height:0;overflow:hidden}
+.top-trio .card-head{flex:none}
+.top-trio .mini-table,.top-trio .stock-alert-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.top-trio .mini-person,.top-trio .stock-product{flex:1;min-width:0}
+.top-trio .mini-person b,.top-trio .mini-person small,.top-trio .stock-product b,.top-trio .stock-product small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-trio .mini-rank{flex:none;width:16px;color:#969aa4;font-size:8px;font-weight:750;text-align:center}
+.top-trio .mini-row{width:100%;text-align:left}
+.top-trio .product-thumb{width:44px;height:44px;overflow:hidden;padding:0;background:#fff}
+.top-trio .product-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+<style id="tile-align-css">
+/* product tiles: price + add button always sit on the same bottom line, whether or not a tile has a unit picker or photo */
+.product-grid{align-items:stretch}
+.product-tile{display:flex;flex-direction:column}
+.product-tile-info{flex:1;display:flex;flex-direction:column;min-height:0}
+.product-tile-info>div{margin-top:auto;padding-top:8px}
+.product-tile-info>.product-unit-picker{margin-top:5px;flex:none}
+</style>
 </head>
   <body>
-    <div id="afboot"><div><div class="ab-t">Ad<span>Flare</span> POS</div><div class="ab-bar"><i></i></div><div class="ab-s">Loading your dashboard...</div></div></div>
-    <script>setTimeout(function(){var b=document.getElementById("afboot");if(b)b.remove();},15000)</script>
+    <div id="afboot" role="status" aria-live="polite"><div class="afb-in"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="afbT">Loading…</p></div></div>
+    <script>setTimeout(function(){var b=document.getElementById("afboot"),a=document.getElementById("app");if(!b||(a&&a.children.length))return;var t=document.getElementById("afbT");if(t)t.textContent="Taking longer than usual…";var w=b.querySelector(".afb-in");if(w&&!w.querySelector("button")){var r=document.createElement("button");r.type="button";r.textContent="Retry";r.onclick=function(){location.reload()};w.appendChild(r)}},15000)</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <script src="supabase-config.js"></script>
     <script>
@@ -1672,7 +1746,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         { id: "bill-history", label: "Bill history", icon: "receipt" }
       ]
     },
-    { label: "Relationships", icon: "users", items: [{ id: "customers", label: "Customers", icon: "users" }, { id: "raffles", label: "Raffles", icon: "gift" }, { id: "users", label: "Users & Outlets", icon: "users" }] },
+    { label: "Relationships", icon: "users", items: [{ id: "customers", label: "Customers", icon: "users" }, { id: "raffles", label: "Raffles", icon: "gift" }, { id: "users", label: "Outlets & Users", icon: "users" }] },
     {
       label: "Catalog", icon: "box",
       items: [
@@ -1753,7 +1827,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     "loyalty-programs": { title: "Loyalty programs", subtitle: "Points customers earn on every purchase and spend at the register.", type: "loyalty" },
     supply: { title: "Supply", subtitle: "Supplier catalogues and quick reorders.", type: "supply" },
     activity: { title: "Activity history", subtitle: "Everything your team adds, changes and deletes, live. Restore anything removed by mistake. History is kept for 30 days.", type: "activity" },
-    users: { title: "Users & Outlets", subtitle: "Create admin accounts for your outlets and choose the outlet each one can access.", type: "users" },
+    users: { title: "Outlets & Users", subtitle: "Create admin accounts for your outlets and choose the outlet each one can access.", type: "users" },
     admin: { title: "Admin settings", subtitle: "Choose a settings area to configure in the future live phase.", type: "admin" },
     "settings-general": { title: "General settings", subtitle: "Store details and operating defaults.", type: "settings", key: "general" },
     "settings-products": { title: "Product settings", subtitle: "Catalog identifiers and default product behavior.", type: "settings", key: "products" },
@@ -1790,7 +1864,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     { id: "settings-ecommerce", label: "Ecommerce", detail: "Storefront and integrations", icon: "shopping" }
   ];
   var settingsFields = {
-    general: [["storeName", "Store name", "text"], ["address", "Address", "text"], ["phone", "Phone", "tel"], ["email", "Contact email", "email"], ["currency", "Company currency (POS shows this + USD)", "select", ["MVR", "PHP"]], ["usdRate", "USD rate (MVR per 1 USD)", "number"], ["phpRate", "PHP rate (MVR per 1 PHP)", "number"], ["timezone", "Time zone", "select", ["Indian/Maldives", "Asia/Manila", "UTC"]], ["hours", "Business hours", "text"]],
+    general: [["storeName", "Store name", "text"], ["address", "Address", "text"], ["phone", "Phone", "tel"], ["email", "Contact email", "email"], ["currency", "Company currency (POS shows both)", "select", [["MVR", "MVR + USD"], ["PHP", "PHP + USD"]]], ["usdRate", "USD rate (MVR per 1 USD)", "number"], ["phpRate", "PHP rate (MVR per 1 PHP)", "number"], ["timezone", "Time zone", "select", ["Indian/Maldives", "Asia/Manila", "UTC"]], ["hours", "Business hours", "text"]],
     products: [["skuPrefix", "SKU prefix", "text"], ["defaultUnit", "Default unit", "text"], ["allowNegativeStock", "Allow negative stock", "checkbox"]],
     inventory: [["lowStockThreshold", "Low-stock threshold", "number"], ["trackStock", "Track stock quantities", "checkbox"], ["valuationMethod", "Valuation method", "select", ["Average cost", "FIFO"]]],
     transfers: [["transferApproval", "Require approval", "checkbox"], ["autoReceive", "Auto-receive at destination", "checkbox"]],
@@ -2889,15 +2963,31 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     }
     throw err;
   }
-  async function cLoadRows(since) {
-    const cid = cloud.ctx.company_id, out = [];
-    for (let from = 0; ; from += 1000) {
-      let q = cSb().from("pos_rows").select("coll,rid,data,deleted,updated_at").eq("company_id", cid);
+  async function cLoadRows(since, cidOverride) {
+    const cid = cidOverride || cloud.ctx.company_id, out = [], PG = 1000;
+    const page = (from) => {
+      let q = cSb().from("pos_rows").select("coll,rid,data,deleted,updated_at", from === 0 && !since ? { count: "exact" } : undefined).eq("company_id", cid);
       q = since ? q.gte("updated_at", since) : q.eq("deleted", false).neq("coll", "auditLog");
-      const r = await q.order("updated_at", { ascending: true }).order("coll").order("rid").range(from, from + 999);
-      if (r.error) throw r.error;
-      out.push(...r.data);
-      if (r.data.length < 1000) break;
+      return q.order("updated_at", { ascending: true }).order("coll").order("rid").range(from, from + PG - 1);
+    };
+    const first = await page(0);
+    if (first.error) throw first.error;
+    out.push(...first.data);
+    if (first.data.length >= PG) {
+      /* full load: we know the total from the first page, so fetch every remaining page at the same time (was: one page after another) */
+      if (!since && typeof first.count === "number") {
+        const jobs = [];
+        for (let from = PG; from < first.count; from += PG) jobs.push(page(from));
+        const rest = await Promise.all(jobs);
+        rest.forEach((r) => { if (r.error) throw r.error; out.push(...r.data); });
+      } else {
+        for (let from = PG; ; from += PG) {
+          const r = await page(from);
+          if (r.error) throw r.error;
+          out.push(...r.data);
+          if (r.data.length < PG) break;
+        }
+      }
     }
     out.forEach((r) => { const t = Date.parse(r.updated_at); if (t > cloud.lastPull) cloud.lastPull = t; });
     return out;
@@ -3018,6 +3108,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       if (want[k] && SAMPLE_SETTINGS[k].indexOf(cur) >= 0 && cur !== want[k]) { state.settings[k] = want[k]; changed = true; }
     });
     if (changed) save();
+    return changed;
   }
   async function cloudLoad() {
     const sb = cSb();
@@ -3026,11 +3117,17 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     cloud.uid = ses.data && ses.data.session ? ses.data.session.user.id : null;
     /* start the user-settings query now, in parallel with pos_ctx and the rows (it only needs the user id) */
     const kvP = sb.from("pos_user_kv").select("key,data").eq("user_id", cloud.uid || "").then((x) => x, () => ({ error: true }));
+    /* the company id of this account is remembered from the last visit, so the rows are requested at the same time as pos_ctx (one round trip less); if pos_ctx says otherwise, they are loaded again */
+    let guessCid = "";
+    try { const g = String(AFS.getItem("afpos-cid") || ""); if (cloud.uid && g.indexOf(cloud.uid + "|") === 0) guessCid = g.slice(cloud.uid.length + 1); } catch (e) {}
+    const guessP = guessCid ? cLoadRows(null, guessCid).catch(() => null) : null;
     const c = await sb.rpc("pos_ctx");
     if (c.error) throw c.error;
     if (!c.data || !c.data.company_id) throw new Error("This account has no access.");
     cloud.ctx = c.data;
-    const rows = await cLoadRows(null);
+    try { if (cloud.uid) AFS.setItem("afpos-cid", cloud.uid + "|" + c.data.company_id); } catch (e) {}
+    let rows = guessP && guessCid === c.data.company_id ? await guessP : null;
+    if (!rows) rows = await cLoadRows(null);
     state.data = buildSeed();
     state.settings = clone(demoSettings);
     cloud.synced.clear();
@@ -3063,10 +3160,12 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     if (!kv.error) (kv.data || []).forEach((x) => { cloud.kv[x.key] = x.data; });
     deriveAll();
     migrateLegacyStock();
-    try { await acctFill(); } catch (e) {}
+    /* fills store name / phone / email from the profile: runs in the background so it no longer delays the first screen */
+    acctFill().then((ch) => { try { if (ch && app.children.length) rootRender(); } catch (e) {} }).catch(() => {});
     cloudLive();
   }
   function cloudFail(e) {
+    try { const ab = document.getElementById("afboot"); if (ab) ab.remove(); document.documentElement.classList.remove("afgate"); } catch (x) {}
     const m = String((e && e.message) || e || "");
     const hint = /pos_ctx|pos_rows|schema cache|does not exist/i.test(m) ? "The database is not set up yet. Run afpos-cloud-data.sql in Supabase once." : /no access/i.test(m) ? m : "Check your internet connection and try again.";
     try { console.error("AFPOS cloud load:", m); } catch (x) {}
@@ -4191,7 +4290,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
             { name: "saleType", label: "Sale type", type: "select", options: row.method === "Transfer" ? ["Online order"] : ["Walk-in", "Online order"], value: row.channel === "Online" || row.method === "Transfer" ? "Online order" : "Walk-in" },
             ...(fixed ? [] : [{ name: "method", label: "Payment method", type: "select", options: mopts, value: mopts.includes(row.method) ? row.method : "Cash" }]),
             { name: "payBank", label: "Bank / app (optional)", type: "text", value: row.payBank || "" },
-            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Cheque)", type: "text", value: row.payRef || "" },
+            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Transfer, Cheque)", type: "text", value: row.payRef || "" },
             { name: "note", label: "Note (optional)", type: "text", value: row.note || "" }
           ], hint: "Fix a wrong Walk-in / Online choice or payment details. To change items or the amount, use Void or Refund, then make the sale again." }));
         }
@@ -4200,7 +4299,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
           list.push(A("layaway-complete", "Collect payment & complete", "check", { prompt: [
             { name: "method", label: "Payment method", type: "select", options: lmo, value: lmo[0] || "Cash" },
             { name: "payBank", label: "Bank / app (optional)", type: "text", value: "" },
-            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Cheque)", type: "text", value: "" }
+            { name: "payRef", label: "Slip / cheque / reference no. (required for Card, Transfer, Cheque)", type: "text", value: "" }
           ], hint: `Customer pays ${money(row.total)} now. The items are already set aside.` }));
           list.push(A("layaway-cancel", "Cancel layaway", "ban", { danger: true, confirm: "Cancel this layaway? The items go back into stock." }));
         }
@@ -4309,7 +4408,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         const method = row.method === "Credit" || row.method === "Gift card" ? row.method : String(values.method || row.method);
         const online = values.saleType === "Online order" || method === "Transfer";
         const bank = String(values.payBank || "").trim(), ref = String(values.payRef || "").trim();
-        if (["Card", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
+        if (["Card", "Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
         if (ref && method !== "Card") {
           const dup = d().bills.find((b) => b !== row && b.method === method && b.payRef && String(b.payRef).toLowerCase() === ref.toLowerCase() && String(b.payBank || "").toLowerCase() === bank.toLowerCase() && b.status !== "Voided" && b.status !== "Refunded");
           if (dup) return { error: "This reference was already used on bill " + dup.id + "." };
@@ -4337,7 +4436,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
         const method = lmo.includes(values.method) ? values.method : lmo[0];
         if (!method) return { error: "No payment method is turned on in settings." };
         const bank = String(values.payBank || "").trim(), ref = String(values.payRef || "").trim();
-        if (["Card", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
+        if (["Card", "Transfer", "Online", "Cheque"].includes(method) && !ref) return { error: method === "Card" ? "Enter the card approval / slip number." : method === "Cheque" ? "Enter the cheque number." : "Enter the reference number for this payment method." };
         if (ref && method !== "Card") {
           const dup = d().bills.find((b) => b !== row && b.method === method && b.payRef && String(b.payRef).toLowerCase() === ref.toLowerCase() && String(b.payBank || "").toLowerCase() === bank.toLowerCase() && b.status !== "Voided" && b.status !== "Refunded");
           if (dup) return { error: "This reference was already used on bill " + dup.id + "." };
@@ -4628,33 +4727,22 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     }
     const net = round2(subtotal - discount - redeem), ratio = subtotal > 0 ? Math.max(0, net / subtotal) : 0;
     const service = round2(net * num(s.serviceFee) / 100);
-    let tax = 0; const taxBreakdown = {}; const exByIdx = [];
-    state.cart.forEach((l, li) => {
+    let tax = 0; const taxBreakdown = {};
+    state.cart.forEach((l) => {
       const p = l.sku ? productBySku(l.sku) : null, info = p ? pfSellInfo(p, l.unit) : null;
       const taxes = Array.isArray(l.taxes) ? l.taxes : info ? info.taxes : [{ name: `GST @ ${num(s.taxRate)}%`, type: "percent", rate: num(s.taxRate) }];
       const q = num(l.quantity), price = num(l.price), ex = l.priceEx != null ? num(l.priceEx) : (incl ? pfCalcEx(price, { taxes: taxes.map((t) => ({ ...t, on: true })) }) : price), inc = l.priceInc != null ? num(l.priceInc) : (incl ? price : pfCalcInc(ex, { taxes: taxes.map((t) => ({ ...t, on: true })) }));
       const lineTax = incl ? (inc - ex) * q * ratio : taxes.reduce((n, t) => n + (t.type === "fixed" ? num(t.rate) * q : ex * q * num(t.rate) / 100), 0) * ratio;
-      tax += lineTax; exByIdx[li] = ex;
+      tax += lineTax;
       taxes.forEach((t) => { const amount = incl ? (inc - ex) * q * ratio * (t.type === "fixed" ? num(t.rate) : ex * num(t.rate) / 100) / Math.max(.000001, taxes.reduce((a, z) => a + (z.type === "fixed" ? num(z.rate) : ex * num(z.rate) / 100), 0)) : (t.type === "fixed" ? num(t.rate) * q : ex * q * num(t.rate) / 100) * ratio; taxBreakdown[t.name] = round2((taxBreakdown[t.name] || 0) + amount); });
     });
     tax = round2(tax);
-    const taxAll = tax;
     const taxExempt = state.cartTaxMode === "none" && isSuperUser();
     const taxRemoved = taxExempt ? tax : 0;
     if (taxExempt) { tax = 0; for (const k of Object.keys(taxBreakdown)) delete taxBreakdown[k]; }
     const total = round2(incl ? net - taxRemoved + service : net + tax + service);
     const earned = LPR.on && customer && LPR.member(customer) ? LPR.earn(total) : 0;
-    /* Display figures, ex-tax like the quotation PDF: Sub Total (ex GST) - Discount + GST (+ service) = Total.
-       When prices include tax the cart subtotal above is tax-inclusive, so strip the tax out for what is shown/printed. */
-    let subEx = subtotal, discEx = discount, redeemEx = redeem;
-    if (incl && subtotal > 0) {
-      const exNet = round2(net - taxAll);
-      subEx = ratio > 0 ? round2(subtotal - taxAll / ratio) : subtotal;
-      const k = subEx / subtotal;
-      discEx = round2(discount * k);
-      redeemEx = round2(subEx - exNet - discEx);
-    }
-    return { subEx, discEx, redeemEx, exByIdx, subtotal, discount, redeem, pointsUsed, net, service, tax, taxBreakdown, taxExempt, taxRemoved, total, earned, units: state.cart.reduce((n, l) => n + l.quantity, 0), customer };
+    return { subtotal, discount, redeem, pointsUsed, net, service, tax, taxBreakdown, taxExempt, taxRemoved, total, earned, units: state.cart.reduce((n, l) => n + l.quantity, 0), customer };
   }
   function paymentMethods() {
     const s = state.settings;
@@ -4740,7 +4828,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
     const pv = (k) => String(values[k] || "").trim();
     let pay = {};
     if (method === "Card") { if (!pv("cardRef")) { coErrField = "cardRef"; return "Enter the card approval / slip number."; } pay = { ref: pv("cardRef") }; }
-    if (method === "Transfer") { pay = { bank: pv("transferBank"), ref: pv("transferRef") }; }
+    if (method === "Transfer") { if (!pv("transferRef")) { coErrField = "transferRef"; return "Enter the transfer reference number."; } pay = { bank: pv("transferBank"), ref: pv("transferRef") }; }
     if (method === "Online") { if (!pv("onlineRef")) { coErrField = "onlineRef"; return "Enter the payment reference number."; } pay = { bank: pv("onlineApp"), ref: pv("onlineRef") }; }
     if (method === "Cheque") { if (!pv("chequeNo")) { coErrField = "chequeNo"; return "Enter the cheque number."; } if (!pv("chequeBank")) { coErrField = "chequeBank"; return "Enter the bank on the cheque."; } pay = { bank: pv("chequeBank"), ref: pv("chequeNo"), date: pv("chequeDate") }; }
     if (["Transfer", "Online", "Cheque"].includes(method) && !(pv("proofHd") || pv("proof"))) { coErrField = "proof"; return "Add the proof of payment photo (slip / screenshot)."; }
@@ -4762,9 +4850,8 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       chequeDate: pay.date || "",
       cashier: userName(),
       cashierLogin: String(state.user || ""),
-      subtotal: t.subEx,
-      subtotalEx: true,
-      discount: round2(t.discEx + t.redeemEx),
+      subtotal: t.taxExempt && state.settings.pricesIncludeTax ? round2(t.subtotal - t.taxRemoved) : t.subtotal,
+      discount: round2(t.discount + t.redeem),
       serviceFee: t.service,
       tax: t.tax,
       total: t.total,
@@ -4772,7 +4859,7 @@ button.inv-kpi.is-on{border-color:#ef2b3a;box-shadow:0 0 0 3px rgba(239,41,59,.1
       sessionId: session.id,
       status: layaway ? "Layaway" : method === "Credit" ? "Pending" : "Completed",
       ...(layaway ? { layaway: true, paid: 0, earnOnComplete: t.earned } : {}),
-      lines: state.cart.map((l, li) => ({ sku: l.sku, name: l.name, price: l.price, priceEx: l.priceEx != null ? l.priceEx : (state.settings.pricesIncludeTax ? t.exByIdx[li] : undefined), priceInc: l.priceInc, qty: l.quantity, unit: l.unit || "Pcs", unitScale: Math.max(1, num(l.unitScale) || 1), stockQty: num(l.quantity) * Math.max(1, num(l.unitScale) || 1), taxes: Array.isArray(l.taxes) ? l.taxes.map((x) => ({ ...x })) : [] })),
+      lines: state.cart.map((l) => ({ sku: l.sku, name: l.name, price: l.price, priceEx: l.priceEx, priceInc: l.priceInc, qty: l.quantity, unit: l.unit || "Pcs", unitScale: Math.max(1, num(l.unitScale) || 1), stockQty: num(l.quantity) * Math.max(1, num(l.unitScale) || 1), taxes: Array.isArray(l.taxes) ? l.taxes.map((x) => ({ ...x })) : [] })),
       taxMode: state.settings.pricesIncludeTax ? "inclusive" : "exclusive",
       taxBreakdown: t.taxBreakdown,
       taxLabel: t.taxExempt ? "No GST" : Object.keys(t.taxBreakdown || {}).join(", ") || `GST @ ${num(state.settings.taxRate)}%`,
@@ -5831,7 +5918,7 @@ ${body}`);
     { v: "quotations", n: "Quotations", k: ["quotation", "quote", "estimate", "price offer"], t: "<b>Quotations</b> let you prepare a price quote for a customer with a valid-until date, before it becomes a sale." },
     { v: "bill-history", n: "Bill history", k: ["bill history", "bills", "receipt", "invoice history", "void", "refund", "past sale", "old sale", "reprint"], t: "<b>Bill history</b> lists every completed, pending and void bill. Search it to find a past sale, check who created it and how it was paid." },
     { v: "customers", n: "Customers", k: ["customer", "client", "suki", "loyalty points", "credit account", "utang"], t: "<b>Customers</b> keeps each profile with contact details, visits, loyalty points and any outstanding balance, so you can see who owes you." },
-    { v: "users", n: "Users & Outlets", k: ["user", "staff", "employee account", "admin account", "add cashier", "permission", "access"], t: "<b>Users &amp; Outlets</b> is where the Super Admin creates admin accounts and chooses which outlet each person can access." },
+    { v: "users", n: "Outlets & Users", k: ["user", "staff", "employee account", "admin account", "add cashier", "permission", "access"], t: "<b>Outlets &amp; Users</b> is where the Super Admin creates admin accounts and chooses which outlet each person can access." },
     { v: "products", n: "Products", k: ["product", "item", "sku", "price list", "add product", "catalog", "barcode"], t: "<b>Products</b> is your catalog: SKU, name, category, price and stock on hand. Add or edit items here and they are ready to sell." },
     { v: "categories", n: "Categories", k: ["category", "categories", "group products"], t: "<b>Categories</b> organise your catalog so products are easier to find and report on." },
     { v: "inventory", n: "Inventory", k: ["inventory", "stock level", "stock health", "stock movement", "on hand"], t: "<b>Inventory</b> shows stock health at a glance: what is in stock, running low or out, plus recent movement." },
@@ -7530,7 +7617,8 @@ ${body}`);
         cardStep(0), cardStep(1), cardStep(2), cardStep(3), cardStep(4), cardStep(5), cardStep(6), cardStep(7),
         { n: "Sales chart", t: ".sales-chart-card", fx: .5, fy: .35, text: "Your sales over time. Tap a point on the line to see that moment in detail. The menu on the right switches it to transactions or average sale.", then: function () { var e = $("[data-chart-metric]"); return e && (e.closest("label") || e); }, fx2: .5, fy2: .5 },
         { n: "Sales count", t: ".sales-count-card", fx: .5, fy: .35, text: "How many sales happened in each part of the period, and the average per day." },
-        { n: "Recent bills", t: ".recent-card", fx: .5, fy: .3, text: "Your latest bills. Tap one to see its details, or View all to open bill history.", then: ".recent-card .text-action", fx2: .5, fy2: .5 },
+        { n: "Top customers", t: ".top-customers-card", fx: .5, fy: .3, text: "Your 10 best customers by sales in the period you picked. Tap one to see their details, or View all to open the customer list.", then: ".top-customers-card .text-action", fx2: .5, fy2: .5 },
+        { n: "Top products", t: ".top-products-card", fx: .5, fy: .3, text: "Your 10 best selling products by revenue. Tap one to see its details, or View all to open the full product report.", then: ".top-products-card .text-action", fx2: .5, fy2: .5 },
         { n: "Stock", t: ".low-stock-card", fx: .5, fy: .3, text: "Items that are running low or out of stock, so you know what to reorder." },
       ].concat(howTo(), [
         { n: "Done", lazy: 1, pre: onView("home"), t: ".brand-banner .flare-chip-tour", fx: .5, fy: .5, mood: "excited", text: function () { var nm = ""; try { nm = flFirstName(); } catch (e) {} return "That is how your store works" + (nm ? ", " + nm : "") + "! Tap Take a tour any time to see it again, or just ask me what a page does."; } }
@@ -7916,6 +8004,7 @@ ${body}`);
     });
     return { start: start, regDemo: regDemo, reportDemo: reportDemo, stop: function () { stop(false); }, running: function () { return running; } };
   })();
+  function homeThumb(p) { return `<span class="product-thumb">${p && p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" />` : svgIcon("box", 18)}</span>`; }
   function renderHome(meta) {
     const m = homeMetrics();
     const range = m.range;
@@ -7947,7 +8036,27 @@ ${body}`);
       ["Voids", String(m.voidCount), money(m.voidAmount), "close", "rose", state.period.toLowerCase(), "bill-history", "Voided"]
     ];
     const recent = state.data.bills.filter(outletMatches).slice(0, 4);
-    const low = state.data.products.filter((p) => num(p.stockQty) <= num(state.settings.lowStockThreshold)).slice(0, 4);
+    const low = state.data.products.filter((p) => num(p.stockQty) <= num(state.settings.lowStockThreshold)).slice(0, 50);
+    /* top 10 customers (by sales) and top 10 products (by revenue) for the selected period and outlet */
+    const custMap = new Map();
+    billsIn(range).filter(isSale).forEach((b) => {
+      const nm = String(b.customer || "").trim();
+      if (!nm || /^walk-?in/i.test(nm)) return;
+      const e = custMap.get(nm) || { name: nm, total: 0, bills: 0 };
+      e.total += Number(b.total) || 0; e.bills += 1; custMap.set(nm, e);
+    });
+    const topCust = [...custMap.values()].sort((a, b) => b.total - a.total).slice(0, 10);
+    const topProd = productPerformance(range).filter((r) => r.quantity > 0).slice(0, 10);
+    const topCustRows = topCust.map((c, i) => {
+      const ci = state.data.customers.findIndex((x) => x.name === c.name);
+      const inner = `<span class="mini-rank">${i + 1}</span><span class="mini-avatar">${esc(c.name.split(" ").map((x) => x[0]).slice(0, 2).join(""))}</span><span class="mini-person"><b>${esc(c.name)}</b><small>${c.bills} bill${c.bills === 1 ? "" : "s"}</small></span><span class="mini-amount">${money(c.total)}</span>`;
+      return ci >= 0 ? `<button type="button" class="mini-row mini-click" data-action="detail" data-key="customers" data-index="${ci}">${inner}</button>` : `<div class="mini-row">${inner}</div>`;
+    }).join("");
+    const topProdRows = topProd.map((r, i) => {
+      const pi = state.data.products.findIndex((x) => x.sku === r.sku);
+      const inner = `<span class="mini-rank">${i + 1}</span>${homeThumb(state.data.products[pi])}<span class="mini-person"><b>${esc(r.name)}</b><small>${esc(r.quantity)} sold${r.sku ? ` \xB7 ${esc(r.sku)}` : ""}</small></span><span class="mini-amount">${money(r.revenue)}</span>`;
+      return pi >= 0 ? `<button type="button" class="mini-row mini-click" data-action="detail" data-key="products" data-index="${pi}">${inner}</button>` : `<div class="mini-row">${inner}</div>`;
+    }).join("");
     const ml = { sales: "Net sales", count: "Transactions", average: "Average sale" };
     const chartTitle = { sales: "Net sales", count: "Transactions", average: "Average sale" }[sel];
     return `${pageHeading(meta, `${periodSelect()}`)}
@@ -7957,8 +8066,11 @@ ${body}`);
       <article class="card sales-chart-card"><div class="card-head"><div><h2>${chartTitle}</h2><p>${esc(state.period)} \xB7 ${esc(state.outlet)}</p></div><label class="select-plain"><select data-chart-metric aria-label="Chart metric" style="border:0;background:transparent;font:inherit;color:inherit;cursor:pointer">${Object.entries(ml).map(([k, v]) => `<option value="${k}" ${sel === k ? "selected" : ""}>${v}</option>`).join("")}</select></label></div><div class="chart-legend"><span><i class="legend-dot red"></i> ${chartTitle}</span><span class="lc-hint">Select a point to see its sales</span></div>${lineChart(main, isMoney, tip, pick)}</article>
       <article class="card sales-count-card"><div class="card-head"><div><h2>Sales count</h2><p>Transactions \xB7 ${esc(state.period)}</p></div><span class="count-total">${total.toLocaleString()} <small>total</small></span></div>${barChart(counts, tip, pick)}<div class="count-summary"><span>Average per day</span><b>${total ? Math.max(1, Math.round(total / days)) : 0} bills</b></div></article>
       ${renderSalesPanel(pick, still)}
-      <article class="card recent-card"><div class="card-head"><div><h2>Recent bills</h2><p>Latest transactions</p></div><button type="button" class="text-action" data-view="bill-history">View all ${svgIcon("arrow", 15)}</button></div><div class="mini-table">${recent.map((b) => `<button type="button" class="mini-row mini-click" data-action="detail" data-key="bills" data-index="${state.data.bills.indexOf(b)}"><span class="mini-avatar">${esc(b.customer.split(" ").map((x) => x[0]).slice(0, 2).join(""))}</span><span class="mini-person"><b>${esc(b.customer)}</b><small>${esc(b.id)} \xB7 ${esc(fmtDate(b.date))}</small></span><span class="mini-amount">${money(b.total)}</span><span class="status-pill ${statusClass(b.status)}">${esc(b.status)}</span></button>`).join("") || '<div class="empty-state">No bills yet.</div>'}</div></article>
-      <article class="card low-stock-card"><div class="card-head"><div><h2>Stock to review</h2><p>Items running low or out</p></div><button type="button" class="text-action" data-view="inventory">Inventory ${svgIcon("arrow", 15)}</button></div><div class="stock-alert-list">${low.map((p) => `<button type="button" class="stock-alert-row mini-click" data-action="detail" data-key="products" data-index="${state.data.products.indexOf(p)}"><span class="product-thumb">${svgIcon("box", 18)}</span><span class="stock-product"><b>${esc(p.name)}</b><small>${esc(p.sku)} \xB7 ${esc(p.category)}</small></span><span class="stock-qty ${num(p.stockQty) === 0 ? "out" : ""}">${num(p.stockQty) === 0 ? "Out" : `${esc(p.stockQty)} left`}</span></button>`).join("") || '<div class="empty-state">Stock levels look healthy.</div>'}</div></article>
+      <div class="top-trio">
+        <article class="card recent-card top-customers-card"><div class="card-head"><div><h2>Top 10 customers</h2><p>By sales \xB7 ${esc(state.period)}</p></div><button type="button" class="text-action" data-view="customers">View all ${svgIcon("arrow", 15)}</button></div><div class="mini-table">${topCustRows || '<div class="empty-state">No customer sales in this period.</div>'}</div></article>
+        <article class="card recent-card top-products-card"><div class="card-head"><div><h2>Top 10 products</h2><p>By revenue \xB7 ${esc(state.period)}</p></div><button type="button" class="text-action" data-view="order-products">View all ${svgIcon("arrow", 15)}</button></div><div class="mini-table">${topProdRows || '<div class="empty-state">No product sales in this period.</div>'}</div></article>
+      <article class="card low-stock-card"><div class="card-head"><div><h2>Stock to review</h2><p>Items running low or out</p></div><button type="button" class="text-action" data-view="inventory">Inventory ${svgIcon("arrow", 15)}</button></div><div class="stock-alert-list">${low.map((p) => `<button type="button" class="stock-alert-row mini-click" data-action="detail" data-key="products" data-index="${state.data.products.indexOf(p)}">${homeThumb(p)}<span class="stock-product"><b>${esc(p.name)}</b><small>${esc(p.sku)} \xB7 ${esc(p.category)}</small></span><span class="stock-qty ${num(p.stockQty) === 0 ? "out" : ""}">${num(p.stockQty) === 0 ? "Out" : `${esc(p.stockQty)} left`}</span></button>`).join("") || '<div class="empty-state">Stock levels look healthy.</div>'}</div></article>
+      </div>
     </section>`;
   }
   function renderSell(meta) {
@@ -8046,7 +8158,7 @@ ${body}`);
     <div class="cart-discount"><label><span>Discount</span><input type="number" min="0" step="any" data-cart-discount placeholder="0" value="${esc(state.cartDiscount)}" /></label><select data-cart-discount-type aria-label="Discount type"><option value="amount" ${state.cartDiscountType === "amount" ? "selected" : ""}>${curCode()}</option><option value="percent" ${state.cartDiscountType === "percent" ? "selected" : ""}>%</option></select></div>
     <div class="cart-fxrow${isSuperUser() ? "" : " one"}">${isSuperUser() ? `<label><span>Tax</span><select data-cart-tax aria-label="Tax option"><option value="gst" ${state.cartTaxMode !== "none" ? "selected" : ""}>GST (default)</option><option value="none" ${state.cartTaxMode === "none" ? "selected" : ""}>No GST</option></select></label>` : ""}<label><span>Customer pays in</span><select data-cart-paycur aria-label="Pay currency">${payCurSelectHtml(state.cartPayCur)}</select></label></div>${state.cartPayCur === "USD" ? `<div class="cart-fxinfo"><span>Customer pays <b>${state.cartPayCur} ${(t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></span><label><small>1 USD = ${curCode()}</small><input type="number" min="0" step="any" data-cart-fx value="${esc(round2(cartFx() / curRate()))}" aria-label="${state.cartPayCur} rate" /></label></div>` : ""}
     ${canRedeem ? `<label class="cart-redeem"><input type="checkbox" data-cart-redeem ${state.redeemPoints ? "checked" : ""} /><span>Redeem points <small>(${cust.loyalty} available)</small></span></label>` : ""}
-    <div class="cart-summary"><div><span>Subtotal</span><b>${money(t.subEx)}</b></div>${t.discount ? `<div><span>Discount</span><b>\u2212${money(t.discEx)}</b></div>` : ""}${t.redeem ? `<div><span>Points redeemed (${t.pointsUsed})</span><b>\u2212${money(t.redeemEx)}</b></div>` : ""}${t.service ? `<div><span>Service fee (${s.serviceFee}%)</span><b>${money(t.service)}</b></div>` : ""}<div><span>${s.pricesIncludeTax ? "" : "Tax "}(${Object.keys(t.taxBreakdown || {}).join(", ") || `GST @ ${s.taxRate}%`})</span><b>${money(t.tax)}</b></div><div class="cart-total"><span>Total</span><strong>${money(t.total)}</strong></div>${state.cartPayCur === "USD" ? `<div class="cart-total"><span>Total in USD</span><strong style="color:#16a34a">USD ${(t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>` : ""}</div>
+    <div class="cart-summary"><div><span>Subtotal</span><b>${money(t.subtotal)}</b></div>${t.discount ? `<div><span>Discount</span><b>\u2212${money(t.discount)}</b></div>` : ""}${t.redeem ? `<div><span>Points redeemed (${t.pointsUsed})</span><b>\u2212${money(t.redeem)}</b></div>` : ""}${t.service ? `<div><span>Service fee (${s.serviceFee}%)</span><b>${money(t.service)}</b></div>` : ""}<div><span>${s.pricesIncludeTax ? "Tax included" : "Tax"} (${Object.keys(t.taxBreakdown || {}).join(", ") || `GST @ ${s.taxRate}%`})</span><b>${money(t.tax)}</b></div><div class="cart-total"><span>Total</span><strong>${money(t.total)}</strong></div>${state.cartPayCur === "USD" ? `<div class="cart-total"><span>Total in USD</span><strong style="color:#16a34a">USD ${(t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>` : ""}</div>
     <button class="btn btn-primary btn-wide checkout-button" type="button" data-action="checkout" ${!state.cart.length ? "disabled" : ""}>${svgIcon("card", 17)} Checkout <span>${state.cartPayCur === "USD" ? state.cartPayCur + " " + (t.total / cartFx()).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : money(t.total)}</span></button>
     <button class="btn btn-secondary btn-wide" type="button" data-action="save-quote" ${!state.cart.length ? "disabled" : ""}>${svgIcon("sale", 16)} Save as quotation</button>
     ${rfCartHint(t.total)}<p class="cart-footnote">${t.earned ? `Earns ${t.earned} loyalty points \xB7 ` : ""}Payments are recorded manually</p></aside>`;
@@ -8905,21 +9017,9 @@ ${body}`);
     if (paid > 0 && paid < tot) return "PARTIALLY PAID (" + dtAmt(paid) + " of " + dtAmt(tot) + ")";
     return "NOT PAID";
   }
-  /* Ex-tax view of a bill (prices-include-tax shops): unit prices ex GST, Sub Total ex GST, so Sub Total + GST = Total like the quotation.
-     New bills already store subtotal/discount ex-tax (subtotalEx); older ones are converted from total - tax. */
-  function billExView(b) {
-    const inc = b.taxMode === "inclusive";
-    const lp = (l) => inc && l.priceEx != null && num(l.priceEx) > 0 ? round2(num(l.priceEx)) : l.price;
-    let subtotal = b.subtotal ?? b.total, discount = num(b.discount);
-    if (inc && !b.subtotalEx && num(b.tax) > 0 && b.subtotal != null) {
-      const netInc = round2(num(b.subtotal) - discount), exNet = round2(num(b.total) - num(b.serviceFee) - num(b.tax));
-      if (netInc > 0) { const k = exNet / netInc; subtotal = round2(num(b.subtotal) * k); discount = round2(subtotal - exNet); }
-    }
-    return { subtotal, discount, lp };
-  }
   function dtFromBill(b) {
-    const c = customerByName(b.customer), ev = billExView(b);
-    return { payStatus: dtPayStatus(b), no: b.id, date: dtDate(b.date), extra: [...(b.cashier ? [`Issued By: ${b.cashier}`] : []), `Payment: ${b.method || "\u2014"}`, `Status: ${b.status}`], partyLabel: "Customer", party: b.customer, phone: (c && (c.mobile || c.phone)) || "", address: (c && c.address) || "", tin: (c && c.tin) || "", lines: (b.lines || []).map((l) => ({ name: l.name, sku: l.sku, code: l.code || l.sku, unit: l.unit, unitScale: l.unitScale, unitQty: l.unitQty || l.unitScale, qty: l.qty, price: ev.lp(l), serials: l.serials, batches: l.batches, parts: l.parts })), subtotal: ev.subtotal, discount: ev.discount, serviceFee: num(b.serviceFee), tax: num(b.tax), taxLabel: b.taxLabel, total: b.total, fx: b.payCurrency && b.payCurrency !== "MVR" && num(b.fxRate) > 0 ? { cur: b.payCurrency, rate: num(b.fxRate) } : null };
+    const c = customerByName(b.customer);
+    return { payStatus: dtPayStatus(b), no: b.id, date: dtDate(b.date), extra: [...(b.cashier ? [`Issued By: ${b.cashier}`] : []), `Payment: ${b.method || "\u2014"}`, `Status: ${b.status}`], partyLabel: "Customer", party: b.customer, phone: (c && (c.mobile || c.phone)) || "", address: (c && c.address) || "", tin: (c && c.tin) || "", lines: (b.lines || []).map((l) => ({ name: l.name, sku: l.sku, code: l.code || l.sku, unit: l.unit, unitScale: l.unitScale, unitQty: l.unitQty || l.unitScale, qty: l.qty, price: l.price, serials: l.serials, batches: l.batches, parts: l.parts })), subtotal: b.subtotal ?? b.total, discount: num(b.discount), serviceFee: num(b.serviceFee), tax: num(b.tax), taxLabel: b.taxLabel, total: b.total, fx: b.payCurrency && b.payCurrency !== "MVR" && num(b.fxRate) > 0 ? { cur: b.payCurrency, rate: num(b.fxRate) } : null };
   }
   function dtFromQuote(q) {
     /* Quotation math: Sub Total = sum of the line totals (unit price x quantity), GST is added on top, Total = Sub Total - Discount + GST */
@@ -9459,7 +9559,7 @@ ${body}`);
     pl.style.transform = "translateX(" + x + "px)";
     window.__plPos = { x: x, w: w };
   }
-  if (!window.__plPillObs) { window.__plPillObs = new MutationObserver(function () { plPill(); }); window.__plPillObs.observe(document.documentElement, { childList: true, subtree: true }); }
+  if (!window.__plPillObs) { var __plQ = 0; window.__plPillObs = new MutationObserver(function () { if (__plQ) return; __plQ = requestAnimationFrame(function () { __plQ = 0; plPill(); }); }); window.__plPillObs.observe(document.documentElement, { childList: true, subtree: true }); }
   function planLimits(tier) {
     return '<dl class="pl-lim">' + PLANS[tier].limits.map((l) => "<dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd>").join("") + "</dl>";
   }
@@ -9680,16 +9780,72 @@ ${body}`);
     return shell(title, "DOCUMENT", body, { wide: true });
   }
 
+  /* ---- daily exchange rates (Settings > General): today's market rate, Apply / Don't apply, and the last 7 days ---- */
+  var fxLive = { date: "", status: "idle", usd: 0, php: 0 };
+  var fxSkip = {};
+  var FX_LOG_KEY = "afpos-fxlog";
+  function fxToday() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function fxR4(n) { return Math.round(Number(n) * 10000) / 10000; }
+  function fxFmt(n) { return Number(n) > 0 ? String(fxR4(n)) : "-"; }
+  function fxLogGet() { try { const a = JSON.parse(localStorage.getItem(FX_LOG_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function fxLogAdd(d, usd, php) { try { const a = fxLogGet().filter((r) => r && r.d !== d); a.push({ d, usd, php }); localStorage.setItem(FX_LOG_KEY, JSON.stringify(a.slice(-14))); } catch (e) {} }
+  function fxPanelHtml() {
+    const today = fxToday();
+    const live = fxLive.date === today ? fxLive : { status: "idle" };
+    const sup = isSuperUser();
+    const rows = [["usd", "1 USD", usdRate()], ["php", "1 PHP", phpRate()]];
+    const body = rows.map(([k, one, mine]) => {
+      const mk = live.status === "ok" ? live[k] : 0;
+      let right = "";
+      if (live.status === "loading") right = `<span class="fx-note">Checking today's rate...</span>`;
+      else if (live.status === "error") right = `<span class="fx-note">Could not load today's rate. Press Refresh, or type your own rate above.</span>`;
+      else if (mk && Math.abs(mk - mine) < 0.00005) right = `<span class="fx-ok">Your rate matches today's rate</span>`;
+      else if (mk) {
+        const skipped = fxSkip[k] === today;
+        right = (skipped ? `<span class="fx-note">Keeping your rate</span>` : "") + `<button type="button" class="btn btn-primary fx-btn" data-action="fx-apply" data-cur="${k}" ${sup ? "" : "disabled"}>Apply</button>` + (skipped ? "" : `<button type="button" class="btn btn-secondary fx-btn" data-action="fx-skip" data-cur="${k}">Don't apply</button>`);
+      }
+      return `<div class="fx-row"><div class="fx-name"><small>Today's market rate</small><b>${one} = ${mk ? fxFmt(mk) : "..."} MVR</b></div><div class="fx-mine"><small>Your rate</small><b>${fxFmt(mine)} MVR</b></div><div class="fx-act">${right}</div></div>`;
+    }).join("");
+    const log = fxLogGet().slice().reverse().slice(0, 7);
+    const hist = log.length ? `<div class="fx-hist"><div class="fx-hist-h">Rate each day</div>${log.map((r) => `<div class="fx-hist-r"><span>${esc(r.d)}</span><span>1 USD = ${fxFmt(r.usd)} MVR</span><span>1 PHP = ${fxFmt(r.php)} MVR</span></div>`).join("")}</div>` : "";
+    return `<div class="fx-head"><div><h3>Today's exchange rates</h3><p>${live.status === "ok" ? esc(today) + " \xB7 " : ""}Press Apply to use today's rate, or Don't apply to keep yours. You can also type your own rate in the fields above.</p></div><button type="button" class="btn btn-secondary fx-btn" data-action="fx-refresh">Refresh</button></div>${body}${hist}`;
+  }
+  function fxRepaint() { const el = document.getElementById("fx-panel"); if (el) el.innerHTML = fxPanelHtml(); }
+  async function fxFetch(force) {
+    const today = fxToday();
+    if (!force && fxLive.date === today && fxLive.status !== "idle") return;
+    fxLive = { date: today, status: "loading", usd: 0, php: 0 };
+    fxRepaint();
+    let usd = 0, php = 0;
+    try {
+      const r = await fetch("https://open.er-api.com/v6/latest/USD");
+      const j = await r.json();
+      const m = Number(j && j.rates && j.rates.MVR), pp = Number(j && j.rates && j.rates.PHP);
+      if (m > 0 && pp > 0) { usd = m; php = m / pp; }
+    } catch (e) {}
+    if (!(usd > 0)) {
+      try {
+        const r = await fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json");
+        const j = await r.json();
+        const m = Number(j && j.usd && j.usd.mvr), pp = Number(j && j.usd && j.usd.php);
+        if (m > 0 && pp > 0) { usd = m; php = m / pp; }
+      } catch (e) {}
+    }
+    if (usd > 0 && php > 0) { fxLive = { date: today, status: "ok", usd: fxR4(usd), php: fxR4(php) }; fxLogAdd(today, fxLive.usd, fxLive.php); }
+    else fxLive = { date: today, status: "error", usd: 0, php: 0 };
+    fxRepaint();
+  }
   function renderSettings(meta) {
     if (meta.key === "appearance") return renderAppearance(meta);
     if (meta.key === "documents") return renderDocTemplate(meta);
     if (meta.key === "plans") return renderPlans(meta);
     const fields = settingsFields[meta.key] || [];
+    if (meta.key === "general" && fxLive.date !== fxToday()) setTimeout(() => fxFetch(false), 0);
     const sec = settingsSections.find((x) => x.id === state.view);
     const soon = meta.key === "onlineOrders";
     const hint = meta.key === "products" ? skuExampleHtml(state.settings.skuPrefix) : meta.key === "general" ? '<p class="field-hint">Display currency only changes how amounts are shown (1 USD = ' + esc(String(usdRate())) + ' MVR, 1 PHP = ' + esc(String(phpRate())) + ' MVR). MVR is the default. Stored amounts stay in MVR.</p>' : "";
     return `${pageHeading(meta, `<button class="btn btn-secondary" type="button" data-view="admin">${svgIcon("arrow", 16)} All settings</button>`)}<section class="settings-layout"><aside class="card settings-nav"><div class="settings-nav-title">Settings</div>${settingsSections.map((x) => `<button class="settings-nav-item ${x.id === state.view ? "active" : ""}" type="button" data-view="${x.id}">${svgIcon(x.icon, 16)}${esc(x.label)}</button>`).join("")}</aside>
-    <article class="card settings-form-card"><div class="settings-card-head"><span class="setting-icon">${svgIcon(sec?.icon || "settings", 19)}</span><div><h2>${esc(meta.title)}</h2><p>${esc(meta.subtitle)}</p></div></div><form data-form="settings">${soon ? '<div style="margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--line);color:var(--amber);font-size:13px"><b>Coming soon.</b> These options switch on when your online store is connected.</div>' : ""}<fieldset ${soon ? "disabled" : ""} style="border:0;margin:0;padding:0;min-width:0;${soon ? "opacity:.55" : ""}"><div class="settings-fields">${fields.map(([k, label, type, opts]) => settingField(k, label, type, opts)).join("")}</div></fieldset>${hint}<div class="settings-save-row"><span>${soon ? "Not available yet." : "Saved to your account and applied live across the whole app and all devices."}</span>${soon ? "" : '<button class="btn btn-primary" type="submit">Save settings</button>'}</div></form></article></section>`;
+    <article class="card settings-form-card"><div class="settings-card-head"><span class="setting-icon">${svgIcon(sec?.icon || "settings", 19)}</span><div><h2>${esc(meta.title)}</h2><p>${esc(meta.subtitle)}</p></div></div><form data-form="settings">${soon ? '<div style="margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--line);color:var(--amber);font-size:13px"><b>Coming soon.</b> These options switch on when your online store is connected.</div>' : ""}<fieldset ${soon ? "disabled" : ""} style="border:0;margin:0;padding:0;min-width:0;${soon ? "opacity:.55" : ""}"><div class="settings-fields">${fields.map(([k, label, type, opts]) => settingField(k, label, type, opts)).join("")}</div></fieldset>${meta.key === "general" ? `<div class="fx-panel" id="fx-panel">${fxPanelHtml()}</div>` : ""}${hint}<div class="settings-save-row"><span>${soon ? "Not available yet." : "Saved to your account and applied live across the whole app and all devices."}</span>${soon ? "" : '<button class="btn btn-primary" type="submit">Save settings</button>'}</div></form></article></section>`;
   }
   /* Plain-language SKU example shown under "SKU prefix"; it redraws while the prefix is being typed. */
   function skuExampleHtml(prefix) {
@@ -9706,7 +9862,7 @@ ${body}`);
     const lock = CUR_KEYS.indexOf(key) >= 0 && !isSuperUser();
     if (lock) label += " (Super Admin only)";
     if (type === "checkbox") return `<label class="setting-check"><input type="checkbox" name="${esc(key)}" ${value ? "checked" : ""} /><span class="toggle"><i></i></span><span>${esc(label)}</span></label>`;
-    if (type === "select") return `<label class="form-field"><span>${esc(label)}</span><select name="${esc(key)}" ${lock ? "disabled" : ""}>${options.map((o) => `<option ${String(value) === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+    if (type === "select") return `<label class="form-field"><span>${esc(label)}</span><select name="${esc(key)}" ${lock ? "disabled" : ""}>${options.map((o) => { const ov = Array.isArray(o) ? o[0] : o, ol = Array.isArray(o) ? o[1] : o; return `<option value="${esc(ov)}" ${String(value) === ov ? "selected" : ""}>${esc(ol)}</option>`; }).join("")}</select></label>`;
     return `<label class="form-field"><span>${esc(label)}</span><input name="${esc(key)}" ${lock ? "disabled" : ""} type="${esc(type)}" value="${esc(value)}" placeholder="${esc(SETTING_PH[key] || "")}" ${type === "number" ? 'min="0" step="any"' : ""} /></label>`;
   }
   /* ---- set the stock of ALL products at once (this outlet). Asks first (Cancel / Yes), then offers Undo. ---- */
@@ -10113,7 +10269,7 @@ ${body}`);
     const limit = cxLimit(row), pts = Math.max(0, num(row.loyalty)), loyaltyOn = state.settings.enabled !== false;
     const tier = pts >= 350 ? "Gold" : pts >= 150 ? "Silver" : "Member";
     const menu = m.menu ? `<div class="pop pop-more cxd-menu" role="menu"><button type="button" role="menuitem" data-action="cx-adj-points" ${loyaltyOn ? "" : "disabled"}>${svgIcon("star", 16)} Adjust Loyalty</button><button type="button" role="menuitem" data-action="cx-adj-credit">${svgIcon("cash", 16)} Adjust Credit</button><button type="button" role="menuitem" class="cxd-del" data-action="delete-record" data-key="customers" data-index="${index}">${svgIcon("trash", 16)} Delete</button></div>` : "";
-    const head = `<div class="cxd-head"><div class="cxd-hbtns"><button type="button" class="btn btn-primary" data-action="cx-settle" ${out > 0 ? "" : "disabled"} title="${out > 0 ? "Receive a payment for the unpaid bills" : "Nothing to settle"}">${svgIcon("cash", 15)} Settle Bills</button><button type="button" class="btn btn-secondary" data-action="edit-record" data-key="customers" data-index="${index}">${svgIcon("edit", 15)} Edit</button><button type="button" class="btn btn-secondary" data-action="cx-statement">${svgIcon("receipt", 15)} Statement</button><div class="pop-anchor"><button type="button" class="icon-btn cxd-more" data-action="cx-dmenu" aria-haspopup="menu" aria-expanded="${Boolean(m.menu)}" aria-label="More actions">${svgIcon("dots", 18)}</button>${menu}</div></div></div>`;
+    const head = `<div class="modal-foot modal-foot-acts cxd-foot"><div class="cxd-hbtns"><button type="button" class="btn btn-primary" data-action="cx-settle" ${out > 0 ? "" : "disabled"} title="${out > 0 ? "Receive a payment for the unpaid bills" : "Nothing to settle"}">${svgIcon("cash", 15)} Settle Bills</button><button type="button" class="btn btn-secondary" data-action="edit-record" data-key="customers" data-index="${index}">${svgIcon("edit", 15)} Edit</button><button type="button" class="btn btn-secondary" data-action="cx-statement">${svgIcon("receipt", 15)} Statement</button><div class="pop-anchor"><button type="button" class="icon-btn cxd-more" data-action="cx-dmenu" aria-haspopup="menu" aria-expanded="${Boolean(m.menu)}" aria-label="More actions">${svgIcon("dots", 18)}</button>${menu}</div></div></div>`;
     const details = `<section class="cxd-card"><h3 class="cxd-h">Details</h3><div class="cxd-grid"><div>
       <h4>Basic Information</h4>${cxdKv("Customer Id", esc(cxdCode(row)))}${cxdKv("Name", esc(row.name || "\u2014"))}${cxdKv("Tax Number", row.tin ? esc(row.tin) : cxdDash)}${cxdKv("ID Card No.", row.idCard ? esc(row.idCard) : cxdDash)}${cxdKv("Mobile", row.mobile ? esc(row.mobile) : cxdDash)}${cxdKv("Email", row.email ? esc(row.email) : cxdDash)}${cxdKv("Address", row.address ? esc(row.address) : cxdDash)}${cxdKv("Birthday", row.birthday ? esc(fmtDate(row.birthday, false)) : cxdDash)}${cxdKv("Status", `<span class="status-pill ${statusClass(row.status || "Active")}">${esc(row.status || "Active")}</span>`)}${row.note ? cxdKv("Note", esc(row.note)) : ""}
       <h4>Totals</h4>${cxdKv("Total Spent", money(spent))}${cxdKv("Total Outstanding", `<span class="${out > 0 ? "cx-owes" : ""}">${money(out)}</span>`)}${cxdKv("Visits", esc(num(row.visits)))}
@@ -10123,9 +10279,9 @@ ${body}`);
       <h4>Timestamps</h4>${cxdKv("Created", cxdStamped(row.joinedAt, row.createdBy))}${cxdKv("Updated", cxdStamped(row.updatedAt || row.joinedAt, row.updatedBy || row.createdBy))}
     </div></div></section>`;
     const tabs = CXD_TABS.map(([id, label]) => [id, label + (id === "comments" ? ((d().customerNotes || []).filter((x) => x && x.cust === row._rid).length ? ` (${(d().customerNotes || []).filter((x) => x && x.cust === row._rid).length})` : "") : "")]);
-    const body = `<div class="cxd">${head}${details}${tabbed(tabs, m.tab || "bills", cxdPanel(m, row))}</div>`;
+    const body = `<div class="cxd">${details}${tabbed(tabs, m.tab || "bills", cxdPanel(m, row))}</div>`;
     /* the small window is a sibling of the drawer (not inside it), so it stays centred and is not clipped by the sliding drawer */
-    return shell(String(row.name || "Customer"), "CUSTOMER", `${body}<div class="modal-foot"><span class="modal-hint">Saved automatically \u00B7 updates live</span><button class="btn btn-secondary" type="button" data-action="close-modal">Done</button></div>`, { wide: true }) + (m.sub ? cxdSub(m, row) : "");
+    return shell(String(row.name || "Customer"), "CUSTOMER", `${body}${head}`, { wide: true }) + (m.sub ? cxdSub(m, row) : "");
   }
   /* small dialogs that sit on top of the customer page (Settle, Adjust, Statement) */
   function cxdSub(m, row) {
@@ -10708,7 +10864,7 @@ ${body}`);
     if (!p) return shell("Members", "LOYALTY", `<div class="empty-state">This program no longer exists.</div>`);
     const q = String(m.q || "").toLowerCase(), mem = p.members || [];
     const rows = (d().customers || []).filter((c) => c && c.name && (!q || String(c.name).toLowerCase().includes(q) || String(c.mobile || "").includes(q))).map((c) => `<label class="ew-mem"><input type="checkbox" data-ew-mem="${esc(c._rid || cStamp(c))}" ${mem.indexOf(c._rid) >= 0 ? "checked" : ""} /><span><b>${esc(c.name)}</b><small>${esc(c.mobile || c.email || "")}</small></span><em>${ewNum(c.loyalty)} pts</em></label>`).join("");
-    return shell("Members · " + p.name, "LOYALTY", `<div class="ew-form"><p class="ew-note">${p.autoEnrol !== false ? "This program enrols every customer automatically." : "Only the customers ticked here earn and spend points."}</p><label class="ew-f"><span>Find a customer</span><input data-ew-memq placeholder="Name or phone" value="${esc(m.q || "")}" /></label><div class="ew-memlist">${rows || '<div class="empty-state">No customers found.</div>'}</div></div><div class="modal-foot"><span class="modal-hint">Saved automatically · updates live</span><button type="button" class="btn btn-secondary" data-action="close-modal">Done</button></div>`, { wide: true });
+    return shell("Members · " + p.name, "LOYALTY", `<div class="ew-form"><p class="ew-note">${p.autoEnrol !== false ? "This program enrols every customer automatically." : "Only the customers ticked here earn and spend points."}</p><label class="ew-f"><span>Find a customer</span><input data-ew-memq placeholder="Name or phone" value="${esc(m.q || "")}" /></label><div class="ew-memlist">${rows || '<div class="empty-state">No customers found.</div>'}</div></div><div class="modal-foot"><span class="modal-hint">Saved automatically · updates live</span></div>`, { wide: true });
   }
   function lpSave(m) {
     const v = m.v, name = String(v.name || "").trim();
@@ -10914,13 +11070,12 @@ ${body}`);
     if (!lg) { try { const tp = getTpl(); if (tp && tp.logo) lg = { logo: tp.logo, logoSize: 40 }; } catch (e) {} }
     const logo = lg ? `<div class="c" style="margin-bottom:2mm"><img src="${esc(lg.logo)}" alt="" style="width:${num(lg.logoSize) > 0 ? Math.min(100, Math.max(10, num(lg.logoSize))) : 40}%;max-width:100%;height:auto" /></div>` : "";
     const x = (v) => esc(v == null ? "" : v), mm = (a, c) => `<div class="m"><span>${a}</span><span>${c}</span></div>`;
-    const bx = billExView(b);
-    const lines = (b.lines || []).map((l) => { const q = num(l.qty), pr = num(bx.lp(l)); return `<div class="it"><b>${x(l.name)}</b><div class="m"><span>${q} x ${x(money(pr))}</span><span>${x(money(round2(q * pr)))}</span></div></div>`; }).join("");
-    const disc = bx.discount, fee = num(b.serviceFee), tax = num(b.tax);
+    const lines = (b.lines || []).map((l) => { const q = num(l.qty), pr = num(l.price); return `<div class="it"><b>${x(l.name)}</b><div class="m"><span>${q} x ${x(money(pr))}</span><span>${x(money(round2(q * pr)))}</span></div></div>`; }).join("");
+    const disc = num(b.discount), fee = num(b.serviceFee), tax = num(b.tax);
     return `<div class="slip">${logo}<h1>${x(displayName())}</h1>${(b.outlet || OUTLETS[0]) ? `<div class="c">${x(b.outlet || OUTLETS[0])}</div>` : ""}<hr>
       ${mm("Receipt no.", x(b.id))}${mm("Date", x(dtDate(b.date)))}${b.cashier ? mm("Issued by", x(b.cashier)) : ""}${b.customer ? mm("Customer", x(b.customer)) : ""}<hr>
       ${lines}<hr>
-      ${mm("Subtotal", x(money(bx.subtotal)))}${disc > 0 ? mm("Discount", "-" + x(money(disc))) : ""}${fee > 0 ? mm("Service fee", x(money(fee))) : ""}${tax > 0 ? mm(x(b.taxLabel || "Tax"), x(money(tax))) : ""}
+      ${mm("Subtotal", x(money(b.subtotal ?? b.total)))}${disc > 0 ? mm("Discount", "-" + x(money(disc))) : ""}${fee > 0 ? mm("Service fee", x(money(fee))) : ""}${tax > 0 ? mm(x(b.taxLabel || "Tax"), x(money(tax))) : ""}
       <div class="m tot"><span>TOTAL</span><span>${x(money(b.total))}</span></div>${mm("Payment", x(b.method || "\u2014"))}<hr>
       <div class="f">Thank you for shopping with us!</div><div class="pw">AFPOS by AdFlare</div></div>`;
   }
@@ -11777,7 +11932,7 @@ ${body}`);
       EDITABLE.has(m.key) && !catalogBlocked(m.key) ? `<button type="button" class="btn btn-secondary" data-action="edit-record" data-key="${esc(m.key)}" data-index="${m.index}">${svgIcon("edit", 15)} Edit</button>` : "",
       DELETABLE.has(m.key) && !catalogBlocked(m.key) ? `<button type="button" class="btn btn-danger" data-action="delete-record" data-key="${esc(m.key)}" data-index="${m.index}">${svgIcon("trash", 15)} Delete</button>` : ""
     ].join("");
-    return shell(String(title), "DETAILS", `${detailBody(m)}<div class="modal-actions">${buttons}</div><div class="modal-foot"><span class="modal-hint">Saved automatically</span><button class="btn btn-secondary" type="button" data-action="close-modal">Done</button></div>`, { wide: true, headExtra: isQuote ? renderQuoteBar(m, row) : "" });
+    return shell(String(title), "DETAILS", `${detailBody(m)}${buttons ? `<div class="modal-foot modal-foot-acts">${buttons}</div>` : ""}`, { wide: true, headExtra: isQuote ? renderQuoteBar(m, row) : "" });
   }
   function renderForm(m, mode) {
     const row = mode === "edit" ? state.data[m.key][m.index] : null;
@@ -12400,7 +12555,7 @@ ${body}`);
       <div data-method-section="Gift card" ${sel === "Gift card" ? "" : "hidden"}><label class="form-field"><span>Gift card</span><select name="giftCode">${cards.map((g) => `<option value="${esc(g.code)}">${esc(g.code)} \xB7 ${money(g.balance)}</option>`).join("") || '<option value="">No active gift cards</option>'}</select></label></div>
       <div data-method-section="Credit" ${sel === "Credit" ? "" : "hidden"}><div class="preview-callout">${svgIcon("info", 16)} ${cust ? `${esc(cust.name)} has ${money(Math.max(0, avail))} credit available.` : "Select a saved customer on the Sell page to use credit."}</div></div>
       <div data-method-section="Card" ${sel === "Card" ? "" : "hidden"}><label class="form-field"><span>Approval / slip no. <i>*</i></span><input name="cardRef" class="${m.errField === "cardRef" ? "is-invalid" : ""}" value="${esc(m.values?.cardRef || "")}" /></label></div>
-      <div data-method-section="Transfer" ${sel === "Transfer" ? "" : "hidden"}><label class="form-field"><span>Bank / app</span><input name="transferBank" value="${esc(m.values?.transferBank || "")}" placeholder="e.g. BML, MIB, BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Transfer reference no. (optional)</span><input name="transferRef" class="${m.errField === "transferRef" ? "is-invalid" : ""}" value="${esc(m.values?.transferRef || "")}" /></label></div>
+      <div data-method-section="Transfer" ${sel === "Transfer" ? "" : "hidden"}><label class="form-field"><span>Bank / app</span><input name="transferBank" value="${esc(m.values?.transferBank || "")}" placeholder="e.g. BML, MIB, BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Transfer reference no. <i>*</i></span><input name="transferRef" class="${m.errField === "transferRef" ? "is-invalid" : ""}" value="${esc(m.values?.transferRef || "")}" /></label></div>
       <div data-method-section="Online" ${sel === "Online" ? "" : "hidden"}><label class="form-field"><span>Platform</span><input name="onlineApp" value="${esc(m.values?.onlineApp || "")}" placeholder="e.g. BML Mobile Pay, m-Faisaa" /></label><label class="form-field"><span>Payment reference no. <i>*</i></span><input name="onlineRef" class="${m.errField === "onlineRef" ? "is-invalid" : ""}" value="${esc(m.values?.onlineRef || "")}" /></label></div>
       <div data-method-section="Cheque" ${sel === "Cheque" ? "" : "hidden"}><label class="form-field"><span>Cheque number <i>*</i></span><input name="chequeNo" class="${m.errField === "chequeNo" ? "is-invalid" : ""}" value="${esc(m.values?.chequeNo || "")}" /></label><label class="form-field"><span>Bank <i>*</i></span><input name="chequeBank" class="${m.errField === "chequeBank" ? "is-invalid" : ""}" value="${esc(m.values?.chequeBank || "")}" /></label><label class="form-field"><span>Cheque date (optional)</span><input name="chequeDate" type="date" value="${esc(m.values?.chequeDate || "")}" /></label></div>
       <div data-proof-wrap ${["Transfer", "Online", "Cheque"].includes(sel) ? "" : "hidden"}>${photoFieldHtml("proof", "Proof of payment *", m.values?.proof || "", m.values?.proofHd || "", true, m.errField === "proof")}</div>
@@ -13137,6 +13292,7 @@ ${body}`);
     const hashView = decodeURIComponent(location.hash.slice(1));
     if (pageMeta[hashView]) state.view = hashView;
     hooks.render = rootRender;
+    window.__afUiOn = true;
     rootRender();
     app.addEventListener("click", onClick);
     app.addEventListener("click", usersClick);
@@ -13252,7 +13408,11 @@ ${body}`);
         if (mode === "search") {
           const toks = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
           const all = (d().customers || []).filter((c) => c && c.name && !c.deleted && c.status !== "Blocked" && outletMatches(c));
-          const list = (toks.length ? all.filter((c) => { const hay = [c.name, c.mobile, c.email].join(" ").toLowerCase(); return toks.every((x) => hay.indexOf(x) >= 0); }) : all).slice(0, 8);
+          /* recent first: customers ordered by their latest bill (bills are newest-first), then the rest newest-added first */
+          const rec = {}; ((d().bills || [])).forEach((bl, i) => { if (bl && bl.customer && rec[bl.customer] === undefined) rec[bl.customer] = i; });
+          const ordered = all.map((c, i) => [c, i]).sort((x, y) => { const rx = rec[x[0].name], ry = rec[y[0].name]; if (rx !== undefined && ry !== undefined) return rx - ry; if (rx !== undefined) return -1; if (ry !== undefined) return 1; return y[1] - x[1]; }).map((x) => x[0]);
+          /* only 5 suggestions at a time: 5 recent when nothing is typed, the best 5 matches while typing. No scrolling. */
+          const list = (toks.length ? ordered.filter((c) => { const hay = [c.name, c.mobile, c.email].join(" ").toLowerCase(); return toks.every((x) => hay.indexOf(x) >= 0); }) : ordered).slice(0, 5);
           html = list.map((c, n) => `<button type="button" class="cc-item${n === 0 ? " is-hi" : ""}" data-cc-pick="${esc(c.name)}">${esc(c.name)}${c.mobile ? ` <small>${esc(c.mobile)}</small>` : ""}</button>`).join("") || '<div class="cc-note">No customer found. Add them first under Customers.</div>';
         } else {
           html = [["walk", "Walk-in customer"], ["online", "Online order"], ["search", "Search customer"]].map(([k, l]) => `<button type="button" class="cc-item${!named && ((k === "walk" && !cartIsOnline()) || (k === "online" && cartIsOnline())) ? " is-on" : ""}" data-cc-opt="${k}">${l}</button>`).join("");
@@ -13335,7 +13495,7 @@ ${body}`);
   var RR_KEEP_FORMS = ["bulk-products", "bulk-update-products", "receive"], rrDropReceive = false;
   function rrFormValues(f) { const v = {}; new FormData(f).forEach((val, k) => { if (typeof val === "string") v[k] = val; }); f.querySelectorAll('input[type="password"]').forEach((i) => { delete v[i.name]; }); return v; }
   function rootRender() {
-    { const ab = document.getElementById("afboot"); if (ab && !document.documentElement.classList.contains("afgate")) ab.remove(); }
+    if (!window.__afUiOn) return;   /* too early (an event fired while the data is still loading): startUi draws the first screen */
     const keep = {};
     try {
       RR_KEEP_FORMS.forEach((n) => { const f = app.querySelector('form[data-form="' + n + '"]'); if (f) keep[n] = rrFormValues(f); });
@@ -13344,6 +13504,7 @@ ${body}`);
       if (mm && mm.sub) { const sf = app.querySelector('form[data-form^="cx-"]:not([data-form="cx-comment"])'); if (sf) mm.sub.values = { ...(mm.sub.values || {}), ...rrFormValues(sf) }; }
     } catch (e) {}
     rootRenderCore();
+    { const ab = document.getElementById("afboot"); if (ab && !document.documentElement.classList.contains("afgate") && app.children.length) ab.remove(); }
     try {
       Object.keys(keep).forEach((n) => {
         const f = app.querySelector('form[data-form="' + n + '"]'); if (!f) return;
@@ -13471,9 +13632,17 @@ ${body}`);
     if (!old) return rootRender();
     const active = focusSel && document.activeElement?.matches(focusSel) ? document.activeElement : null;
     const pos = active?.selectionStart;
+    /* keep the cart where it was: the panel is rebuilt, which used to throw its scroll back to the top (e.g. when changing currency or tax) */
+    const keepTop = old.scrollTop, oldLines = old.querySelector(".cart-lines"), keepLines = oldLines ? oldLines.scrollTop : 0;
     const wrap = document.createElement("div");
     wrap.innerHTML = renderCartPanel();
-    old.replaceWith(wrap.firstElementChild);
+    const fresh = wrap.firstElementChild;
+    const _sb = fresh.style.scrollBehavior;
+    old.replaceWith(fresh);
+    fresh.style.scrollBehavior = "auto";
+    fresh.scrollTop = keepTop;
+    const freshLines = fresh.querySelector(".cart-lines"); if (freshLines) freshLines.scrollTop = keepLines;
+    fresh.style.scrollBehavior = _sb;
     if (active) {
       const next = app.querySelector(focusSel);
       next?.focus();
@@ -13827,6 +13996,26 @@ ${body}`);
         return bulkStockAsk();
       case "bulk-stock-undo":
         return bulkStockUndo();
+      case "fx-refresh":
+        fxFetch(true);
+        return;
+      case "fx-skip":
+        fxSkip[ds.cur] = fxToday();
+        return fxRepaint();
+      case "fx-apply": {
+        if (!isSuperUser()) return toast("Only the Super Admin can change the currency rates.", "warn");
+        const k = ds.cur === "php" ? "php" : "usd";
+        const v = fxLive.date === fxToday() && fxLive.status === "ok" ? fxLive[k] : 0;
+        if (!(v > 0)) return toast("Today's rate is not loaded yet.", "warn");
+        const key = k === "usd" ? "usdRate" : "phpRate";
+        state.settings = { ...state.settings, [key]: v };
+        delete fxSkip[k];
+        save();
+        const inp = app.querySelector(`input[name="${key}"]`);
+        if (inp) inp.value = v;
+        fxRepaint();
+        return toast(`${k === "usd" ? "USD" : "PHP"} rate set to ${v} MVR.`);
+      }
       case "bulk-stock-dismiss":
         bulkUndo = null;
         return rootRender();

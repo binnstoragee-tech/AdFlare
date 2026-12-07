@@ -10,8 +10,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="AFPOS">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/af-icon-32.png?v=2">
-  <link rel="apple-touch-icon" href="img/af-icon-180.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/af-icon-32.png?v=3">
+  <link rel="apple-touch-icon" href="img/af-icon-180.png?v=3">
   <title>AFPOS - Log in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -417,6 +417,12 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
   body.afpos-login .side{padding-top:34px}
   body.afpos-login .stage{height:clamp(170px,24dvh,210px)}
 }
+/* phone / narrow window: the preview card sizes itself to its tallest scene, so nothing gets cut off during the animation */
+@media (max-width:880px){
+  body.afpos-login .stage{height:auto!important;min-height:0}
+  body.afpos-login .st-body{display:grid}
+  body.afpos-login .sc{position:relative;inset:auto;grid-area:1/1;min-height:0}
+}
 @media (max-width:400px){.v-up .opt span{font-size:12.5px;padding-left:4px;padding-right:4px;white-space:nowrap}}
 
 /* ---------- plans & pricing ---------- */
@@ -484,12 +490,12 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
 .pl-off-h{margin:22px 0 10px;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2)}
 .pl-offers{list-style:none;display:grid;gap:8px;margin:0;padding:0}
 .pl-off{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px 11px 14px;border-radius:13px;border:1px solid var(--bd);background:#fff;transition:border-color .2s,background .2s}
-.pl-off.on{border-color:var(--bd2);background:var(--field)}
+.pl-off.on{border-color:var(--red);background:rgba(239,41,59,.05)}
 .pl-card.pop .pl-off.on{border-color:var(--red);background:rgba(239,41,59,.05)}
 .pl-off b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:600 13.5px Inter,sans-serif;color:var(--tx)}
 .pl-off small{display:block;margin-top:2px;font-size:12px;color:var(--mu);line-height:1.4}
 .pl-sel{flex:none;height:36px;padding:0 18px;border:0;border-radius:10px;background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd2);font:600 13px Inter,sans-serif;cursor:pointer;transition:transform .15s,background .2s}
-.pl-off{cursor:pointer}.pl-off.on .pl-sel{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--bd2)}.pl-card.pop .pl-off.on .pl-sel{background:transparent;color:var(--red2);box-shadow:inset 0 0 0 1.5px var(--red)}.pl-sel:hover{background:#f4f5f7}.pl-sel:active{transform:scale(.96)}
+.pl-off{cursor:pointer}.pl-off.on .pl-sel{background:transparent;color:var(--red2);box-shadow:inset 0 0 0 1.5px var(--red)}.pl-card.pop .pl-off.on .pl-sel{background:transparent;color:var(--red2);box-shadow:inset 0 0 0 1.5px var(--red)}.pl-sel:hover{background:#f4f5f7}.pl-sel:active{transform:scale(.96)}
 .pl-sel:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .pl-card.pop .pl-sel{background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd2)}.pl-card.pop .pl-sel:hover{background:#f4f5f7}
 .pl-addbtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 14px;border:1px dashed var(--bd2);border-radius:13px;background:transparent;color:var(--tx);font:600 13.5px Inter,sans-serif;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
@@ -1476,7 +1482,7 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
       cta:'Start with Business',
       feats:[['Everything in Starter',1,'hd'],['Unlimited products',1],['Up to 5 outlets and 8 staff accounts, with stock kept per outlet',1],['Purchase orders, suppliers and receiving stock',1],['Stock transfers between outlets',1],['Quotations and invoices on your own PDF template',1],['Loyalty points, gift cards and online orders',1],['Refunds, voids and register sessions',1],['Full reports and activity history',1],['Restore deleted records from the activity history',1],['Bulk import of products and customers',1],['Backup and restore of all your data',1],['Users and outlets management',1]]}
   ];
-  var st={cycle:'monthly',pc:{starter:'monthly',business:'monthly'},ex:{starter:{o:0,a:0},business:{o:0,a:0}}};
+  var st={cycle:'monthly',pc:{starter:'monthly',business:'monthly'},sel:{plan:null,cycle:null},ex:{starter:{o:0,a:0},business:{o:0,a:0}}};
   var $=function(id){return document.getElementById(id)};
   var CU=function(){return 'USD'};
   var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
@@ -1513,7 +1519,7 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
       btn.disabled=false;btn.textContent=p.cta;offs.hidden=false;offh.hidden=false;
       offs.innerHTML=['monthly','biannual','annual'].map(function(k){
         var rk=calc(p,k),mk=CYCLES[k].months,sv=k==='monthly'?0:Math.round((1-rk.total/base.total)*100),nm=k==='monthly'?'Monthly':k==='biannual'?'6 months':'Yearly';
-        return '<li class="pl-off'+(k===cy?' on':'')+'"><div><b>'+nm+' - '+CU()+' '+fmt(rk.total)+' / month'+(sv>0?'<span class="pl-save">Save '+sv+'%</span>':'')+'</b><small>'+(k==='monthly'?''+CU()+' '+fmt(rk.total)+' billed monthly':''+CU()+' '+fmt(rk.total*mk)+' billed '+CYCLES[k].label)+'</small></div><button type="button" class="pl-sel" data-plan="'+p.id+'" data-cycle="'+k+'" aria-pressed="'+(k===cy)+'">'+(k===cy?'Selected':'Select')+'</button></li>';
+        var isSel=st.sel.plan===p.id&&st.sel.cycle===k;return '<li class="pl-off'+(isSel?' on':'')+'"><div><b>'+nm+' - '+CU()+' '+fmt(rk.total)+' / month'+(sv>0?'<span class="pl-save">Save '+sv+'%</span>':'')+'</b><small>'+(k==='monthly'?''+CU()+' '+fmt(rk.total)+' billed monthly':''+CU()+' '+fmt(rk.total*mk)+' billed '+CYCLES[k].label)+'</small></div><button type="button" class="pl-sel" data-plan="'+p.id+'" data-cycle="'+k+'" aria-pressed="'+isSel+'">'+(isSel?'Selected':'Select')+'</button></li>';
       }).join('');
       price.innerHTML='<span class="cur">'+CU()+'</span><span class="amt">'+fmt(r.total)+'</span><span class="per">/ month</span>'+(cy!=='monthly'?'<span class="was">'+fmt(base.total)+'</span>':'');
       billed.textContent=cy==='monthly'?'Billed monthly':''+CU()+' '+fmt(r.total*m)+' billed '+CYCLES[cy].label+(base.total>r.total?' · you save '+CU()+' '+fmt((base.total-r.total)*m):'');
@@ -1528,7 +1534,7 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
     pl.style.width=on.offsetWidth+'px';pl.style.transform='translateX('+(on.offsetLeft-6)+'px)';
   }
   $('pl-seg').addEventListener('click',function(e){
-    var b=e.target.closest('button[data-cycle]');if(!b)return;st.cycle=b.dataset.cycle;st.pc.starter=st.pc.business=st.cycle;
+    var b=e.target.closest('button[data-cycle]');if(!b)return;st.cycle=b.dataset.cycle;st.pc.starter=st.pc.business=st.cycle;st.sel={plan:null,cycle:null};
     document.querySelectorAll('#pl-seg button').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});paint();
   });
   $('pl-seg').addEventListener('keydown',function(e){
@@ -1540,7 +1546,7 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
     var mn=e.target.closest('.pl-min');
     if(mn){var wrap=mn.nextElementSibling,closed=!wrap.classList.contains('shut');wrap.classList.toggle('shut',closed);mn.classList.toggle('shut',closed);mn.setAttribute('aria-expanded',closed?'false':'true');return}
     var sb=e.target.closest('.pl-sel')||(e.target.closest('.pl-off')&&e.target.closest('.pl-off').querySelector('.pl-sel'));
-    if(sb){st.pc[sb.dataset.plan]=sb.dataset.cycle;paint();return}
+    if(sb){PLANS.forEach(function(q){st.pc[q.id]='monthly'});st.pc[sb.dataset.plan]=sb.dataset.cycle;st.sel={plan:sb.dataset.plan,cycle:sb.dataset.cycle};paint();return}
     var b=e.target.closest('.pl-cta');if(!b||b.disabled)return;
     pickPlan(b.dataset.plan);
     toTop();var up=$('go-up');if(up)setTimeout(function(){up.click()},260);
