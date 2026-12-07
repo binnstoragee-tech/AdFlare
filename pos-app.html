@@ -632,7 +632,7 @@ html:has(.pt-tour.is-on) .flare-sugg.is-closed .flare-sugg-btn{position:static;w
 .flare-send{width:30px;height:30px}
 .flare-mic{width:30px;height:30px}
 @media(max-width:900px){.brand-banner{gap:16px}.brand-banner .banner-content{flex:1 1 100%}.brand-banner .flare-box{flex:1 1 100%;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px}.brand-banner .flare-av{width:80px;height:80px}.flare-name{display:none}}
-@media(max-width:520px){.brand-banner .flare-box{grid-template-columns:1fr}.flare-who{display:none}}
+@media(max-width:520px){.brand-banner .flare-box{grid-template-columns:1fr;gap:8px}.brand-banner .flare-who{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}.brand-banner .flare-who .flare-av{width:72px;height:72px}.brand-banner .flare-who .flare-name{display:inline-flex}}
 /* Flare — flat: no panel background, no circle behind her */
 .brand-banner .flare-box{padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .brand-banner .flare-av,.brand-banner .flare-av.is-talking{background:none;border-radius:0;box-shadow:none;width:124px;height:124px;filter:drop-shadow(0 6px 10px rgba(var(--rgb-b,239,41,59),.22))}
@@ -1525,6 +1525,23 @@ html[data-mode="dark"] .inv-days.d-warn{color:#e8b25a}html[data-mode="dark"] .in
   select:not([multiple]):not([size]) option:checked{background:rgba(239,41,59,.08);color:#d61f2f;font-weight:650}
 }
 @media (prefers-reduced-motion:reduce){select::picker-icon,select::picker(select){transition:none!important}}
+/* phone top bar: everything on ONE line and lined up: menu + page name on the left (name trims with ... instead of wrapping), theme, bell, user (name over role, right-aligned) and avatar on the right */
+@media(max-width:560px){
+  .topbar{gap:8px;padding:0 10px}
+  .topbar .topbar-left{flex:1 1 0;min-width:0;gap:6px}
+  .topbar .breadcrumbs{flex:1 1 0;min-width:0;gap:4px;white-space:nowrap;overflow:hidden}
+  .topbar .breadcrumbs b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+  .topbar .breadcrumbs>span.crumb-root,.topbar .breadcrumbs>span{display:none}
+  .topbar .breadcrumbs>span+svg{display:none}
+  .topbar .breadcrumbs .crumb{white-space:nowrap}
+  .topbar .topbar-actions{flex:none;gap:2px;margin-left:auto}
+  .topbar .notification-btn{width:32px;height:32px}
+  .topbar .top-user{flex:none;max-width:none;margin:0 4px 0 2px;padding:0;text-align:right;gap:0;white-space:nowrap}
+  .topbar .top-user b{font-size:11.5px;line-height:1.2;overflow:visible;text-overflow:clip}
+  .topbar .top-user small{font-size:10px;line-height:1.2;white-space:nowrap}
+  .topbar .top-avatar{width:32px;height:32px;font-size:10px}
+}
+@media(max-width:340px){.topbar .top-user small{display:none}}
 .pf-cbx{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:60;max-height:260px;overflow-y:auto;padding:4px;border:1px solid var(--line,#e7e9ed);border-radius:10px;background:var(--paper,#fff);box-shadow:0 12px 30px rgba(14,17,24,.14)}
 .pf-cbx-item{display:block;width:100%;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink,#17191f);font:inherit;font-size:9px;text-align:left;cursor:pointer}
 .pf-cbx-item:hover{background:var(--wash,#f4f5f7)}

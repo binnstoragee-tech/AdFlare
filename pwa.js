@@ -28,8 +28,8 @@
     b.appendChild(x); document.body.appendChild(b);
     /* always ONE line and the same look on every screen: on narrow phones the whole pill is scaled down to fit instead of wrapping */
     function fit() { b.style.transform = 'translateX(-50%)'; var w = b.offsetWidth, room = innerWidth - 24; if (w > room) b.style.transform = 'translateX(-50%) scale(' + (room / w).toFixed(3) + ')'; }
-    /* same on-screen size on every page: some pages zoom the whole document (login 0.75 on desktop, the app 1.25), so cancel that zoom and use the login's size (0.75 on wide screens, 1 elsewhere) */
-    function size() { var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; var bz = parseFloat(getComputedStyle(document.body).zoom) || 1; b.style.zoom = ((innerWidth >= 1000 ? 0.75 : 1) / (z * bz)).toFixed(4); fit(); }
+    /* same on-screen size on every page: some pages zoom the whole document (login 0.75 on desktop, the app 1.25), so cancel that zoom and use one size: 0.75 on wide screens (same as the login), 0.8 on phones/tablets */
+    function size() { var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; var bz = parseFloat(getComputedStyle(document.body).zoom) || 1; b.style.zoom = ((innerWidth >= 1000 ? 0.75 : 0.8) / (z * bz)).toFixed(4); fit(); }
     size(); addEventListener('resize', size); return b;
   }
 
