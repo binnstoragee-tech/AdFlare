@@ -259,7 +259,7 @@
     html:not(.af-pwa) .afb-logo{display:none}
     html.af-pwa .afb-logo{display:block;width:104px;height:auto;animation:afLogoIn .45s ease both}
     @keyframes afLogoIn{from{opacity:0}to{opacity:1}}
-    html.af-pwa .boot .dots,html.af-pwa .boot p{display:none}
+    html.af-pwa .boot .dots,html.af-pwa .boot p,html.af-pwa .boot .afb-logo{display:none!important}
     html.af-pwa .boot{background-color:#fff;background-image:none}html[data-theme="dark"].af-pwa .boot{background-color:#fff}
     .dots{display:grid;grid-template-columns:repeat(2,14px);grid-template-rows:repeat(2,14px);gap:10px;justify-content:center}
     .dots i{border-radius:50%;background:var(--red);animation:dotrum 2.5s ease-in-out infinite;will-change:transform,opacity}
@@ -980,7 +980,7 @@ function enter(fromBtn){
 document.getElementById('eye').addEventListener('click',function(){var show=pw.type==='password';pw.type=show?'text':'password';this.classList.toggle('show',show);this.setAttribute('aria-label',show?'Hide password':'Show password')});
 /* first load: short branded loader while the session is checked */
 var t0=Date.now();
-  function hideBoot(){setTimeout(function(){boot.classList.add('gone')},Math.max(0,(document.documentElement.classList.contains('af-pwa')?2000:2500)-(Date.now()-t0)))}
+  function hideBoot(){setTimeout(function(){boot.classList.add('gone')},Math.max(0,(document.documentElement.classList.contains('af-pwa')?0:2500)-(Date.now()-t0)))}
 try{void 0}catch(e){}
 /* AFPOS stays signed in on this device: if a valid session is still here, go straight into the app.
    "Sign out" inside the app is the only way out (a disabled / deleted account is still signed out by the app itself). */
