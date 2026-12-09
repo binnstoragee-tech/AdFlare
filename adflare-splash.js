@@ -16,7 +16,7 @@ try{
 }catch(e){}
 const css=document.createElement('style');
 css.textContent=
-'#af-splash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;place-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;animation:afspOut '+TOTAL+'s linear var(--d,0s) both paused}'+
+'#af-splash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;place-items:center;padding-bottom:30vh;touch-action:none;-webkit-tap-highlight-color:transparent;animation:afspOut '+TOTAL+'s linear var(--d,0s) both paused}'+
 '#af-splash .afsp-logo{display:block;width:min(40vw,22.5vh);height:auto;aspect-ratio:1;opacity:0;animation:afspLogo '+TOTAL+'s ease-out var(--d,0s) both paused}'+
 '#af-splash .afsp-txt{position:absolute;left:0;right:0;bottom:calc(12vh + env(safe-area-inset-bottom,0px));text-align:center;color:#5f6368;font:400 min(5.2vw,3vh)/1.2 Inter,"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;letter-spacing:-.01em;opacity:0;animation:afspIn '+TOTAL+'s ease-out var(--d,0s) both paused}'+
 '#af-splash .afsp-txt b{font-weight:600}'+
