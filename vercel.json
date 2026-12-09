@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/(manifest|manifest-android).webmanifest",
+      "source": "/manifest.webmanifest",
       "headers": [
         {
           "key": "Content-Type",
