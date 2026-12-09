@@ -31,11 +31,19 @@ const img=new Image();img.className='afsp-logo';img.alt='';
 const txt=document.createElement('div');txt.className='afsp-txt';txt.innerHTML='<div class="afsp-w">AF<span>POS</span></div><div class="afsp-pw">Powered by AdFlare</div>';
 splash.appendChild(img);splash.appendChild(txt);
 document.documentElement.appendChild(css);document.documentElement.appendChild(splash);
+/* The app sets a CSS zoom on the whole page (1.25 on desktop) AFTER this splash starts, which re-lays out the splash and makes the text jump.
+   Cancel that zoom on the splash itself so it always fills the screen at the same size and position. */
+function syncZoom(){
+  try{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;splash.style.zoom=String(+(1/z).toFixed(4));}catch(e){}
+}
+syncZoom();
+const zTimer=setInterval(syncZoom,50);
+addEventListener('resize',syncZoom);
 let over=false;
 function finish(){
   if(over)return;over=true;
   try{sessionStorage.setItem('af_splash','done')}catch(e){}
-  splash.remove();css.remove();window.dispatchEvent(new Event('adflare:splash-done'));
+  clearInterval(zTimer);splash.remove();css.remove();window.dispatchEvent(new Event('adflare:splash-done'));
 }
 function skip(){ // tap to skip: quick fade out
   if(over)return;
