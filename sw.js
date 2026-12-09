@@ -1,6 +1,6 @@
 /* AFPOS service worker: makes the app installable and keeps the shell available offline.
    Live data (Supabase, APIs) is never cached. Bump VERSION to force clients to refresh. */
-const VERSION = 'afpos-v16';
+const VERSION = 'afpos-v17';
 /* only tiny files are precached; the big pages are cached the first time they load normally, so install never competes with the page for bandwidth */
 const SHELL = ['/adflare-splash.js', '/manifest.webmanifest', '/img/af-icon-192.png', '/img/af-icon-512.png'];
 
