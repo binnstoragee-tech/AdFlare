@@ -1,8 +1,8 @@
 /* AFPOS service worker: makes the app installable and keeps the shell available offline.
    Live data (Supabase, APIs) is never cached. Bump VERSION to force clients to refresh. */
-const VERSION = 'afpos-v11';
+const VERSION = 'afpos-v16';
 /* only tiny files are precached; the big pages are cached the first time they load normally, so install never competes with the page for bandwidth */
-const SHELL = ['/manifest.webmanifest', '/img/af-icon-192.png', '/img/af-icon-512.png'];
+const SHELL = ['/adflare-splash.js', '/manifest.webmanifest', '/img/af-icon-192.png', '/img/af-icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -12,13 +12,20 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request, url = new URL(req.url);
+  /* the pinned Supabase library never changes: serve it from the cache so the app starts without waiting for the CDN */
+  if (req.method === 'GET' && url.hostname === 'cdn.jsdelivr.net' && /\/@supabase\/supabase-js@\d+\.\d+\.\d+\//.test(url.pathname)) {
+    e.respondWith(caches.open(VERSION).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone()); return res; }))));
+    return;
+  }
   if (req.method !== 'GET' || url.origin !== location.origin) return;           // Supabase / CDN / fonts go straight to network
   if (/^\/(admin|login|private)(\.html)?(\/|$)/.test(url.pathname)) return;      // master admin is never cached
   const isPage = req.mode === 'navigate';
-  e.respondWith(
-    fetch(req).then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
-      return res;
-    }).catch(() => caches.match(req).then((hit) => hit || (isPage ? caches.match('/pos') : Response.error())))
-  );
+  /* a connection that is "up" but hangs (weak signal) must not freeze the page: after 1.5s the cached copy is used */
+  const net = fetch(req).then((res) => {
+    if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+    return res;
+  });
+  net.catch(() => {});
+  const guarded = isPage ? Promise.race([net, new Promise((_, rej) => setTimeout(rej, 1500))]) : net;
+  e.respondWith(guarded.catch(() => caches.match(req).then((hit) => hit || (isPage ? caches.match('/pos') : Response.error()))));
 });

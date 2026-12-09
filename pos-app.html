@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+<script src="/adflare-splash.js"></script>
+    <script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){var d=document.documentElement;d.classList.add('af-pwa');var st=document.createElement('style');st.textContent='html.af-pwa,html.af-pwa body{touch-action:pan-x pan-y}';d.appendChild(st);document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('meta[name=viewport]');if(v&&!/user-scalable/.test(v.content))v.setAttribute('content',v.content+', maximum-scale=1, user-scalable=no')})}}catch(e){}</script>
     <link rel="preconnect" href="https://gcvokgpzeaszbkiyidzr.supabase.co" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <script>window.AFS=(function(){var P="afpos.s:",ls=null,ss=null,mem={},TMP="afpos.tmp";try{ls=window.localStorage;ls.getItem("x")}catch(e){ls=null}try{ss=window.sessionStorage;ss.getItem("x")}catch(e){ss=null}function tmp(){try{return !!(ss&&ss.getItem(TMP))}catch(e){return false}}return{getItem:function(k){try{if(ss){var a=ss.getItem(P+k);if(a!==null&&a!==undefined)return a}}catch(e){}try{if(ls){var v=ls.getItem(P+k);return v===undefined?null:v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){v=String(v);try{if(tmp()&&ss){ss.setItem(P+k,v);return}}catch(e){}try{if(ls){ls.setItem(P+k,v);ss&&ss.removeItem(P+k);return}}catch(e){}mem[k]=v},removeItem:function(k){try{ss&&ss.removeItem(P+k)}catch(e){}try{if(!tmp())ls&&ls.removeItem(P+k)}catch(e){}delete mem[k]},keep:function(on){try{if(on){ss&&ss.removeItem(TMP)}else if(ss)ss.setItem(TMP,"1")}catch(e){}}}})();</script>
     <script>(function(){try{var e=AFS.getItem("afpos-session");if(!e)return;var t=localStorage.getItem("afpos-theme:"+e);if(t)document.documentElement.setAttribute("data-theme",t);var m=localStorage.getItem("afpos-mode:"+e)||"light";if(m==="system")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(m==="dark")document.documentElement.setAttribute("data-mode","dark")}catch(x){}})()</script>
-    <style>html.afgate #app{visibility:hidden}#afboot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;background:#fff;background-image:radial-gradient(#c9ccd1 1px,transparent 1px);background-size:28px 28px;font-family:Inter,system-ui,Arial,sans-serif}html[data-mode="dark"] #afboot{background-color:#0f1115;background-image:radial-gradient(#26282d 1px,transparent 1px)}@media(min-width:701px){html[data-mode="dark"] #afboot{background-image:radial-gradient(#26282d .8px,transparent .8px)}}@media(min-width:1000px){html[data-mode="dark"] #afboot{background-image:radial-gradient(#26282d .6px,transparent .6px)}}#afboot .afb-in{display:grid;gap:18px;justify-items:center}#afboot .afb-in button{margin-top:4px;font:600 13px Inter,system-ui,Arial,sans-serif;padding:8px 16px;border:0;border-radius:999px;background:#ff2d2d;color:#fff;cursor:pointer}@media(min-width:701px){#afboot{background-image:radial-gradient(#c9ccd1 .8px,transparent .8px);background-size:22.4px 22.4px}#afboot .afb-in{zoom:.8}}@media(min-width:1000px){#afboot{background-image:radial-gradient(#c9ccd1 .6px,transparent .6px);background-size:16.8px 16.8px}#afboot .afb-in{zoom:.6}}#afboot .dots{display:grid;grid-template-columns:repeat(2,14px);grid-template-rows:repeat(2,14px);gap:10px;justify-content:center}#afboot .dots i{border-radius:50%;background:#ff2d2d;animation:afdot 2.5s ease-in-out infinite;will-change:transform,opacity}#afboot .dots i:nth-child(2){animation-delay:.5s}#afboot .dots i:nth-child(4){animation-delay:1s}#afboot .dots i:nth-child(3){animation-delay:1.5s}#afboot p{margin:0;font:500 13px Inter,system-ui,Arial,sans-serif;color:#555a60;letter-spacing:.01em}html[data-mode="dark"] #afboot p{color:#9aa0aa}@keyframes afdot{0%,100%{transform:scale(.45);opacity:.3}12%{transform:scale(.45);opacity:.3}24%,34%{transform:scale(1.25);opacity:1}48%{transform:scale(.45);opacity:.3}}@media(prefers-reduced-motion:reduce){#afboot .dots i{animation-duration:.01ms;animation-iteration-count:1}}</style>
+    <style>html.afgate #app{visibility:hidden}#afboot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;background:#fff;background-image:radial-gradient(#c9ccd1 1px,transparent 1px);background-size:28px 28px;font-family:Inter,system-ui,Arial,sans-serif}html[data-mode="dark"] #afboot{background-color:#0f1115;background-image:radial-gradient(#26282d 1px,transparent 1px)}@media(min-width:701px){html[data-mode="dark"] #afboot{background-image:radial-gradient(#26282d .8px,transparent .8px)}}@media(min-width:1000px){html[data-mode="dark"] #afboot{background-image:radial-gradient(#26282d .6px,transparent .6px)}}#afboot .afb-in{display:grid;gap:18px;justify-items:center}#afboot .afb-in button{margin-top:4px;font:600 13px Inter,system-ui,Arial,sans-serif;padding:8px 16px;border:0;border-radius:999px;background:#ff2d2d;color:#fff;cursor:pointer}@media(min-width:701px){#afboot{background-image:radial-gradient(#c9ccd1 .8px,transparent .8px);background-size:22.4px 22.4px}#afboot .afb-in{zoom:.8}}@media(min-width:1000px){#afboot{background-image:radial-gradient(#c9ccd1 .6px,transparent .6px);background-size:16.8px 16.8px}#afboot .afb-in{zoom:.6}}#afboot .dots{display:grid;grid-template-columns:repeat(2,14px);grid-template-rows:repeat(2,14px);gap:10px;justify-content:center}#afboot .dots i{border-radius:50%;background:#ff2d2d;animation:afdot 2.5s ease-in-out infinite;will-change:transform,opacity}#afboot .dots i:nth-child(2){animation-delay:.5s}#afboot .dots i:nth-child(4){animation-delay:1s}#afboot .dots i:nth-child(3){animation-delay:1.5s}#afboot p{margin:0;font:500 13px Inter,system-ui,Arial,sans-serif;color:#555a60;letter-spacing:.01em}html[data-mode="dark"] #afboot p{color:#9aa0aa}@keyframes afdot{0%,100%{transform:scale(.45);opacity:.3}12%{transform:scale(.45);opacity:.3}24%,34%{transform:scale(1.25);opacity:1}48%{transform:scale(.45);opacity:.3}}@media(prefers-reduced-motion:reduce){#afboot .dots i{animation-duration:.01ms;animation-iteration-count:1}}/* installed app: the logo is the loader (no 4 dots, no text), a soft pulse while it loads */html:not(.af-pwa) .afb-logo{display:none}html.af-pwa .afb-logo{display:block;width:104px;height:auto;animation:afLogoIn .45s ease both}@keyframes afLogoIn{from{opacity:0}to{opacity:1}}html.af-pwa #afboot .dots,html.af-pwa #afboot:not(.slow) p{display:none}html.af-pwa #afboot{background-image:none;transition:opacity .4s ease}html.af-pwa #afboot.fade{opacity:0}</style>
     <script>document.documentElement.classList.add("afgate");window.__afUngate=function(){document.documentElement.classList.remove("afgate")}</script>
 
     <meta charset="UTF-8" />
@@ -1795,14 +1797,11 @@ body .plans-page{grid-template-columns:minmax(0,1fr);max-width:100%}
 body .plans-page>*,body .plans-page .pl-gpt *{min-width:0;max-width:100%}
 body .plans-page .g-grid{grid-template-columns:minmax(0,1fr)}
 body .plans-page h2{font-size:15px}
-body .plans-page .g-tog{flex-wrap:wrap;justify-content:center}
 body .card.ew-qbar .ew-qgrid{flex:1 1 100%}
 body .card.ew-qbar .ew-qbtns{flex:1 1 100%;flex-wrap:wrap;justify-content:center}
 body .report-intro{flex-direction:column;align-items:center;text-align:center;gap:8px}
 body .report-intro h2{font-size:14px}
 body .p-cell .primary-cell{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
-body .plans-page .g-tog{flex-wrap:nowrap}
-body .plans-page .g-tog button{min-width:0;padding-left:4px;padding-right:4px;font-size:9px}
 body .ew-card h3,body .ew-card h4{font-size:12px}
 body .ew-card p{font-size:10px}
 /* smaller large text and buttons */
@@ -2127,10 +2126,18 @@ body .page-content .aud-card .aud-empty{text-align:center}
 .edge-arrow{display:none}
 @media(max-width:760px){
   .menu-toggle{display:none!important}
-  .edge-arrow{display:grid;place-items:center;position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;width:26px;height:64px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--ink,#30333b);opacity:.75;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .edge-arrow svg{width:22px;height:22px;stroke-width:2.4}
-  .edge-arrow:active{opacity:1}
+  .edge-arrow{display:grid;place-items:center;position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;width:18px;height:56px;padding:0;border:1px solid var(--line,#e3e5ea);border-left:0;border-radius:0 12px 12px 0;background:var(--paper,#fff);box-shadow:0 1px 6px rgba(0,0,0,.08);color:var(--muted,#8a8f9a);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .edge-arrow svg{width:12px;height:22px}
+  .edge-arrow:active{color:var(--ink,#30333b)}
   .nav-open .edge-arrow{display:none}
+  /* phone: label shaped like an arrow pointing at the sidebar handle. It slides out of the handle, nudges toward it, and slides back into it when it leaves. */
+  .edge-arrow .edge-hint{position:absolute;left:18px;top:50%;transform:translateY(-50%);overflow:hidden;padding:2px 10px 2px 0;pointer-events:none}
+  .edge-arrow .edge-hint-in{position:relative;display:block;margin-left:12px;white-space:nowrap;padding:8px 13px;border-radius:999px;background:#111;color:#fff;font:600 12px/1 Inter,system-ui,Arial,sans-serif;animation:afHintIn .5s cubic-bezier(.22,1,.36,1) both,afHintNudge 1.4s ease-in-out .6s infinite}
+  .edge-arrow .edge-hint-in:before{content:"";position:absolute;left:-5px;top:50%;width:14px;height:14px;margin-top:-7px;background:#111;border-radius:3px;transform:rotate(45deg);z-index:-1}
+  .edge-arrow .edge-hint.out .edge-hint-in{animation:afHintOut .45s cubic-bezier(.55,0,.8,.3) both}
+  @keyframes afHintIn{from{opacity:0;transform:translateX(-120%)}to{opacity:1;transform:translateX(0)}}
+  @keyframes afHintNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+  @keyframes afHintOut{from{opacity:1;transform:translateX(0)}to{opacity:.4;transform:translateX(-125%)}}
   .topbar .topbar-actions{display:contents}
   .topbar .topbar-left{order:0;flex:1 1 0;min-width:0}
   .topbar .topbar-actions>.pop-anchor:has(>[data-action="notifications"]){order:-1}
@@ -2139,17 +2146,108 @@ body .page-content .aud-card .aud-empty{text-align:center}
 }
 </style>
 
+<style id="af-skel-css">
+/* ===== Loading skeleton: shown each time a feature opens, until its data, images and page are ready ===== */
+:root{--sk-a:#eceef2;--sk-b:rgba(255,255,255,.7)}
+html[data-mode="dark"]{--sk-a:#262b36;--sk-b:rgba(255,255,255,.07)}
+@keyframes afIn{from{opacity:0}to{opacity:1}}
+@keyframes skSweep{to{transform:translateX(100%)}}
+.page-content.af-in{animation:afIn .3s ease both}
+.af-skel{animation:afIn .18s ease both}
+.af-skel .sk{display:block;position:relative;overflow:hidden;flex:none;background:var(--sk-a);border-radius:9px}
+.af-skel .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--sk-b),transparent);animation:skSweep 1.25s ease-in-out infinite}
+.af-skel .sk-l{height:11px;border-radius:6px}
+.af-skel .sk-l.lg{height:22px;border-radius:8px}
+.af-skel .sk-l.sm{height:9px}
+.af-skel .sk-circle{width:38px;height:38px;border-radius:50%}
+.af-skel .sk-card{display:grid;gap:10px;padding:14px;margin:0}
+.af-skel .sk-grid{display:grid;gap:12px;margin:0 0 15px}
+.af-skel .sk-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.af-skel .sk-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:13px;align-items:start}
+.af-skel .sk-banner{display:grid;gap:12px;margin:0 0 16px;padding:22px 26px}
+.af-skel .sk-banner h2{margin:0 0 4px;font:700 clamp(21px,3vw,28px)/1.2 Sora,Inter,system-ui,sans-serif;letter-spacing:-.4px;color:var(--ink)}
+.af-skel .sk-tool{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line-2)}
+.af-skel .sk-search{flex:1;max-width:340px;height:33px}
+.af-skel .sk-btn{width:92px;height:33px}
+.af-skel .sk-table{padding:0;gap:0;overflow:hidden}
+.af-skel .sk-row{display:grid;grid-template-columns:34px 1.6fr 1fr 1fr .8fr;align-items:center;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line-2)}
+.af-skel .sk-row:last-child{border-bottom:0}
+.af-skel .sk-av{width:34px;height:34px;border-radius:9px}
+.af-skel .sk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.af-skel .sk-tile{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.af-skel .sk-art{aspect-ratio:1.3;border-radius:10px}
+.af-skel .sk-chips{display:flex;gap:8px;overflow:hidden}
+.af-skel .sk-chip{width:74px;height:28px;border-radius:99px}
+.af-skel .sk-bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding-top:6px}
+.af-skel .sk-bars .sk{flex:1;border-radius:7px 7px 3px 3px}
+.af-skel .sk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.af-skel .sk-field{display:grid;gap:7px}
+.af-skel .sk-input{height:36px}
+.af-skel .sk-settiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.af-skel .sk-settile{display:flex;align-items:center;gap:12px;padding:14px}
+.af-skel .sk-settile>div:not(.sk){display:grid;gap:8px;flex:1;min-width:0}
+.af-skel .sk-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line-2)}
+.af-skel .sk-item:last-child{border-bottom:0}
+.af-skel .sk-item>div:not(.sk){display:grid;gap:7px;flex:1;min-width:0}
+.af-skel .sk-total{display:flex;justify-content:space-between;gap:12px}
+.af-skel .sk-cta{height:42px;border-radius:11px}
+@media(max-width:980px){.af-skel .sk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.af-skel .sk-two{grid-template-columns:minmax(0,1fr)}.af-skel .sk-settiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.af-skel .sk-banner{padding:18px}
+.af-skel .sk-pos.sk-two{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px}
+.af-skel .sk-pos .sk-tiles{grid-template-columns:minmax(0,1fr);gap:6px}
+.af-skel .sk-row{grid-template-columns:34px minmax(0,1fr) minmax(0,.7fr)}
+.af-skel .sk-row>:nth-child(n+4){display:none}
+.af-skel .sk-fields{grid-template-columns:minmax(0,1fr)}
+.af-skel .sk-btn{width:64px}
+}
+@media(prefers-reduced-motion:reduce){.af-skel .sk::after{animation:none;opacity:0}.page-content.af-in,.af-skel{animation:none}}
+</style>
 </head>
   <body>
-    <div id="afboot" role="status" aria-live="polite"><div class="afb-in"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="afbT">Loading…</p></div></div>
-    <script>setTimeout(function(){var b=document.getElementById("afboot"),a=document.getElementById("app");if(!b||(a&&a.children.length))return;var t=document.getElementById("afbT");if(t)t.textContent="Taking longer than usual…";var w=b.querySelector(".afb-in");if(w&&!w.querySelector("button")){var r=document.createElement("button");r.type="button";r.textContent="Retry";r.onclick=function(){location.reload()};w.appendChild(r)}},15000)</script>
+    <div id="afboot" role="status" aria-live="polite"><div class="afb-in"><img class="afb-logo" src="img/af-logo.png?v=2" alt="" aria-hidden="true" width="104" height="91"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="afbT">Loading…</p></div></div>
+    <script>(function(){var b=document.getElementById("afboot");if(!b||!document.documentElement.classList.contains("af-pwa"))return;var rm=b.remove;b.remove=function(){var me=this;me.classList.add("fade");setTimeout(function(){rm.call(me)},420)}})()</script>
+    <script>setTimeout(function(){var b=document.getElementById("afboot"),a=document.getElementById("app");if(!b||(a&&a.children.length))return;b.classList.add("slow");var t=document.getElementById("afbT");if(t)t.textContent="Taking longer than usual…";var w=b.querySelector(".afb-in");if(w&&!w.querySelector("button")){var r=document.createElement("button");r.type="button";r.textContent="Retry";r.onclick=function(){location.reload()};w.appendChild(r)}},15000)</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <script src="supabase-config.js"></script>
     <script>
       /* Only approved accounts can open the dashboard (fails closed). */
+
+      /* No internet: keep the session and the typed drafts, show a calm screen, and come back by itself when the net returns. */
+      window.__afOffline = function () {
+        try {
+          if (document.getElementById("afoffline")) return;
+          var ab = document.getElementById("afboot"); if (ab) ab.remove();
+          document.documentElement.classList.remove("afgate");
+          var u = ""; try { u = String(AFS.getItem("afpos-session") || "").toLowerCase(); } catch (e) {}
+          var drafts = 0, cart = 0;
+          try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("afpos-draft:" + u + ":") === 0) drafts++; } } catch (e) {}
+          try { var ui = JSON.parse(localStorage.getItem("afpos-ui:" + u) || "null"); cart = ui && Array.isArray(ui.cart) ? ui.cart.length : 0; } catch (e) {}
+          var kept = []; if (drafts) kept.push(drafts + " unsaved form" + (drafts === 1 ? "" : "s")); if (cart) kept.push("your cart (" + cart + " item" + (cart === 1 ? "" : "s") + ")");
+          var st = document.createElement("style");
+          st.textContent = "#afoffline{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;text-align:center;background:#fff;color:#111;font:500 15px/1.5 Inter,system-ui,sans-serif}#afoffline h2{margin:0 0 8px;font-size:22px}#afoffline p{margin:0 auto 18px;max-width:420px;color:#737886}#afoffline b{color:inherit}#afoffline button{border:0;border-radius:999px;padding:10px 22px;background:#ef293b;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}@media (prefers-color-scheme:dark){#afoffline{background:#111;color:#f3f3f3}#afoffline p{color:#a0a4b0}}";
+          document.head.appendChild(st);
+          var d = document.createElement("div"); d.id = "afoffline"; d.setAttribute("role", "alert");
+          d.innerHTML = '<div><h2>You’re offline</h2><p>' + (kept.length ? 'Everything you typed is safe on this device: <b>' + kept.join(" and ") + '</b>. ' : '') + 'AFPOS will reopen it exactly as you left it as soon as the internet is back.</p><button type="button">Try again</button></div>';
+          document.body.appendChild(d);
+          var btn = d.querySelector("button");
+          function probe(manual) {
+            var last = 0; try { last = Number(sessionStorage.getItem("afpos-off-t")) || 0; } catch (e) {}
+            if (!manual && Date.now() - last < 15000) return;
+            fetch("manifest.webmanifest?_=" + Date.now(), { cache: "no-store" }).then(function (r) {
+              if (r && r.ok) { try { sessionStorage.setItem("afpos-off-t", String(Date.now())); } catch (e) {} location.reload(); }
+              else if (manual) btn.textContent = "Still offline - try again";
+            }).catch(function () { if (manual) btn.textContent = "Still offline - try again"; });
+          }
+          btn.onclick = function () { btn.textContent = "Checking…"; probe(true); };
+          window.addEventListener("online", function () { setTimeout(probe, 800); });
+          setInterval(probe, 5000);
+        } catch (e) {}
+      };
+      function netDown() { return !navigator.onLine || !window.supabase; }
       (function () {
         var C = window.SUPABASE_CONFIG || {};
-        function out() { try { AFS.removeItem("afpos-session"); } catch (e) {} location.replace("pos.html"); }
+        function out() { if (netDown()) { window.__afOffline(); return; } try { AFS.removeItem("afpos-session"); } catch (e) {} location.replace("pos.html"); }
         var t = setTimeout(out, 8000);
         try {
           var sb = window.supabase.createClient(C.url, C.anonKey, { auth: { storage: window.AFS, storageKey: "sb-afpos-auth", persistSession: true, autoRefreshToken: true } });
@@ -2162,6 +2260,7 @@ body .page-content .aud-card .aud-empty{text-align:center}
             return sb.from("profiles").select("role,status,full_name").eq("id", uid).maybeSingle().then(function (p) {
               var d = p.data;
               if (!first && p.error) return;
+              if (p.error && (netDown() || /fetch|network|timeout|load failed/i.test(String(p.error.message || "")))) { window.__afOffline(); return; }
               if (p.error || !d || d.status !== "approved") { no(); return; }
               if (d.role !== "super_admin" && d.role !== "master_admin" && d.role !== "admin") { no(); return; }
               try { var nn = String(d.full_name || "").trim(); if (nn && nn !== (AFS.getItem("afpos-name") || "")) { AFS.setItem("afpos-name", nn); if (!first) window.dispatchEvent(new CustomEvent("afpos-name")); } } catch (e0) {}
@@ -3087,6 +3186,7 @@ body .page-content .aud-card .aud-empty{text-align:center}
   function normPayCur(v) { return v === "USD" && curCode() !== "USD" ? "USD" : "MVR"; }
   var state = {
     view: "home",
+    skel: null,
     user: "",
     data: null,
     settings: null,
@@ -3660,6 +3760,7 @@ body .page-content .aud-card .aud-empty{text-align:center}
     cloudLive();
   }
   function cloudFail(e) {
+    { const nm = String((e && e.message) || e || ""); if (!navigator.onLine || /fetch|network|timeout|load failed|not connected/i.test(nm)) { try { window.__afOffline(); } catch (x) {} return; } }
     try { const ab = document.getElementById("afboot"); if (ab) ab.remove(); document.documentElement.classList.remove("afgate"); } catch (x) {}
     const m = String((e && e.message) || e || "");
     const hint = /pos_ctx|pos_rows|schema cache|does not exist/i.test(m) ? "The database is not set up yet. Run afpos-cloud-data.sql in Supabase once." : /no access/i.test(m) ? m : "Check your internet connection and try again.";
@@ -3826,9 +3927,10 @@ body .page-content .aud-card .aud-empty{text-align:center}
   var syncProductStatus = (product) => {
     if (product.status !== "Archived") hideProp(product, "status", productStatus(product));
   };
-  function go(view) {
+  function go(view, instant) {
     if (!pageMeta[view]) return;
     if (state.view === "settings-documents" && view !== "settings-documents" && DT.edit && DT.dirty) return dtLeaveAsk(view);
+    const same = view === state.view;
     state.view = view;
     proofSideClose();
     state.modal = null;
@@ -3844,12 +3946,114 @@ body .page-content .aud-card .aud-empty{text-align:center}
     state.mobileNav = false;
     state.popover = null;
     state.gq = "";
+    /* opening a different feature: show its loading skeleton first, open the finished page once everything is ready (instant = guided tours, which need the page at once) */
+    const skel = instant !== true && !same && !window.__afNoSkel;
+    const tok = ++afSkelTok;
+    state.skel = skel ? view : null;
     render();
     try {
       history.replaceState(null, "", `#${encodeURIComponent(view)}`);
     } catch (e) {
     }
     window.scrollTo?.(0, 0);
+    if (skel) afSkelFinish(view, tok);
+  }
+  /* ---- Loading skeleton ----
+     Every time a feature opens, its page first shows grey placeholders (same layout as the real page, with the real title) while the data, the pictures and the page itself get ready. Then the finished page appears in one go, with nothing still loading.
+     AF_SKEL_MIN: shortest time the skeleton stays (no flicker). AF_SKEL_MAX: longest wait before the page opens anyway (a slow connection never blocks the app). window.__afNoSkel = true turns it off. */
+  var AF_SKEL_MIN = 400, AF_SKEL_MAX = 4500, afSkelTok = 0, afImgSeen = {};
+  var skB = (cls, st) => `<div class="sk ${cls || ""}"${st ? ` style="${st}"` : ""}></div>`;
+  var skW = (a) => a.map((w) => skB("sk-l", "width:" + w + "%")).join("");
+  var skCard = (inner, cls) => `<section class="card sk-card ${cls || ""}">${inner}</section>`;
+  function skKpis(n) { return `<div class="sk-grid sk-kpis">${Array.from({ length: n || 4 }, () => skCard(skB("sk-l sm", "width:42%") + skB("sk-l lg", "width:68%") + skB("sk-l sm", "width:54%"))).join("")}</div>`; }
+  function skRows(n) {
+    const pat = [[58, 70, 60, 50], [46, 64, 72, 44], [64, 52, 66, 56], [52, 74, 48, 62]];
+    return Array.from({ length: n }, (_, i) => { const p = pat[i % pat.length]; return `<div class="sk-row">${skB("sk-av")}${skB("sk-l", "width:" + p[0] + "%")}${skB("sk-l", "width:" + p[1] + "%")}${skB("sk-l", "width:" + p[2] + "%")}${skB("sk-l", "width:" + p[3] + "%")}</div>`; }).join("");
+  }
+  function skTable(n) { return `<section class="card sk-card sk-table"><div class="sk-tool">${skB("sk-search")}${skB("sk-btn")}${skB("sk-btn")}</div>${skRows(n || 8)}</section>`; }
+  function skItems(n) { return Array.from({ length: n || 6 }, (_, i) => `<div class="sk-item">${skB("sk-circle")}<div>${skB("sk-l", "width:" + (52 + (i % 3) * 10) + "%")}${skB("sk-l sm", "width:" + (34 + (i % 4) * 8) + "%")}</div>${skB("sk-btn")}</div>`).join(""); }
+  function skList(n) { return `<section class="card sk-card sk-table">${skItems(n)}</section>`; }
+  function skBars() { return `<div class="sk-bars">${[48, 72, 38, 86, 58, 94, 66].map((h) => skB("", "height:" + h + "%")).join("")}</div>`; }
+  function skeletonKind(meta) {
+    const t = meta.type;
+    if (!t) return "table";
+    if (t === "home" || t === "sell") return t;
+    if (["inventory", "analytics", "an-sales", "an-inv", "report", "register", "loyalty", "raffles", "supply"].indexOf(t) >= 0) return "dash";
+    if (t === "settings" || t === "receive") return "form";
+    if (t === "admin" || t === "reports") return "tiles";
+    if (["users", "activity", "brands", "soon"].indexOf(t) >= 0) return "list";
+    return "table";
+  }
+  function skeletonHtml(meta) {
+    const kind = skeletonKind(meta);
+    let body;
+    if (kind === "home") {
+      body = `<section class="card sk-card sk-banner">${skB("sk-l sm", "width:150px")}<h2>Make every shift count.</h2>${skW([58, 36])}</section>${skKpis(4)}<div class="sk-two">${skCard(skB("sk-l", "width:40%") + skBars())}${skCard(skItems(4), "sk-table")}</div>`;
+    } else if (kind === "sell") {
+      const tile = () => `<div class="sk-tile">${skB("sk-art")}${skB("sk-l", "width:80%")}${skB("sk-l sm", "width:46%")}</div>`;
+      body = `<div class="sk-two sk-pos">${skCard(`<div class="sk-tool" style="padding:0;border:0">${skB("sk-search")}${skB("sk-btn")}</div><div class="sk-chips">${skB("sk-chip")}${skB("sk-chip")}${skB("sk-chip")}${skB("sk-chip")}</div><div class="sk-tiles">${tile() + tile() + tile() + tile() + tile() + tile()}</div>`)}${skCard(skB("sk-l lg", "width:50%") + skW([90, 76, 84]) + `<div class="sk-total">${skB("sk-l", "width:30%")}${skB("sk-l", "width:24%")}</div><div class="sk-total">${skB("sk-l lg", "width:34%")}${skB("sk-l lg", "width:28%")}</div>` + skB("sk-cta"))}</div>`;
+    } else if (kind === "dash") {
+      body = `${skKpis(4)}<div class="sk-two">${skCard(skB("sk-l", "width:38%") + skBars())}${skCard(skB("sk-l", "width:46%") + skItems(4))}</div>`;
+    } else if (kind === "form") {
+      const fld = () => `<div class="sk-field">${skB("sk-l sm", "width:38%")}${skB("sk-input")}</div>`;
+      body = skCard(`<div class="sk-fields">${fld() + fld() + fld() + fld() + fld() + fld()}</div>${skB("sk-btn", "width:120px")}`);
+    } else if (kind === "tiles") {
+      const tl = () => skCard(`${skB("sk-circle")}<div>${skB("sk-l", "width:60%")}${skB("sk-l sm", "width:84%")}</div>`, "sk-settile");
+      body = `<div class="sk-settiles">${tl() + tl() + tl() + tl() + tl() + tl()}</div>`;
+    } else if (kind === "list") {
+      body = skList(6);
+    } else {
+      body = skTable(8);
+    }
+    return `<div class="af-skel" role="status" aria-live="polite" aria-label="Loading ${esc(meta.title)}">${kind === "home" ? "" : pageHeading(meta, "")}${body}</div>`;
+  }
+  var afSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function afUntil(fn, ms) {
+    return new Promise((done) => {
+      const t0 = performance.now();
+      (function poll() {
+        let ok = false;
+        try { ok = !!fn(); } catch (e) { ok = true; }
+        if (ok || performance.now() - t0 > ms) return done();
+        setTimeout(poll, 40);
+      })();
+    });
+  }
+  /* pages that fetch their own data (Outlets & Users, Activity history): fetch it now, so the page opens already filled */
+  function afSkelData(view) {
+    try {
+      if (view === "users" && isSuperUser() && usersSb()) { if (U.list === null && !U.loading) usersLoad(); return afUntil(() => U.list !== null, AF_SKEL_MAX - 700); }
+      if (view === "activity" && isSuperUser() && cloud.ctx) { if (!AUD.loaded && !AUD.loading) audLoad(); return afUntil(() => AUD.loaded, AF_SKEL_MAX - 700); }
+    } catch (e) {}
+    return Promise.resolve();
+  }
+  /* product / brand / customer pictures and the page fonts are decoded before the page shows, so nothing pops in afterwards */
+  function afSkelImages() {
+    const urls = [];
+    try {
+      const add = (u) => { if (typeof u === "string" && u && !afImgSeen[u] && urls.length < 80 && /^(data:image|https?:|img\/|\/)/.test(u)) { afImgSeen[u] = 1; urls.push(u); } };
+      const d = state.data || {};
+      ["products", "brands", "categories", "customers"].forEach((k) => (Array.isArray(d[k]) ? d[k] : []).forEach((r) => { if (r && typeof r === "object") { add(r.image); add(r.logo); add(r.photo); } }));
+      const s = state.settings || {};
+      add(s.logo); add(s.storeLogo);
+    } catch (e) {}
+    const jobs = urls.map((u) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = () => ok(); im.src = u; if (im.decode) im.decode().then(ok, ok); }));
+    try { if (document.fonts && document.fonts.ready) jobs.push(Promise.race([document.fonts.ready, afSleep(800)])); } catch (e) {}
+    return Promise.race([Promise.all(jobs), afSleep(1500)]);
+  }
+  async function afSkelFinish(view, tok) {
+    const alive = () => tok === afSkelTok && state.skel === view;
+    const open = () => { if (!alive()) return; state.skel = null; state._reveal = true; render(); };
+    const dog = setTimeout(open, AF_SKEL_MAX);   /* safety net: whatever happens, the page opens */
+    try {
+      const t0 = performance.now();
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));   /* let the skeleton actually paint first */
+      await Promise.all([afSkelData(view), afSkelImages()].map((p) => p.catch(() => {})));
+      const left = AF_SKEL_MIN - (performance.now() - t0);
+      if (left > 0) await afSleep(left);
+    } catch (e) {}
+    clearTimeout(dog);
+    open();
   }
 
   // ../pos/src/lib/config.js
@@ -7294,10 +7498,10 @@ ${body}`);
     if (!v) return null;
     return () => setTimeout(() => {
       try {
-        if (typeof v === "string") go(v);
+        if (typeof v === "string") go(v, true);
         else if (v.kind === "report") PT.reportDemo(v.rep, function () {});
-        else if (v.kind === "quote-new") { go("quotations"); openModal({ type: "create", key: "quotations" }); }
-        else if (!PT.regDemo(v, () => flDemoDone(v))) go("register");
+        else if (v.kind === "quote-new") { go("quotations", true); openModal({ type: "create", key: "quotations" }); }
+        else if (!PT.regDemo(v, () => flDemoDone(v))) go("register", true);
       } catch (e) {}
     }, 500);
   }
@@ -7842,7 +8046,7 @@ ${body}`);
         }
       };
     }
-    var onView = function (v) { return function () { if (state.view !== v) go(v); }; };
+    var onView = function (v) { return function () { if (state.view !== v) go(v, true); }; };
     var field = function (n) { return function () { var e = $('.modal-card [name="' + n + '"]'); return e && (e.closest("label") || e); }; };
     var HEAD_BTN = '.heading-actions [data-action="create"]';
     function createStep(o) {                               // taps the page's "Add ..." button so the form opens, closes it again afterwards
@@ -7882,7 +8086,7 @@ ${body}`);
     /* a step on the Sell page. It keeps the demo cart between steps (cont), and puts one item in it if you jump straight here */
     function sellStep(o) {
       return merge({ cont: !o.first, lazy: 1, fx: .5, fy: .3,
-        pre: function () { if (state.view !== "sell") go("sell"); demoStart(); if (o.demo && !state.cart.length) { var b = $(".product-tile:not(.is-out) .add-product"); if (b) b.click(); } } }, o);
+        pre: function () { if (state.view !== "sell") go("sell", true); demoStart(); if (o.demo && !state.cart.length) { var b = $(".product-tile:not(.is-out) .add-product"); if (b) b.click(); } } }, o);
     }
     /* ---- guided lessons. Each group teaches one job. The full tour plays them all, and Flare can play one on its own when asked "how to ..." ---- */
     function formSteps(view, n, openText, fl, saveText) {
@@ -8281,7 +8485,20 @@ ${body}`);
           if (window.matchMedia("(max-width:760px)").matches && typeof setSidebar === "function") {
             var needSide = !!s.side || (typeof s.t === "string" && s.t.indexOf(".sidebar") > -1);
             var shellEl = document.querySelector(".app-shell"), isOpen = !!(shellEl && shellEl.classList.contains("nav-open"));
-            if (needSide && !isOpen) { setSidebar(true); sideWait = 360; }
+            if (needSide && !isOpen) {
+              /* Flare's cursor travels to the handle on the left edge and taps it, then the sidebar slides out */
+              var ea = document.querySelector(".edge-arrow"), er = ea && ea.getBoundingClientRect();
+              if (ea && er && er.width) {
+                cur.classList.add("on"); sfx.move(); moveCur({ cx: er.left + er.width / 2, cy: er.top + er.height / 2 });
+                sideWait = reduced() ? 360 : 1400;
+                setTimeout(function () {
+                  if (my !== token || !running) return;
+                  cur.classList.add("press"); sfx.tick();
+                  setTimeout(function () { cur.classList.remove("press"); }, 200);
+                  try { ea.click(); } catch (e) { setSidebar(true); }
+                }, reduced() ? 0 : 850);
+              } else { setSidebar(true); sideWait = 360; }
+            }
             else if (!needSide && isOpen) { setSidebar(false); sideWait = 360; }
           }
         } catch (e) {}
@@ -8434,7 +8651,7 @@ ${body}`);
       mount();
       flStopSpeech(); flCloseConfirm();
       var wasOther = state.view !== "home" || state.popover || state.modal || state.outletMenuOpen;
-      if (wasOther) { state.popover = null; state.modal = null; state.outletMenuOpen = false; if (state.view !== "home") go("home"); else render(); }
+      if (wasOther) { state.popover = null; state.modal = null; state.outletMenuOpen = false; if (state.view !== "home") go("home", true); else render(); }
       sfx.on();
       setTimeout(begin, wasOther ? 250 : 0);
     }
@@ -8445,7 +8662,7 @@ ${body}`);
       runCleanups(); flStopSpeech(); flSet("happy", "front");
       try { if (window.matchMedia("(max-width:760px)").matches && typeof setSidebar === "function") setSidebar(false); } catch (e) {}
       try { if (document.body.classList.contains("cart-sheet-open")) { var gb = document.querySelector(".cart-sheet-grab"); if (gb) gb.click(); } } catch (e) {}
-      if (state.view !== "home" && !keep) go("home");
+      if (state.view !== "home" && !keep) go("home", true);
       window.__afPosTour = false;
       var mini = $(".pt-mini", bub), from = mini.getBoundingClientRect(), wasAway = document.body.classList.contains("pt-away");
       pendingFly = null; if (flyer && flyer.parentNode) { flyer.remove(); flyer = null; }
@@ -10068,7 +10285,12 @@ ${body}`);
       + ".pl-opts{display:grid;gap:8px;margin-top:12px}.pl-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.pl-opt.is-cur{border-color:var(--green);background:var(--green-soft)}.pl-opt b{display:block;font-size:13.5px}.pl-opt span{display:block;font-size:12px;color:var(--muted);margin-top:2px}.pl-save{display:inline-block!important;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--green-soft);color:var(--green)!important;font-size:11px!important;font-weight:650;margin-top:0!important}"
       + ".pl-opt .pl-tot{margin-top:5px;font-size:12.5px;color:var(--ink-2)}.pl-opt .pl-tot b{display:inline-block;margin-right:4px;padding:3px 10px;border-radius:8px;background:var(--brand-soft);color:var(--brand-dark);font-size:15px;font-weight:750}.pl-opt .pl-tot-g b{background:var(--green-soft);color:var(--green)}"
       + ".pl-gpt{background:#ffffff;color:#111111;border-radius:22px;padding:22px 16px 20px;margin-top:6px}.pl-gpt h2{margin:0 0 12px;text-align:center;font-size:18px;font-weight:650;color:#111111}"
-      + ".g-tog{position:relative;display:flex;width:max-content;max-width:100%;margin:0 auto 18px;padding:4px;border-radius:10px;background:#f1f2f4;gap:2px;overflow:auto}.g-tog button{border:0;border-radius:6px;padding:7px 14px;background:transparent;color:#6b6e76;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .35s cubic-bezier(.2,.8,.2,1),color .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1),transform .2s cubic-bezier(.2,.8,.2,1)}.g-tog button:active{transform:scale(.95)}.g-tog button{position:relative;z-index:1}.g-tog button.on{background:transparent;color:#111111}.g-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:6px;background:#ffffff;box-shadow:0 1px 3px rgba(17,17,17,.12),0 0 0 1px rgba(17,17,17,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}.g-tog small{margin-left:6px;color:#15803d;font-size:11px;font-weight:700}"
+      + ".g-tog{position:relative;display:grid;grid-template-columns:repeat(3,auto);width:max-content;max-width:100%;margin:0 auto 20px;padding:5px;border-radius:999px;background:#f1f2f4;border:1px solid rgba(17,17,17,.09);box-shadow:0 8px 24px rgba(17,17,17,.06)}"
+      + ".g-tog button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:999px;padding:11px 22px;background:transparent;color:#6b6e76;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color .35s cubic-bezier(.2,.8,.2,1),transform .2s cubic-bezier(.2,.8,.2,1)}"
+      + ".g-tog button:active{transform:scale(.96)}.g-tog button.on{background:transparent;color:#111111;font-weight:700}.g-tog button:focus-visible{outline:2px solid #ef293b;outline-offset:1px}"
+      + ".g-pill{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:#ffffff;box-shadow:0 1px 3px rgba(17,17,17,.12),0 0 0 1px rgba(17,17,17,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}"
+      + ".g-tog small{margin:0;padding:4px 8px;border-radius:999px;background:rgba(18,160,92,.12);color:#0b7a45;font-size:11px;font-weight:700;line-height:1}"
+      + "@media(max-width:560px){.g-tog{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;margin-bottom:16px}.g-pill{top:4px;bottom:4px}.g-tog button{flex-direction:column;gap:3px;min-width:0;padding:8px 4px;font-size:12.5px}.g-tog small{padding:3px 6px;font-size:9.5px}}"
       + ".g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}@media(max-width:760px){.g-grid{grid-template-columns:minmax(0,1fr)}}"
       + ".g-card{display:flex;flex-direction:column;min-width:0;padding:18px 18px 16px;border:1px solid #e7e9ed;border-radius:26px;background:#ffffff}.g-card.g-rec{border-color:#ef293b;background:linear-gradient(180deg,#ffffff 0%,#fff1f2 55%,#ffffff 100%);box-shadow:0 0 34px rgba(239,41,59,.26)}"
       + ".g-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}.g-hd b{font-size:16px;font-weight:650;color:#111111}.g-badge{padding:6px 12px;border-radius:999px;background:rgba(239,41,59,.16);color:#ef293b;font-size:11px;font-weight:700;letter-spacing:.04em}"
@@ -13910,7 +14132,7 @@ ${body}`);
     state.mode = loadMode();
     applyMode();
     try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (state.mode === "system") applyMode(true); }); } catch (e) {}
-    initState().then(() => { try { syncAppearanceFromCloud(); } catch (e) {} startUi(); }).catch(cloudFail);
+    initState().then(() => { try { syncAppearanceFromCloud(); } catch (e) {} startUi(); draftResume(); }).catch(cloudFail);
   }
   function startUi() {
     const hashView = decodeURIComponent(location.hash.slice(1));
@@ -14077,7 +14299,7 @@ ${body}`);
     app.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target && e.target.matches && e.target.matches("[data-bulk-stock]")) { e.preventDefault(); bulkStockAsk(); } });
     app.addEventListener("input", (e) => { const f = e.target && e.target.closest && e.target.closest('form[data-form="create"],form[data-form="edit"]'); if (f) draftSave(f); });
     app.addEventListener("change", (e) => { const f = e.target && e.target.closest && e.target.closest('form[data-form="create"],form[data-form="edit"]'); if (f) draftSave(f); });
-    window.addEventListener("pagehide", () => { const f = app.querySelector('form[data-form="create"],form[data-form="edit"]'); if (f) draftSave(f); });
+    window.addEventListener("pagehide", () => { const f = app.querySelector('form[data-form="create"],form[data-form="edit"]'); if (f) draftSave(f); try { flush(); } catch (e) {} });
     pfBind();
     app.addEventListener("change", onChange);
     app.addEventListener("submit", onSubmit);
@@ -14179,16 +14401,17 @@ ${body}`);
     app.innerHTML = `
     <div class="app-shell ${state.mobileNav ? "nav-open" : ""} ${state.sideHidden ? "side-hidden" : ""}">
       <div class="mobile-scrim" data-action="close-nav"></div>
-      <button class="edge-arrow" type="button" data-action="open-side" aria-label="Open menu">${svgIcon("chevron", 22)}</button>
+      <button class="edge-arrow${afHintOn() ? " has-hint" : ""}" type="button" data-action="open-side" aria-label="Open menu"><svg viewBox="0 0 12 22" fill="currentColor" aria-hidden="true"><circle cx="3" cy="5" r="1.4"/><circle cx="9" cy="5" r="1.4"/><circle cx="3" cy="11" r="1.4"/><circle cx="9" cy="11" r="1.4"/><circle cx="3" cy="17" r="1.4"/><circle cx="9" cy="17" r="1.4"/></svg>${afHintHtml()}</button>
       ${renderSidebar()}
       <section class="workspace">
         ${renderTopbar(meta)}
-        <main class="page-content" id="page-content">${renderNotice()}${renderPage(meta)}</main>
+        <main class="page-content${state._reveal ? " af-in" : ""}" id="page-content"${state.skel ? ' aria-busy="true"' : ""}>${state.skel ? skeletonHtml(meta) : renderNotice() + renderPage(meta)}</main>
       </section>
       ${state.modal ? renderModal() : ""}
     </div>`;
     if (sideScroll) { const sn = app.querySelector(".side-nav"); if (sn) sn.scrollTop = sideScroll; }
     if (tblScroll && state.rowSig === tblSig) { const ts = app.querySelector(".table-scroll.infinite"); if (ts) ts.scrollTop = tblScroll; }
+    state._reveal = false;
     playCountUps();
     adjInit();
     /* slide the drawer in only when it opens, not every time the page redraws behind it */
@@ -14377,6 +14600,7 @@ ${body}`);
     toast(`${q.id} is back to Draft. You can finalize it again.`);
   }
   var closeModalNow = () => {
+    openUnmark();
     proofSideClose();
     if (state.modal && state.modal.type === "checkout") revertFinalizedQuote();
     state.restoreFocusSelector = state.modalReturnSelector;
@@ -14413,10 +14637,32 @@ ${body}`);
   }
   /* ---- form drafts: whatever is typed in an Add / Edit drawer is kept on this device until it is saved ---- */
   var DRAFT_TTL = 7 * 24 * 3600 * 1000;
+  function draftIdent(m) { const r = state.data && state.data[m.key] && state.data[m.key][m.index]; return String(m.key === "customers" && r ? r.name : (r && (r.id ?? r.sku ?? r.code)) ?? m.index); }
+  var OPEN_KEY = () => "afpos-open:" + String(state.user || "").toLowerCase();
+  function openMark(m) { try { if (m) localStorage.setItem(OPEN_KEY(), JSON.stringify({ t: Date.now(), type: m.type, key: m.key || "", id: m.type === "edit" ? draftIdent(m) : "" })); } catch (e) {} }
+  function openUnmark() { try { localStorage.removeItem(OPEN_KEY()); } catch (e) {} }
+  /* after an accidental refresh / reconnect: reopen the drawer that was being filled in, with everything still typed */
+  function draftResume() {
+    try {
+      if (state.modal) return;
+      const o = JSON.parse(localStorage.getItem(OPEN_KEY()) || "null");
+      if (!o || Date.now() - (o.t || 0) > DRAFT_TTL) { openUnmark(); return; }
+      if (o.type === "checkout") {
+        if (state.cart.length && openSession()) openModal({ type: "checkout", values: state.coDraft ? { ...state.coDraft } : void 0 }); else openUnmark();
+        return;
+      }
+      if (!o.key || !state.data || !state.data[o.key]) { openUnmark(); return; }
+      if (o.type === "create") { openModal({ type: "create", key: o.key }); return; }
+      if (o.type === "edit") {
+        const i = state.data[o.key].findIndex((r, ix) => draftIdent({ key: o.key, index: ix }) === o.id);
+        if (i >= 0) openModal({ type: "edit", key: o.key, index: i }); else openUnmark();
+      }
+    } catch (e) {}
+  }
   function draftKey(m) {
     if (!m || (m.type !== "create" && m.type !== "edit") || !m.key) return null;
     let id = "";
-    if (m.type === "edit") { const r = state.data && state.data[m.key] && state.data[m.key][m.index]; id = ":" + String(m.key === "customers" && r ? r.name : (r && (r.id ?? r.sku ?? r.code)) ?? m.index); }
+    if (m.type === "edit") id = ":" + draftIdent(m);
     return "afpos-draft:" + String(state.user || "").toLowerCase() + ":" + m.type + ":" + m.key + id;
   }
   function draftSave(form) {
@@ -14425,6 +14671,7 @@ ${body}`);
     new FormData(form).forEach((v, n) => { if (typeof v === "string") values[n] = v; });
     form.querySelectorAll('input[type="password"]').forEach((i) => { delete values[i.name]; });
     try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), values })); } catch (e) {}
+    openMark(state.modal);
   }
   function draftLoad(m) {
     const k = draftKey(m); if (!k) return null;
@@ -14434,7 +14681,7 @@ ${body}`);
       return Object.keys(d.values).some((n) => String(d.values[n] ?? "").trim() !== "") ? d.values : null;
     } catch (e) { return null; }
   }
-  function draftClear(m) { const k = draftKey(m || state.modal); if (k) { try { localStorage.removeItem(k); } catch (e) {} } }
+  function draftClear(m) { const k = draftKey(m || state.modal); if (k) { try { localStorage.removeItem(k); } catch (e) {} } openUnmark(); }
   var openModal = (modal, returnSel = null, fast = false) => {
     state.modalReturnSelector = returnSel;
     /* quotations have their own editor (item list with adjustable prices) instead of the plain form */
@@ -15145,6 +15392,7 @@ ${body}`);
     const v = formValues(form), keep = {};
     for (const k of Object.keys(v)) { if (typeof v[k] !== "string" || ["payCurrency", "fxRate", "tendered", "giftCode"].indexOf(k) !== -1) continue; keep[k] = v[k]; }
     state.coDraft = keep;
+    openMark({ type: "checkout" });
     save();
   }
   function onInput(event) {
@@ -15457,6 +15705,7 @@ ${body}`);
     if (window.matchMedia("(max-width:760px)").matches) {
       state.mobileNav = show;
       shell && shell.classList.toggle("nav-open", show);
+      if (show) afHintDone();
     } else {
       state.sideHidden = !show;
       try { localStorage.setItem("afpos_side_hidden", state.sideHidden ? "1" : "0"); } catch (e) {}
@@ -15464,6 +15713,40 @@ ${body}`);
       shell && shell.classList.toggle("side-hidden", !show);
     }
   }
+  /* Phone: show "Swipe to see the sidebar" beside the handle every time the app is opened or refreshed, hidden after a few seconds or once the sidebar is opened. Swiping right from the left edge opens the sidebar, swiping left closes it. */
+  var AF_HINT_KEY = "afpos_swipe_hint", afHintTimer = null;
+  function afIsPhone() { return window.matchMedia("(max-width:760px)").matches; }
+  var afHintGone = false;   /* only for this page load: every refresh or app open shows the label again */
+  function afHintSeen() { return afHintGone; }
+  function afHintOn() { return afIsPhone() && !afHintSeen(); }
+  function afHintHtml() {
+    if (!afHintOn()) return "";
+    if (!afHintTimer) afHintTimer = setTimeout(afHintDone, 8000);
+    return '<span class="edge-hint"><span class="edge-hint-in">Swipe to see the sidebar</span></span>';
+  }
+  function afHintDone() {
+    afHintGone = true;
+    if (afHintTimer) { clearTimeout(afHintTimer); afHintTimer = null; }
+    document.querySelectorAll(".edge-hint").forEach((n) => { n.classList.add("out"); setTimeout(() => n.remove(), 480); });
+    document.querySelectorAll(".edge-arrow.has-hint").forEach((n) => n.classList.remove("has-hint"));
+  }
+  (function () {
+    var sx = 0, sy = 0, edge = false, track = false;
+    document.addEventListener("touchstart", function (e) {
+      track = false;
+      if (!afIsPhone() || e.touches.length !== 1) return;
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+      edge = !state.mobileNav && sx <= 24;
+      track = edge || !!state.mobileNav;
+    }, { passive: true });
+    document.addEventListener("touchend", function (e) {
+      if (!track) return; track = false;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (edge && dx > 0) setSidebar(true);
+      else if (!edge && dx < 0 && state.mobileNav) setSidebar(false);
+    }, { passive: true });
+  })();
   function onKeydown(event) {
     if ((event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "b") {
       event.preventDefault();

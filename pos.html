@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<script src="/adflare-splash.js"></script>
 <script>try{sessionStorage.setItem('af-landed','1')}catch(e){}window.AFS=(function(){var P="afpos.s:",ls=null,ss=null,mem={},TMP="afpos.tmp";try{ls=window.localStorage;ls.getItem("x")}catch(e){ls=null}try{ss=window.sessionStorage;ss.getItem("x")}catch(e){ss=null}function tmp(){try{return !!(ss&&ss.getItem(TMP))}catch(e){return false}}return{getItem:function(k){try{if(ss){var a=ss.getItem(P+k);if(a!==null&&a!==undefined)return a}}catch(e){}try{if(ls){var v=ls.getItem(P+k);return v===undefined?null:v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){v=String(v);try{if(tmp()&&ss){ss.setItem(P+k,v);return}}catch(e){}try{if(ls){ls.setItem(P+k,v);ss&&ss.removeItem(P+k);return}}catch(e){}mem[k]=v},removeItem:function(k){try{ss&&ss.removeItem(P+k)}catch(e){}try{if(!tmp())ls&&ls.removeItem(P+k)}catch(e){}delete mem[k]},keep:function(on){try{if(on){ss&&ss.removeItem(TMP)}else if(ss)ss.setItem(TMP,"1")}catch(e){}}}})();</script>
   <meta charset="UTF-8">
+  <script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){var d=document.documentElement;d.classList.add('af-pwa');var st=document.createElement('style');st.textContent='html.af-pwa,html.af-pwa body{touch-action:pan-x pan-y}';d.appendChild(st);document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('meta[name=viewport]');if(v&&!/user-scalable/.test(v.content))v.setAttribute('content',v.content+', maximum-scale=1, user-scalable=no')})}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ffffff">
@@ -150,6 +152,7 @@
     .box{width:100%;max-width:370px}
     .wordmark{margin-bottom:26px;text-align:center;font:800 1.7rem/1 Sora,sans-serif;letter-spacing:-.5px;color:var(--tx)}
     .wordmark i{font-style:normal;color:var(--red)}
+    .wordmark{display:flex;align-items:center;justify-content:center;gap:.3em}.wordmark .wm-ic{display:block;flex:none;height:.92em;width:auto;margin-top:-.04em}
     .box h1{font:700 21px/1.15 Sora,sans-serif;letter-spacing:-.02em;text-align:center}
     .box .sub{margin:4px 0 16px;text-align:center;font-size:12.5px;color:var(--mu)}
     form.shake{animation:shake .5s var(--ease)}
@@ -208,7 +211,7 @@
     .fpm[hidden],.fpc [hidden]{display:none!important}
     .fpc{width:100%;max-width:520px;max-height:calc(100dvh - 36px);overflow:auto;padding:24px 22px 20px;background:var(--panel);border:1px solid var(--bd);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:pop .3s var(--ease) both}
     .fpc h2{margin:0 0 6px;font-size:20px;color:var(--tx)}.fpc>p,.fpc form>p.fpt{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:var(--mu)}
-    .fpc .row{display:flex;gap:10px;margin-top:6px}.fpc .row button{flex:1}
+    .fpc .row{display:flex;flex-wrap:nowrap;gap:8px;margin-top:6px}.fpc .row button{flex:1 1 auto;min-width:0}
     .fps{margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--bd);font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2)}.fpt+.fps{margin-top:6px;padding-top:0;border-top:0}
     .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.fgrid .fld{min-width:0}
     .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 12px;padding:4px;border-radius:99px;background:var(--field);border:1px solid var(--bd)}
@@ -231,8 +234,9 @@
     @keyframes fpok-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
     @media(prefers-reduced-motion:reduce){.fpok-ring,.fpok-tick{animation-duration:.01s;animation-delay:0s}.fpok::after{display:none}#fp-done h2,#fp-done>p,#fp-done .row{animation-duration:.01s;animation-delay:0s}}
     @media(max-width:520px){.fgrid{grid-template-columns:1fr}}
-    .fpb{height:46px;border-radius:99px;border:0;font:600 14.5px Inter,sans-serif;cursor:pointer;background:#111;color:#fff}.fpb:disabled{opacity:.6;cursor:default}
-    .fpb.sec{background:var(--field);color:var(--tx);border:1px solid var(--bd)}
+    .fpb{height:38px;padding:0 16px;border-radius:99px;border:0;font:600 13px/1 Inter,sans-serif;white-space:nowrap;cursor:pointer;background:#111;color:#fff}.fpb:disabled{opacity:.6;cursor:default}
+    .fpb.sec{flex:0 0 auto!important;background:var(--field);color:var(--tx);border:1px solid var(--bd)}
+    @media(max-width:380px){.fpb{height:36px;padding:0 12px;font-size:12.5px}.fpc .row{gap:6px}}
     .alt{margin:16px 0 0;text-align:center;font-size:12.5px;color:var(--mu)}
     .alt .lnk{margin-left:4px;padding:0;background:none;border:0;font:600 12.5px Inter,sans-serif;color:var(--red);cursor:pointer;transition:color .2s}
     .alt .lnk:hover{color:#c51d31;text-decoration:underline}
@@ -251,6 +255,12 @@
     /* ---------- loading + success curtain ---------- */
     .boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:18px;background:#fff;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:28px 28px;transition:opacity .5s var(--ease),visibility .5s}
     .boot.gone{opacity:0;visibility:hidden}
+    /* installed app: the logo is the loader (no 4 dots, no text), a soft pulse while it loads */
+    html:not(.af-pwa) .afb-logo{display:none}
+    html.af-pwa .afb-logo{display:block;width:104px;height:auto;animation:afLogoIn .45s ease both}
+    @keyframes afLogoIn{from{opacity:0}to{opacity:1}}
+    html.af-pwa .boot .dots,html.af-pwa .boot p{display:none}
+    html.af-pwa .boot{background-color:#fff;background-image:none}html[data-theme="dark"].af-pwa .boot{background-color:#fff}
     .dots{display:grid;grid-template-columns:repeat(2,14px);grid-template-rows:repeat(2,14px);gap:10px;justify-content:center}
     .dots i{border-radius:50%;background:var(--red);animation:dotrum 2.5s ease-in-out infinite;will-change:transform,opacity}
     .dots i:nth-child(2){animation-delay:.5s}.dots i:nth-child(4){animation-delay:1s}.dots i:nth-child(3){animation-delay:1.5s}
@@ -658,7 +668,7 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
 .v-up .pk[aria-expanded=true] svg{transform:rotate(180deg)}
 .v-up .ph .pk{padding-right:22px;gap:6px;font-size:12.5px}
 .v-up .ph .pk svg{right:6px}
-.pkp{position:absolute;z-index:40;display:none;flex-direction:column;background:#fff;border:1px solid var(--bd2);border-radius:13px;box-shadow:0 18px 44px rgba(17,17,17,.16),0 2px 6px rgba(17,17,17,.06);overflow:hidden}
+.pkp{position:fixed;z-index:300;display:none;flex-direction:column;background:#fff;border:1px solid var(--bd2);border-radius:13px;box-shadow:0 18px 44px rgba(17,17,17,.16),0 2px 6px rgba(17,17,17,.06);overflow:hidden}
 .pkp.open{display:flex;animation:vrise .18s cubic-bezier(.22,1,.36,1) both}
 .pkp .sr{position:relative;flex:none;padding:7px;border-bottom:1px solid var(--bd)}
 .pkp .sr svg{position:absolute;left:17px;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:#8b9098;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
@@ -674,6 +684,39 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
 .pkp .none{padding:14px 10px;text-align:center;font-size:12.5px;color:var(--mu)}
 @media (max-width:880px){.v-up .pk{height:42px;font-size:16px}.v-up .ph .pk{font-size:15px}.pkp .sr input{height:36px;font-size:16px}.pkp li{height:38px;font-size:14px}}
 @media (max-width:880px){.views .v-up .stp{margin-bottom:20px}.views .v-up h1{margin-bottom:6px}.views .v-up .sub{margin-bottom:16px!important}.views .v-up .fld{margin-bottom:12px}.views .v-up .vact{margin-top:18px}.views .v-up .vact #b2,.views .v-up .vact .ghost{height:46px}.views .v-up .alt{margin-top:14px}}
+/* ---- signup compact: one small size for every control (all widths) ---- */
+.v-up{--c:34px;--f:12.5px;--r:10px}
+.views .v-up h1{font-size:17px;margin-bottom:2px}
+.views .v-up .sub{font-size:11.5px;line-height:1.4;white-space:normal!important;margin:2px 0 10px!important}
+.views .v-up .stp{margin-bottom:12px;gap:4px}
+.v-up .stp li{font-size:10.5px;gap:4px}
+.v-up .stp li i{width:18px;height:18px;font-size:10px}
+.views .v-up .stp{margin-bottom:24px}.views .v-up .stp+h1,.views .v-up .stp~h1{margin-top:0}
+.views .v-up .fld{margin-bottom:6px}
+.views .v-up .fld>span:first-child,.v-up #l-bt,.v-up #l-country{font-size:11px;margin-bottom:3px}
+.views .v-up .in>input,.v-up .sel,.v-up .pk,.v-up .opt span,.views .v-up .vact #b2,.views .v-up #b2,.v-up #b3,.views .v-up .vact .ghost,.v-up .ghost{
+  height:var(--c)!important;min-height:var(--c);box-sizing:border-box;font-size:var(--f)!important;line-height:1;border-radius:var(--r)!important}
+.views .v-up .in>input{padding-left:34px!important}
+.views .v-up .in>input[type=password]{padding-right:34px!important}
+/* fields with no icon (payment details): text starts at the left edge, not after an empty icon gap */
+.views .v-up .in:not(:has(>svg))>input{padding-left:12px!important;padding-right:10px!important;text-align:left}
+.v-up .in>input[type=date]{text-align:left;min-width:0;padding-right:8px!important}
+.v-up .in>input[type=date]::-webkit-datetime-edit{padding:0;text-align:left}
+.v-up .in>input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
+.v-up .in>input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 4px;padding:0;cursor:pointer;opacity:.6}
+.views .v-up .in>svg{width:15px;height:15px;left:11px}
+.v-up .eye{width:28px;height:28px;right:3px}.v-up .eye svg{width:16px;height:16px}
+.v-up .sel,.v-up .pk{padding-top:0;padding-bottom:0}
+.v-up .ph{grid-template-columns:96px minmax(0,1fr);gap:6px}
+.v-up .opts{gap:5px}
+.v-up .opt span{padding:0 4px;font-weight:500}
+.v-up .hint{font-size:10.5px;margin:-2px 0 8px}
+.views .v-up .vact{margin-top:10px;gap:8px}
+.views .v-up .vact #b2,.views .v-up #b2,.v-up #b3{margin-top:0;font-weight:600}
+.views .v-up .vact .ghost,.v-up .ghost{min-width:0;padding:0 16px;font-weight:600}
+.views .v-up .alt,.v-up .alt{margin-top:8px;font-size:11.5px}.v-up .alt .lnk{font-size:11.5px}
+.pkp li{height:30px;font-size:12.5px}.pkp .sr input{height:30px;font-size:12.5px}
+.v-up .sum>div{font-size:12px;padding:6px 12px}.v-up .pay-choice b{font-size:12px}.v-up .pay-choice small{font-size:10.5px}
 </style>
 <style id="pl-compact">
 .pl-col{display:contents}
@@ -688,7 +731,7 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
   <script src="pwa.js" defer></script>
 </head>
 <body class="afpos-login">
-<div class="boot" id="boot" aria-live="polite"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="boot-t">Loading…</p></div>
+<div class="boot" id="boot" aria-live="polite"><img class="afb-logo" src="img/af-logo.png?v=2" alt="" aria-hidden="true" width="104" height="91"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="boot-t">Loading…</p></div>
 <div class="curtain" id="cur" aria-live="polite"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 
 <div class="fpm" id="fpm" hidden role="dialog" aria-modal="true" aria-labelledby="fp-h">
@@ -774,7 +817,7 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
   <section class="pane">
     <a class="back" href="landing.html" data-go aria-label="Close and back to home" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
     <div class="box">
-      <div class="wordmark" aria-label="AFPOS">AF<i>POS</i></div>
+      <div class="wordmark" aria-label="AFPOS"><img class="wm-ic" src="img/af-logo.png?v=2" alt="" aria-hidden="true" width="40" height="35"><span>AF<i>POS</i></span></div>
       <div class="views" id="views" data-mode="in">
         <div class="view v-in">
           <h1>Sign in</h1>
@@ -811,7 +854,7 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
                     <label class="fld"><span>Company login name</span><span class="in"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-3.92 7.94"/></svg><input name="login" type="text" placeholder="adflare" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" required></span></label>
                   </div>
                   <p class="hint">Your team types this as the Company login name when they sign in. Lowercase letters and numbers only.</p>
-                  <div class="fld" role="radiogroup" aria-labelledby="l-bt"><span id="l-bt">What kind of business is it?</span><div class="opts"><label class="opt"><input type="radio" name="btype" value="Fashion & Apparel"><span>Fashion &amp; Apparel</span></label><label class="opt"><input type="radio" name="btype" value="Groceries"><span>Groceries</span></label><label class="opt"><input type="radio" name="btype" value="Electronics"><span>Electronics</span></label><label class="opt"><input type="radio" name="btype" value="Restaurant & Cafe"><span>Restaurant &amp; Cafe</span></label><label class="opt"><input type="radio" name="btype" value="Something else"><span>Something else</span></label></div></div>
+                  <div class="fld" role="radiogroup" aria-labelledby="l-bt"><span id="l-bt">What kind of business is it?</span><div class="opts"><label class="opt"><input type="radio" name="btype" value="Apparel"><span>Apparel</span></label><label class="opt"><input type="radio" name="btype" value="F&B"><span>F&amp;B</span></label><label class="opt"><input type="radio" name="btype" value="Hardware"><span>Hardware</span></label><label class="opt"><input type="radio" name="btype" value="Restaurant & Cafe"><span>Restaurant &amp; Cafe</span></label><label class="opt"><input type="radio" name="btype" value="Something else"><span>Something else</span></label></div></div>
                   <div class="row2">
                     <div class="fld"><span id="l-country">Country</span><select name="country" id="su-country" aria-labelledby="l-country" hidden></select></div>
                     <label class="fld"><span>How many outlets?</span><select class="sel" name="outlets"><option value="1" selected>1 outlet</option><option value="2–5">2–5 outlets</option><option value="6–14">6–14 outlets</option><option value="15+">15+ outlets</option></select></label>
@@ -937,7 +980,7 @@ function enter(fromBtn){
 document.getElementById('eye').addEventListener('click',function(){var show=pw.type==='password';pw.type=show?'text':'password';this.classList.toggle('show',show);this.setAttribute('aria-label',show?'Hide password':'Show password')});
 /* first load: short branded loader while the session is checked */
 var t0=Date.now();
-  function hideBoot(){setTimeout(function(){boot.classList.add('gone')},Math.max(0,2500-(Date.now()-t0)))}
+  function hideBoot(){setTimeout(function(){boot.classList.add('gone')},Math.max(0,(document.documentElement.classList.contains('af-pwa')?2000:2500)-(Date.now()-t0)))}
 try{void 0}catch(e){}
 /* AFPOS stays signed in on this device: if a valid session is still here, go straight into the app.
    "Sign out" inside the app is the only way out (a disabled / deleted account is still signed out by the app itself). */
@@ -1221,6 +1264,18 @@ function unCheck(notify){
     else unShow('good','Username is available.');
   }).catch(function(){});
 }
+var unGating=false;
+/* asks the server right now (no waiting for typing to stop). 'taken' blocks Continue; 'skip' = the check could not run (the server still refuses a used username when the account is created) */
+function unGate(){
+  var u=val('username').toLowerCase();
+  if(unTaken[u])return Promise.resolve('taken');
+  if(!supabaseReady())return Promise.resolve('skip');
+  return sb.rpc('afpos_username_available',{p_username:u}).then(function(r){
+    if(r.error){try{console.warn('AFPOS username check is not working. Run private/afpos-username-check.sql in the Supabase SQL Editor. Details:',r.error.message||r.error)}catch(x){}return'skip'}
+    if(r.data===false){unTaken[u]=true;return'taken'}
+    return'ok';
+  }).catch(function(){return'skip'});
+}
 unEl.addEventListener('input',function(){unShow('');clearTimeout(unTimer);unTimer=setTimeout(function(){unCheck(true)},450)});
 unEl.addEventListener('blur',function(){unCheck(false)});
 f2.addEventListener('reset',function(){setTimeout(function(){unShow('');unSeq++},0)});
@@ -1245,7 +1300,7 @@ function mkPicker(sel,kind,onUser){
   sr.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
   inp.type='text';inp.placeholder='Search country';inp.setAttribute('aria-label','Search country');inp.autocomplete='off';inp.spellcheck=false;
   sr.appendChild(inp);ul.setAttribute('role','listbox');none.className='none';none.textContent='No country found';none.hidden=true;
-  pop.append(sr,ul,none);main.appendChild(pop);
+  pop.append(sr,ul,none);document.body.appendChild(pop);
   COUNTRIES.forEach(function(c,i){
     var li=document.createElement('li');li.setAttribute('role','option');li.dataset.i=i;
     li.innerHTML='<span class="fl">'+flagOf(c[0])+'</span><span class="n"></span>'+(kind==='cc'?'<span class="d">+'+c[2]+'</span>':'');
@@ -1269,13 +1324,13 @@ function mkPicker(sel,kind,onUser){
     var v=vis();none.hidden=v.length>0;setAct(v[0]||null,false);ul.scrollTop=0;
   }
   function place(){
-    var mr=main.getBoundingClientRect(),br=btn.getBoundingClientRect(),sh=btn.closest('.shell')||main,sr_=sh.getBoundingClientRect(),
-        k=(mr.width/main.offsetWidth)||1,bw=br.width/k,w=Math.min(Math.max(bw,kind==='cc'?260:bw),main.offsetWidth),
-        left=Math.max(0,Math.min((br.left-mr.left)/k,main.offsetWidth-w)),
-        below=(sr_.bottom-br.bottom)/k-14,above=(br.top-sr_.top)/k-14,want=262;
-    var up=below<190&&above>below,room=Math.max(150,Math.min(want,up?above:below));
+    var br=btn.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,
+        w=Math.min(Math.max(br.width,kind==='cc'?260:br.width),vw-16),
+        left=Math.max(8,Math.min(br.left,vw-w-8)),
+        below=vh-br.bottom-14,above=br.top-14,want=262;
+    var up=below<want&&above>below,room=Math.max(130,Math.min(want,up?above:below));
     ul.style.maxHeight=(room-46)+'px';pop.style.width=w+'px';pop.style.left=left+'px';
-    if(up){pop.style.top='';pop.style.bottom=((mr.bottom-br.top)/k+6)+'px'}else{pop.style.bottom='';pop.style.top=((br.bottom-mr.top)/k+6)+'px'}
+    if(up){pop.style.top='';pop.style.bottom=(vh-br.top+6)+'px'}else{pop.style.bottom='';pop.style.top=(br.bottom+6)+'px'}
   }
   function open(){
     closePk(self);inp.value='';filter();place();pop.classList.add('open');btn.setAttribute('aria-expanded','true');
@@ -1308,7 +1363,7 @@ function mkPicker(sel,kind,onUser){
 var pkCc=mkPicker(cc,'cc',function(){cc.dataset.t='1'});
 var pkCountry=mkPicker(ctry,'country',function(i){if(!cc.dataset.t)pkCc.set(i)});
 f2.addEventListener('reset',function(){setTimeout(function(){pkCc.sync();pkCountry.sync()},0)});
-vbody.addEventListener('scroll',function(){closePk()});window.addEventListener('resize',function(){closePk()});
+vbody.addEventListener('scroll',function(){closePk()});window.addEventListener('resize',function(){closePk()});window.addEventListener('scroll',function(){closePk()},{passive:true});
 /* each password has its own eye */
 [].forEach.call(f2.querySelectorAll('[data-eye]'),function(btn){btn.addEventListener('click',function(){
   var i=document.getElementById(btn.dataset.eye),show=i.type==='password';i.type=show?'text':'password';btn.classList.toggle('show',show);btn.setAttribute('aria-label',show?'Hide password':'Show password');
@@ -1319,6 +1374,15 @@ f2.addEventListener('submit',function(e){
   e.preventDefault();if(sending)return;hideToast();
   if(f2.website.value)return; // bot
   var v=validate(step);if(v){suErr(v);return}
+  if(step===2){ /* Continue waits for the username check, so a used username can never get through */
+    if(unGating)return;unGating=true;b2.disabled=true;
+    unGate().then(function(res){
+      unGating=false;b2.disabled=false;
+      if(res==='taken'){var u=val('username').toLowerCase();unApply(u);suErr('Username "'+u+'" is already taken. Choose another one.');try{unEl.focus()}catch(x){}return}
+      showStep(3);
+    });
+    return;
+  }
   if(step<4){showStep(step+1);return}
   if(!supabaseReady()){suErr('The database is not connected. Check supabase-config.js.');return}
   sending=true;b2.disabled=true;b2.className='load';b2t.insertAdjacentHTML('beforebegin',dotsMarkup());b2t.textContent='Sending…';suBack.disabled=true;
