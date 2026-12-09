@@ -23,7 +23,7 @@ const cv=document.createElement('canvas');cv.style.cssText='display:block;width:
 document.documentElement.appendChild(splash);
 const ctx=cv.getContext('2d',{alpha:false});
 // Stage = 9:16 (1080x1920), centered; canvas itself covers the full screen
-const W=1080,H=1920,U=1080,cx=W/2,cy=H/2,LOGO=U*.46;
+const W=1080,H=1920,U=1080,cx=W/2,cy=H*.43,LOGO=U*.46;
 let CW,CH,S,HW,HH;
 const img=new Image();
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
