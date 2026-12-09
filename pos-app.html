@@ -13,7 +13,7 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ef293b" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="noindex, nofollow" />
     <title>AFPOS - Dashboard</title>
     <link rel="icon" type="image/png" href="img/af-icon-48.png?v=3">
@@ -9539,7 +9539,7 @@ ${body}`);
     if (id === "red") document.documentElement.removeAttribute("data-theme");
     else document.documentElement.setAttribute("data-theme", id);
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", "#f4f5f7");
+    if (m) m.setAttribute("content", document.documentElement.getAttribute("data-mode") === "dark" ? "#000000" : "#ffffff");
   }
   /* Light / Dark / System: only this POS page and only for this account (key afpos-mode:<account>).
      The login page, the website and every other page never read it. */
@@ -9560,7 +9560,7 @@ ${body}`);
     if (instant) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
     if (dark) document.documentElement.setAttribute("data-mode", "dark"); else document.documentElement.removeAttribute("data-mode");
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#0e1014" : "#ef293b");
+    if (m) m.setAttribute("content", dark ? "#000000" : "#ffffff");
   }
   function setMode(id) {
     if (!MODES.some((x) => x.id === id)) return;
