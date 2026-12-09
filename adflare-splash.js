@@ -33,12 +33,22 @@ splash.appendChild(img);splash.appendChild(txt);
 document.documentElement.appendChild(css);document.documentElement.appendChild(splash);
 /* The app sets a CSS zoom on the whole page (1.25 on desktop) AFTER this splash starts, which re-lays out the splash and makes the text jump.
    Cancel that zoom on the splash itself so it always fills the screen at the same size and position. */
+/* Size and place the splash from the real window size in pixels, and keep doing so while the window settles
+   (Android changes the window size and status bar during launch, which made the logo look doubled and the text jump). */
 function syncZoom(){
-  try{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;splash.style.zoom=String(+(1/z).toFixed(4));}catch(e){}
+  try{
+    const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+    splash.style.zoom=String(+(1/z).toFixed(4));
+    const W=(window.visualViewport&&visualViewport.width)||innerWidth, H=(window.visualViewport&&visualViewport.height)||innerHeight;
+    splash.style.width=W+'px'; splash.style.height=H+'px';
+    img.style.width=Math.min(W*0.4,H*0.225)+'px';
+    txt.style.paddingBottom=Math.round(H*0.07)+'px';
+  }catch(e){}
 }
 syncZoom();
 const zTimer=setInterval(syncZoom,50);
 addEventListener('resize',syncZoom);
+if(window.visualViewport)visualViewport.addEventListener('resize',syncZoom);
 let over=false;
 function finish(){
   if(over)return;over=true;
