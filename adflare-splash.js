@@ -18,15 +18,17 @@ const css=document.createElement('style');
 css.textContent=
 '#af-splash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;place-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;animation:afspOut '+TOTAL+'s linear var(--d,0s) both paused}'+
 '#af-splash .afsp-logo{display:block;width:min(40vw,22.5vh);height:auto;aspect-ratio:1;opacity:0;animation:afspLogo '+TOTAL+'s ease-out var(--d,0s) both paused}'+
-'#af-splash .afsp-txt{position:absolute;left:0;right:0;bottom:calc(12vh + env(safe-area-inset-bottom,0px));text-align:center;color:#5f6368;font:400 min(5.2vw,3vh)/1.2 Inter,"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;letter-spacing:-.01em;opacity:0;animation:afspIn '+TOTAL+'s ease-out var(--d,0s) both paused}'+
-'#af-splash .afsp-txt b{font-weight:600}'+
+'#af-splash .afsp-txt{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);display:flex;flex-direction:column;align-items:center;gap:1.2vh;text-align:center;font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif}'+
+'#af-splash .afsp-w{font-weight:800;font-size:min(6.5vw,4.2vh);line-height:1;letter-spacing:-.02em;color:#111}'+
+'#af-splash .afsp-w span{color:#ef293b}'+
+'#af-splash .afsp-pw{font-weight:400;font-size:min(3vw,1.7vh);line-height:1.2;color:#9aa0a6}'+
 '#af-splash.go,#af-splash.go>*{animation-play-state:running}'+
 '@keyframes afspOut{0%,83.333%{opacity:1}100%{opacity:0}}'+
 '@keyframes afspIn{0%{opacity:0}16.667%,100%{opacity:1}}'+
 '@keyframes afspLogo{0%{opacity:0;transform:scale(.94)}16.667%,100%{opacity:1;transform:scale(1)}}';
 const splash=document.createElement('div');splash.id='af-splash';splash.setAttribute('aria-hidden','true');
 const img=new Image();img.className='afsp-logo';img.alt='';
-const txt=document.createElement('div');txt.className='afsp-txt';txt.innerHTML='<b>AFPOS</b> by AdFlare';
+const txt=document.createElement('div');txt.className='afsp-txt';txt.innerHTML='<div class="afsp-w">AF<span>POS</span></div><div class="afsp-pw">Powered by AdFlare</div>';
 splash.appendChild(img);splash.appendChild(txt);
 document.documentElement.appendChild(css);document.documentElement.appendChild(splash);
 let over=false;
