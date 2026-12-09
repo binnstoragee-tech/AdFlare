@@ -16,9 +16,9 @@ try{
 }catch(e){}
 const css=document.createElement('style');
 css.textContent=
-'#af-splash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;place-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;animation:afspOut '+TOTAL+'s linear var(--d,0s) both paused}'+
-'#af-splash .afsp-logo{display:block;width:min(40vw,22.5vh);height:auto;aspect-ratio:1;opacity:0;animation:afspLogo '+TOTAL+'s ease-out var(--d,0s) both paused}'+
-'#af-splash .afsp-txt{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);display:flex;flex-direction:column;align-items:center;gap:1.2vh;text-align:center;font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif}'+
+'#af-splash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;animation:afspOut '+TOTAL+'s linear var(--d,0s) both paused}'+
+'#af-splash .afsp-logo{grid-row:2;display:block;width:min(40vw,22.5vh);height:auto;aspect-ratio:1;opacity:0;animation:afspLogo '+TOTAL+'s ease-out var(--d,0s) both paused}'+
+'#af-splash .afsp-txt{grid-row:3;align-self:end;display:flex;flex-direction:column;align-items:center;gap:1.2vh;text-align:center;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif}'+
 '#af-splash .afsp-w{font-weight:800;font-size:min(6.5vw,4.2vh);line-height:1;letter-spacing:-.02em;color:#111}'+
 '#af-splash .afsp-w span{color:#ef293b}'+
 '#af-splash .afsp-pw{font-weight:400;font-size:min(3vw,1.7vh);line-height:1.2;color:#9aa0a6}'+
