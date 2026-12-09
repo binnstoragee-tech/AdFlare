@@ -4,16 +4,18 @@
 <script src="/adflare-splash.js"></script>
 <script>try{sessionStorage.setItem('af-landed','1')}catch(e){}window.AFS=(function(){var P="afpos.s:",ls=null,ss=null,mem={},TMP="afpos.tmp";try{ls=window.localStorage;ls.getItem("x")}catch(e){ls=null}try{ss=window.sessionStorage;ss.getItem("x")}catch(e){ss=null}function tmp(){try{return !!(ss&&ss.getItem(TMP))}catch(e){return false}}return{getItem:function(k){try{if(ss){var a=ss.getItem(P+k);if(a!==null&&a!==undefined)return a}}catch(e){}try{if(ls){var v=ls.getItem(P+k);return v===undefined?null:v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){v=String(v);try{if(tmp()&&ss){ss.setItem(P+k,v);return}}catch(e){}try{if(ls){ls.setItem(P+k,v);ss&&ss.removeItem(P+k);return}}catch(e){}mem[k]=v},removeItem:function(k){try{ss&&ss.removeItem(P+k)}catch(e){}try{if(!tmp())ls&&ls.removeItem(P+k)}catch(e){}delete mem[k]},keep:function(on){try{if(on){ss&&ss.removeItem(TMP)}else if(ss)ss.setItem(TMP,"1")}catch(e){}}}})();</script>
   <meta charset="UTF-8">
-  <script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){var d=document.documentElement;d.classList.add('af-pwa');var st=document.createElement('style');st.textContent='html.af-pwa,html.af-pwa body{touch-action:pan-x pan-y}';d.appendChild(st);document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('meta[name=viewport]');if(v&&!/user-scalable/.test(v.content))v.setAttribute('content',v.content+', maximum-scale=1, user-scalable=no')})}}catch(e){}</script>
+  <script>try{if(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone||/^android-app:/.test(document.referrer)){var d=document.documentElement;d.classList.add('af-pwa');var st=document.createElement('style');st.textContent='html.af-pwa,html.af-pwa body{touch-action:pan-x pan-y}';d.appendChild(st);document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('meta[name=viewport]');if(v&&!/user-scalable/.test(v.content))v.setAttribute('content',v.content+', maximum-scale=1, user-scalable=no')})}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="AFPOS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="img/af-icon-32.png?v=3">
-  <link rel="apple-touch-icon" href="img/af-icon-180.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/af-icon-180.png?v=3">
   <title>AFPOS - Log in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,7 +259,7 @@
     .boot.gone{opacity:0;visibility:hidden}
     /* installed app: the logo is the loader (no 4 dots, no text), a soft pulse while it loads */
     html:not(.af-pwa) .afb-logo{display:none}
-    html.af-pwa .afb-logo{display:block;width:104px;height:auto;animation:afLogoIn .45s ease both}
+    html.af-pwa .afb-logo{display:none!important}
     @keyframes afLogoIn{from{opacity:0}to{opacity:1}}
     html.af-pwa .boot .dots,html.af-pwa .boot p,html.af-pwa .boot .afb-logo{display:none!important}
     html.af-pwa .boot{background-color:#fff;background-image:none}html[data-theme="dark"].af-pwa .boot{background-color:#fff}
@@ -731,7 +733,7 @@ body.afpos-login{display:block!important;height:auto!important;min-height:0!impo
   <script src="pwa.js" defer></script>
 </head>
 <body class="afpos-login">
-<div class="boot" id="boot" aria-live="polite"><img class="afb-logo" src="img/af-logo.png?v=2" alt="" aria-hidden="true" width="104" height="91"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="boot-t">Loading…</p></div>
+<div class="boot" id="boot" aria-live="polite"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="boot-t">Loading…</p></div>
 <div class="curtain" id="cur" aria-live="polite"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 
 <div class="fpm" id="fpm" hidden role="dialog" aria-modal="true" aria-labelledby="fp-h">
