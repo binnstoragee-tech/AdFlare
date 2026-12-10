@@ -15716,7 +15716,7 @@ ${body}`);
       shell && shell.classList.toggle("side-hidden", !show);
     }
   }
-  /* Phone: show "Swipe to see the sidebar" beside the handle every time the app is opened or refreshed, hidden after a few seconds or once the sidebar is opened. Swiping right from the left edge opens the sidebar, swiping left closes it. */
+  /* Phone: show "Tap to view" beside the handle every time the app is opened or refreshed, hidden after a few seconds or once the sidebar is opened. Swiping right from the left edge opens the sidebar, swiping left closes it. */
   var AF_HINT_KEY = "afpos_swipe_hint", afHintTimer = null;
   function afIsPhone() { return window.matchMedia("(max-width:760px)").matches; }
   var afHintGone = false;   /* only for this page load: every refresh or app open shows the label again */
@@ -15725,7 +15725,7 @@ ${body}`);
   function afHintHtml() {
     if (!afHintOn()) return "";
     if (!afHintTimer) afHintTimer = setTimeout(afHintDone, 8000);
-    return '<span class="edge-hint"><span class="edge-hint-in">Swipe to see the sidebar</span></span>';
+    return '<span class="edge-hint"><span class="edge-hint-in">Tap to view</span></span>';
   }
   function afHintDone() {
     afHintGone = true;
