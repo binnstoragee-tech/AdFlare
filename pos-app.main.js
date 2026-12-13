@@ -955,7 +955,7 @@
   var AUD = { list: [], loaded: false, loading: false, filter: "all", feat: "all", q: "", err: "" };
   var AUD_SKIP = ["stockLevels", "stockLog", "stockBatches", "serialNos", "activity", "customerLog", "auditLog"];
   var AUD_IMG = ["image", "imageHd", "proof", "proofHd", "photo", "photos", "logo", "images"];
-  var AUD_IGNORE = ["_rid", "_ts", "activity", "lines", "stockReserved", "stockReleased"];
+  var AUD_IGNORE = ["ops", "_rid", "_ts", "activity", "lines", "stockReserved", "stockReleased"];
   var AUD_NAMES = { outlets: "Outlet", products: "Product", categories: "Category", brands: "Brand", customers: "Customer", bills: "Bill", sessions: "Register session", cashMoves: "Cash movement", giftCards: "Gift card", quotations: "Quotation", onlinePayments: "Online payment", stockCounts: "Stock count", transfers: "Stock transfer", suppliers: "Supplier", purchaseOrders: "Purchase order", receipts: "Receipt", landedCosts: "Landed cost", onlineOrders: "Online order", orderProducts: "Order product", expenses: "Expense", expenseCategories: "Expense category", customerNotes: "Customer note", raffleEvents: "Raffle", raffleEntries: "Raffle entry", _settings: "Settings" };
   function audVal(v) {
     if (v == null) return null;
@@ -1135,6 +1135,69 @@
     const delAll = AUD.list.length ? `<button class="btn btn-danger" type="button" data-action="aud-delete-all">Delete all</button>` : "";
     return `${pageHeading(meta, delAll)}<section class="card aud-card"><div class="aud-keepwrap"><span class="aud-keep">${svgIcon("info", 15)} <span class="aud-keep-t">Auto-deleted after <b>30 days</b></span></span></div><div class="aud-bar"><label class="select-wrap"><select data-aud-filter aria-label="Filter"><option value="all" ${AUD.filter === "all" ? "selected" : ""}>All actions</option><option value="created" ${AUD.filter === "created" ? "selected" : ""}>Added</option><option value="updated" ${AUD.filter === "updated" ? "selected" : ""}>Changed</option><option value="deleted" ${AUD.filter === "deleted" ? "selected" : ""}>Deleted</option></select></label>${featSel}<input type="search" data-aud-search placeholder="Search user or item" value="${esc(AUD.q)}" /></div>${AUD.err ? `<p class="u-empty">${esc(AUD.err)}</p>` : ""}${body}</section>`;
   }
+  /* stock is sent as a CHANGE and added by the database, so counters selling at once never overwrite each other (afpos-stock-billno.sql) */
+  var stockPend = new Map();
+  var r6 = (n) => Math.round(n * 1e6) / 1e6;
+  var ADD = { stockLevels: ["qty"], stockBatches: ["qty"], customers: ["outstanding", "loyalty", "visits"], giftCards: ["balance"] };
+  async function cPushAdd(u) {
+    let p = stockPend.get(u.k);
+    if (!p) {
+      const prev = JSON.parse(u.prev), sent = JSON.parse(JSON.stringify(u.row.data)), add = {}, set = {};
+      ADD[u.row.coll].forEach((f) => { const n = r6((Number(sent[f]) || 0) - (Number(prev[f]) || 0)); if (n) add[f] = n; });
+      Object.keys(sent).forEach((f) => { if (f !== "ops" && ADD[u.row.coll].indexOf(f) < 0 && cStable(sent[f]) !== cStable(prev[f])) set[f] = sent[f]; });
+      p = { op: cNewId(), sent, add, set, unset: Object.keys(prev).filter((f) => !(f in sent)) };
+      stockPend.set(u.k, p);
+    }
+    const r = await cSb().rpc("pos_row_add", { p_company: u.row.company_id, p_coll: u.row.coll, p_rid: u.row.rid, p_op: p.op, p_add: p.add, p_set: p.set, p_unset: p.unset, p_data: p.sent });
+    if (r.error) {
+      if (r.error.code !== "PGRST202") throw r.error;
+      stockPend.delete(u.k);   /* SQL not run yet: save the old way */
+      const o = await cSb().from("pos_rows").upsert([u.row], { onConflict: "company_id,coll,rid" });
+      if (o.error) throw o.error;
+      cloud.synced.set(u.k, u.st);
+      return false;
+    }
+    stockPend.delete(u.k);
+    const next = { ...r.data, _rid: u.row.rid };
+    cloud.synced.set(u.k, cStable(next));
+    cloud.queue = cloud.queue.filter((q) => !(q.coll === u.row.coll && q.rid === u.row.rid));
+    const row = (state.data[u.row.coll] || []).find((x) => x && x._rid === u.row.rid);
+    if (!row) return false;
+    const before = cStable(row);
+    Object.keys(row).forEach((f) => {   /* keep what was changed here while we were saving */
+      if (cStable(row[f]) === cStable(p.sent[f])) { if (!(f in next)) delete row[f]; return; }
+      next[f] = ADD[u.row.coll].indexOf(f) >= 0 ? r6((Number(next[f]) || 0) + (Number(row[f]) || 0) - (Number(p.sent[f]) || 0)) : row[f];
+      cloud.again = true;
+    });
+    Object.assign(row, next);
+    return cStable(row) !== before;
+  }
+  /* the next bill number comes from the database; offline or without the SQL the device numbers it as before */
+  var billResv = null;
+  var billFloor = (outlet) => nextSeq(d().bills.filter((b) => b.outlet === outlet));
+  var rfResv = {};
+  async function reserveRaffle(values) {
+    rfResv = {};
+    const s = openSession();
+    if (!s || !cloud.ctx || !cSb() || (values && (values.layaway === "1" || values.method === "Credit"))) return;
+    try {
+      const total = cartTotals().total;
+      for (const ev of rfEvents()) {
+        if (!ev || !ev._rid || rfState(ev) !== "Active" || rfOutletOf(ev) !== s.outlet) continue;
+        const n = rfCount(ev, total); if (!n) continue;
+        const r = await cSb().rpc("pos_next_numbers", { p_company: cloud.ctx.company_id, p_outlet: s.outlet, p_key: "RF~" + ev._rid, p_floor: rfNextNo(ev), p_count: n });
+        if (!r.error) rfResv[ev._rid] = Array.from({ length: Math.min(n, 500) }, (x, i) => Number(r.data) + i);
+      }
+    } catch (e) {}
+  }
+  async function reserveBillNo() {
+    const s = openSession();
+    if (!s || !cloud.ctx || !cSb() || (billResv && billResv.outlet === s.outlet)) return;
+    try {
+      const r = await cSb().rpc("pos_next_bill_no", { p_company: cloud.ctx.company_id, p_key: s.outlet, p_floor: billFloor(s.outlet) });
+      if (!r.error) billResv = { outlet: s.outlet, n: Number(r.data) };
+    } catch (e) {}
+  }
   /* save: only what changed since the last save goes to the database (new / edited rows, and deleted ones) */
   async function cPush() {
     if (!cloud.ctx || !state.data) return;
@@ -1156,8 +1219,10 @@
         const i = k.indexOf("\u0001");
         up.push({ k, st: null, prev: st, row: { company_id: cid, coll: k.slice(0, i), rid: k.slice(i + 1), data: JSON.parse(st), deleted: true } });
       });
-      for (let i = 0; i < up.length; i += 200) {
-        const chunk = up.slice(i, i + 200);
+      const isStock = (u) => !!ADD[u.row.coll] && !u.row.deleted && u.prev !== undefined;
+      const stock = up.filter(isStock), rest = up.filter((u) => !isStock(u));
+      for (let i = 0; i < rest.length; i += 200) {
+        const chunk = rest.slice(i, i + 200);
         let r = await cSb().from("pos_rows").upsert(chunk.map((u) => u.row), { onConflict: "company_id,coll,rid" });
         if (r.error && cGuardErr(r.error)) {
           /* the database refused something in this batch: find the row, fix it, keep everything else */
@@ -1179,6 +1244,9 @@
         if (r.error) throw r.error;
         chunk.forEach((u) => { if (u.skip) return; if (u.row.deleted) cloud.synced.delete(u.k); else cloud.synced.set(u.k, u.st); });
       }
+      let redraw = false;
+      for (const u of stock) if (await cPushAdd(u)) redraw = true;
+      if (redraw && !cBusy()) rootRender();
       cloud.retry = 0;
       if (up.length) audWrite(up);
     } catch (e) {
@@ -1198,7 +1266,7 @@
     if (!cloud.ctx || !cSb()) return true;
     try {
       const rows = await cLoadRows(new Date(Math.max(0, cloud.lastPull - 30000)).toISOString());
-      rows.forEach((r) => { if (r.coll === "sessions" || r.coll === "bills" || r.coll === "cashMoves") cApply(r); else cloud.queue.push(r); });
+      rows.forEach((r) => { if (r.coll === "sessions" || r.coll === "bills" || r.coll === "cashMoves" || ADD[r.coll] || r.coll === "raffleEntries") cApply(r); else cloud.queue.push(r); });
       return true;
     } catch (e) { return false; }
   }
@@ -3300,7 +3368,7 @@
     const year = wall(Date.now()).getFullYear();
     const proofImg = ["Transfer", "Online", "Cheque"].includes(method) ? (pv("proofHd") || pv("proof")) : "";
     const bill = {
-      id: `${year}-${outletCode(session.outlet) ? outletCode(session.outlet) + "-" : ""}${String(nextSeq(d().bills)).padStart(5, "0")}`,
+      id: `${year}-${outletCode(session.outlet) ? outletCode(session.outlet) + "-" : ""}${String(Math.max(billFloor(session.outlet), billResv && billResv.outlet === session.outlet ? billResv.n : 0)).padStart(5, "0")}`,
       date: Date.now(),
       customer: customerName,
       channel: !layaway && values.saleType === "Online order" ? "Online" : "Walk-in",
@@ -3336,6 +3404,7 @@
       ...(state.cartQuote ? { quoteId: state.cartQuote } : {})
     };
     d().bills.unshift(bill);
+    billResv = null;
     rfIssueForBill(bill, customer);
     if (state.settings.trackStock !== false) state.cart.forEach((l, i) => {
       const p = l.sku ? productBySku(l.sku) : null;
@@ -5070,7 +5139,7 @@ ${body}`);
     if (state.cartPayCur && state.cartPayCur !== "MVR") return "This cart is set to a different currency, so please finish it at the checkout." + flareGo("sell", "Open cart");
     a.busy = true;
     const done = (html) => { a.busy = false; return html; };
-    return cSyncNow().catch(() => {}).then(() => {
+    return cSyncNow().catch(() => {}).then(reserveBillNo).then(() => reserveRaffle({ method: a.method })).then(() => {
       if (!state.cart.length) { flAct = null; return done("The cart is empty now, so there's nothing to complete."); }
       const cn = a.customer || (state.cartCustomer && state.cartCustomer !== "Walk-in customer" ? state.cartCustomer : "");
       const err = completeSale({ method: a.method, customerName: cn, payCurrency: "MVR", fxRate: 1 });
@@ -9479,6 +9548,7 @@ ${body}`);
     return 1;
   }
   function rfNextNo(ev) {
+    if (rfResv[ev._rid] && rfResv[ev._rid].length) return rfResv[ev._rid].shift();
     let mx = Math.max(0, Math.round(num(ev.startNo) || 1) - 1);
     rfEntries().forEach((x) => { if (x && x.eventRid === ev._rid && num(x.no) > mx) mx = num(x.no); });
     return mx + 1;
@@ -13391,7 +13461,10 @@ ${body}`);
         return applyResult(res);
       }
       case "checkout": {
-        return afterSync(() => {
+        if (m && m.busy) return;
+        if (m) m.busy = true;
+        return cSyncNow().then(reserveBillNo).then(() => reserveRaffle(values)).then(() => {
+          if (m) m.busy = false;
           stockWarnFlag = false; coErrField = "";
           const ce = completeSale(values);
           stockForce = false; m.errField = ce ? coErrField : "";
