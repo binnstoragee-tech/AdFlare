@@ -2163,7 +2163,7 @@ body .page-content .aud-card .aud-empty{text-align:center}
 html[data-mode="dark"]{--sk-a:#262b36;--sk-b:rgba(255,255,255,.07)}
 @keyframes afIn{from{opacity:0}to{opacity:1}}
 @keyframes skSweep{to{transform:translateX(100%)}}
-.page-content.af-in{animation:afIn .3s ease both}
+.page-content.af-in{animation:afIn .3s ease backwards}
 .af-skel{animation:afIn .18s ease both}
 .af-skel .sk{display:block;position:relative;overflow:hidden;flex:none;background:var(--sk-a);border-radius:9px}
 .af-skel .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--sk-b),transparent);animation:skSweep 1.25s ease-in-out infinite}
