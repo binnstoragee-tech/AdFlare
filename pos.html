@@ -994,14 +994,19 @@ function afterBoot(){hideBoot()}
     try{AFS.removeItem('afpos-session');AFS.removeItem('afpos-name');AFS.removeItem('afpos-role')}catch(e){}
     if(sb)sb.auth.signOut({scope:'local'}).catch(function(){}).then(afterBoot);else afterBoot();
   }
-  if(!sb||!has||location.hash)return fresh();
-  sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)location.replace(POS_HOME);else fresh()}).catch(fresh);
+  var saved=false;try{saved=!!AFS.getItem('sb-afpos-auth')}catch(e){}
+  /* a saved sign-in is never thrown away here: weak or no internet must not log anyone out. The app checks the account itself. */
+  if(has&&saved&&!LANDED)return location.replace(POS_HOME);
+  fresh();
 })();
 /* Remember me (per account, nothing is listed or pre-filled for anyone else):
    checked   -> this device keeps that person signed in
    unchecked -> the session lives only in this tab and is gone when the tab / app is closed
    The username is never saved, so another person opening this page never sees whose account was used. */
 var rm=document.getElementById('rm');
+/* the box keeps the last choice made on this device (checked the first time) */
+try{rm.checked=localStorage.getItem('afpos_keep')!=='0'}catch(e){rm.checked=true}
+rm.addEventListener('change',function(){try{localStorage.setItem('afpos_keep',rm.checked?'1':'0')}catch(e){}});
 /* Forgot password: the person sets a new password themselves by re-entering details that are already on the account. */
 (function(){
   var fm=document.getElementById('fpm'),ff=document.getElementById('fpf'),fb=document.getElementById('fpb'),fmsg=document.getElementById('fpmsg'),done=document.getElementById('fp-done'),back=null,lastCo='',lastUs='';

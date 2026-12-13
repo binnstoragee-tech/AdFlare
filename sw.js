@@ -1,6 +1,6 @@
 /* AFPOS service worker: makes the app installable and keeps the shell available offline.
    Live data (Supabase, APIs) is never cached. Bump VERSION to force clients to refresh. */
-const VERSION = 'afpos-v25';
+const VERSION = 'afpos-v30';
 /* only tiny files are precached; the big pages are cached the first time they load normally, so install never competes with the page for bandwidth */
 const SHELL = ['/adflare-splash.js', '/manifest.webmanifest', '/img/af-icon-192.png', '/img/af-icon-512.png'];
 
@@ -15,6 +15,11 @@ self.addEventListener('fetch', (e) => {
   /* the pinned Supabase library never changes: serve it from the cache so the app starts without waiting for the CDN */
   if (req.method === 'GET' && url.hostname === 'cdn.jsdelivr.net' && /\/@supabase\/supabase-js@\d+\.\d+\.\d+\//.test(url.pathname)) {
     e.respondWith(caches.open(VERSION).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone()); return res; }))));
+    return;
+  }
+  /* the main app script has a version in its address (?v=...), so a saved copy is always the right one: use it at once (no download, and the browser can reuse its compiled code) */
+  if (req.method === 'GET' && url.origin === location.origin && url.pathname === '/pos-app.main.js' && url.search) {
+    e.respondWith(caches.open(VERSION).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
   if (req.method !== 'GET' || url.origin !== location.origin) return;           // Supabase / CDN / fonts go straight to network
