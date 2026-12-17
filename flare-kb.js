@@ -22,7 +22,7 @@
     meta:   { l: 'Open AFMETA', go: 'index.html', main: 1 },
     pos:    { l: 'Open AFPOS', go: 'pos.html', main: 1 },
     home:   { l: 'AdFlare home', go: 'landing.html' },
-    access: { l: 'Open the guide', go: 'access.html', main: 1 },
+    access: { l: 'How to give access', go: 'access.html', main: 1 },
     signup: { l: 'Sign up for AFPOS', go: 'pos.html#signup', main: 1 }
   };
 
@@ -62,6 +62,10 @@
       { id: 'pricing', w: 3, k: [/\b(price|prices|pricing|cost|costs|rates?|fees?|packages?|plans?)\b/, /\bhow much\b/, /\b(magkano|presyo|bayad)\b/, /\bcheap|affordable\b/],
         a: "AFMETA and AFPOS are priced separately, and each page shows its own pricing. Open the one you're interested in and ask me there, and I'll walk you through it.",
         acts: [A.meta, A.pos] },
+      { id: 'access', early: 1, w: 6, k: [/\bgive access\b/, /\b(facebook|fb|meta) (page )?(access|admin)\b/, /\bpage access\b/, /\bhow (do|can|to) .{0,20}access\b/, /\b(paano|pano) .{0,12}access\b/, /\bfull control\b/],
+        a: "Sure! To give us access, you need to be an admin of your Facebook Page. Go to Settings, then Page access, click Add new, search for AF DESK, choose Full control, click Give access, and confirm with your password. We never see your password. Tap the button below for the animated step-by-step guide.",
+        say: "Sure! You need to be an admin of your Page. Go to Settings, then Page access, click Add new, search for AF DESK, choose Full control, click Give access, and confirm with your password. Tap the button for the animated guide.",
+        acts: [A.access, A.wa] },
       /* page-specific topics: answer briefly and send the person to the right page */
       { id: 'route_meta', w: 4, k: [/\b(reels?|samples?|portfolio|ad budget|boost(ing)?|campaigns?|page access|give access|roas|leads?)\b/],
         a: "That's part of AFMETA, our Meta Ads service. Open AFMETA and I can explain the packages, samples, process and how to give us access to your Page.",

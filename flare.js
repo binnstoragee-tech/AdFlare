@@ -98,7 +98,7 @@
   var TIPS = { pricing: '#pricing', samples: '#samples', contact: '#contact', process: '#process', why: '#why', services: '#services', about: '#about' };
   var A = {
     price: { l: 'See pricing', go: '#pricing', main: 1 }, wa: { l: 'Message on WhatsApp', href: LINKS.wa, main: 1 },
-    contact: { l: 'Contact form', go: '#contact' }, access: { l: 'Open the guide', go: 'access.html', main: 1 },
+    contact: { l: 'Contact form', go: '#contact' }, access: { l: 'How to give access', go: 'access.html', main: 1 },
     tour: { l: 'Take the tour', run: 'tour', main: 1 }, samples: { l: 'See samples', go: '#samples', main: 1 },
     process: { l: 'See the process', go: '#process' }, mail: { l: 'Email us', href: LINKS.mail },
     fb: { l: 'Facebook', href: LINKS.fb, main: 1 }, ig: { l: 'Instagram', href: LINKS.ig, main: 1 }
@@ -158,9 +158,9 @@
       a: "You can reach the team by:\n• WhatsApp or phone: +960 7862274\n• Email: adflare@gmail.com\n• The contact form on this site\nThey reply with next steps.",
       say: "You can reach the team on WhatsApp or phone at +960 7862274, by email at adflare@gmail.com, or through the contact form.",
       acts: [A.wa, A.mail, A.contact] },
-    { id: 'access', w: 4, k: [/\baccess\b/, /\bpage access\b/, /\badmin\b/, /\binvite\b/, /\bpermission\b/, /\bfull control\b/, /\bbusiness manager\b/, /\badd (you|adflare|us)\b/, /\bmanage my page\b/, /\bgive you\b/],
-      a: "Happy to help! You need to be an admin of your Facebook Page. Open your Page, go to Settings, then Page access, click Add new, search adflare@gmail.com, choose Full control and click Give access, then confirm with your password. Facebook keeps the password private; we never see it. The Give Access page has an animated step-by-step guide.",
-      say: "Happy to help! You need to be an admin of your Page. Go to Settings, then Page access, click Add new, search for adflare@gmail.com, choose Full control, click Give access, and confirm with your password. We never see your password. The Give Access page has an animated guide.",
+    { id: 'access', early: 1, w: 5, k: [/\bgive access\b/, /\b(facebook|fb|meta) (page )?(access|admin)\b/, /\bhow (do|can|to) .{0,20}access\b/, /\b(paano|pano) .{0,12}access\b/, /\baccess\b/, /\bpage access\b/, /\badmin\b/, /\binvite\b/, /\bpermission\b/, /\bfull control\b/, /\bbusiness manager\b/, /\badd (you|adflare|us)\b/, /\bmanage my page\b/, /\bgive you\b/],
+      a: "Sure! To give us access, you need to be an admin of your Facebook Page. Open your Page, go to Settings, then Page access, click Add new, search for AF DESK, choose Full control and click Give access, then confirm with your password. Facebook keeps the password private; we never see it. Tap the button below to open the animated step-by-step guide.",
+      say: "Sure! You need to be an admin of your Page. Go to Settings, then Page access, click Add new, search for AF DESK, choose Full control, click Give access, and confirm with your password. We never see your password. Tap the button to open the animated guide.",
       acts: [A.access, A.wa] },
     { id: 'samples', w: 2, k: [/\bsamples?\b/, /\bportfolio\b/, /\bexamples?\b/, /\breels?\b/, /\bposters?\b/, /\b(our|your|past|previous) work\b/, /\bdesigns?\b/, /\bads? you (made|created)\b/],
       a: "You can browse sample ads, reels and websites in the Samples section. Switch tabs to see each type, and tap an image to enlarge it.",
@@ -429,7 +429,7 @@
     var shown = (talk && r.say) ? r.say : r.a, text = shown;
     setCardText(shown, true); showCard(); refresh();
     var d = Math.min(o.delay != null ? o.delay : 120, 160);
-    var tn = null, cr = null, shownN = 0, started = false, done = false, ch = null;
+    var tn = null, cr = null, shownN = 0, started = false, done = false, ch = null, actsDone = false;
 
     function prep() {
       exSeq = exTrack(text); exNow = exAt(0);
@@ -443,11 +443,11 @@
       shownN = n; tn.nodeValue = text.slice(0, n);
       if (!ttsOn) { var e2 = exAt(n); if (e2 !== exNow) { exNow = e2; if (state === 'speak') setExpr(exNow); } }
     }
-    function begin() { if (started) return; started = true; thinking = false; typing = true; prep(); refresh(); }
+    function begin() { if (started) return; started = true; thinking = false; typing = true; prep(); refresh(); if (r.early) { showActs(r.acts); actsDone = true; } }
     function finish() {
       if (done) return; done = true;
       clearInterval(typeTimer); begin(); paint(text.length);
-      if (cr) cr.remove(); typing = false; thinking = false; refresh(); showActs(r.acts);
+      if (cr) cr.remove(); typing = false; thinking = false; refresh(); if (!actsDone) showActs(r.acts);
     }
     function plain() {                                    // no voice: type quickly, right away
       thinkTimer = setTimeout(function () {
@@ -513,6 +513,8 @@
         var t = $(h);
         if (t) { if (window.afNavRelease) window.afNavRelease(); t.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }); hideCard(); }
         else window.location.href = 'index.html' + h;
+      } else if (/(^|\/)access(\.html)?$/.test(h) && $('#vp')) {
+        var g = $('#vp'); g.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); hideCard();
       } else window.location.href = h;
     }
   }
